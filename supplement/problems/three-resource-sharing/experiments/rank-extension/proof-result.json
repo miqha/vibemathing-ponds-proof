@@ -1,0 +1,18 @@
+{
+  "input_assertions": 1023,
+  "linked_assumptions": 1293,
+  "infer_tseitin": 1458,
+  "infer_farkas": 7550,
+  "infer_bound": 38803,
+  "infer_euf": 8335,
+  "infer_rup": 28336,
+  "infer_implied-eq": 218,
+  "boolean_variables": 4065,
+  "exact_theory_lemmas": 24021,
+  "stream_checked": 85993,
+  "stream_assumed": 32869,
+  "verdict": "PASS",
+  "source_sha256": "b4883edd9d1da1921faf2d808ac1ea23e09cfa061db1bebd3bca9eb0d2ce6c3e",
+  "trace_sha256": "1e76baef367b271fd12b42e9bae25a5feec338a641a9f2cd9e33156610af15b4",
+  "rup_output": "PASS: 32869 externally checked premises, 85993 RUP clauses; certified empty clause."
+}

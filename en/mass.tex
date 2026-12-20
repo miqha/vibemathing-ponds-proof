@@ -1,0 +1,51 @@
+\subsection{Two loads and total weight}\label{app:mass}
+
+We prove Theorem~\ref{th:mass} for $\lambda>1$ when the group consists of two resources $A,B$. Consider a cycle of the first allowed move rule. Use the notation and normalization of Lemma~\ref{twin:cycle}. In particular, $a_h=c_h=1$ and all players in $D,E$ have weight $a_i$ at most one. The intersection $U\cap V$ may also contain heavier players. By~\eqref{twin:crossbounds}, $v<qx<x$, so $D\ne\varnothing$. Set
+\[
+ z=f(V+h),\qquad l=(y'-1)/\lambda,\qquad
+ A_J=\sum_{i\in J}a_i,\qquad C_J=\sum_{i\in J}c_i .
+\]
+Then $\delta=C_E-C_D$, $0\le l<v+q$, $z\ge v$ and $z>0$, since we can put $h$ and one of the players in $E$ on different resources.
+
+\paragraph{Bounds at exit.}
+Take an assignment of $V+h$ in which the smaller of the two loads equals $z$. If the more heavily loaded resource contains at least one player from $E+h$, the load difference is at most one. Otherwise moving that player would strictly increase the minimum. In this case the total load is at most $2z+1$, and $h$ already contributes one unit. If all players in $E+h$ are on the less heavily loaded resource, then $A_E\le z$. In either case $A_E\le2z$.
+
+All players in $D,E$ are stable before the exit of $h$. For $k\in E,\ i\in D$, condition~\eqref{twin:thresholds} and $f(V-k+h)\ge z-a_k$ give
+\[
+                (z-sa_k)c_k\le l a_k,\qquad (z+a_i)c_i\ge l a_i .
+\]
+The bound on $f$ follows by removing $k$ from the chosen assignment. By Lemma~\ref{twin:cycle}, $c_k<1$. Thus $zc_k\le(l+s)a_k$ and $(z+1)c_k\le l a_k+(1+s)c_k$. Summing gives
+\begin{equation}\label{mass:sum}
+ \begin{aligned}
+ C_E &\le(l+s)A_E/z\le2(l+s)<2(v+1),\\
+ (z+1)\delta &\le l(A_E-A_D)+(1+s)C_E .
+ \end{aligned}
+\end{equation}
+
+\paragraph{Comparing two assignments.}
+Suppose the load difference exceeds one in an optimal assignment of $V$ with minimum $v$. Then $A_E\le v$, since no player in $E$ can be on the more heavily loaded resource. We show that $A_D>A_E$. Suppose otherwise. Take an optimal assignment of $U$, keep the common players in place, remove $D$ and add the players in $E$ one by one, each time to the less heavily loaded resource. If the side with the larger final load received any player from $E$, then the last such addition shows that the final difference is at most one. The total load in $V$ exceeds $2v+1$, so the minimum is now strictly greater than $v$. If all additions went to the side with the smaller final load, its load is at least as large as before in $U$, hence at least $x>v$. Both alternatives are impossible. Now $C_E\le(l+s)v/z\le v+1$, and by~\eqref{mass:sum} we obtain $\delta\le1+s<2$.
+
+It remains to consider the case where the load difference is at most one in an optimal assignment of $V$. The total load in $V$ is at most $2v+1$ and in $U$ at least $2x$. Canceling the contributions of the common players and the background loads gives
+\[
+             A_E-A_D\le1-2t,\qquad t=x-v>sx,\qquad t>sv/q .
+\]
+Here we used $v<qx$. By~\eqref{mass:sum},
+\begin{equation}\label{mass:gap}
+       (z+1)\delta<2(1+s)(v+1)+l(1-2t).
+\end{equation}
+
+\paragraph{Bounds at entry.}
+We show that $x<3$ and $y<4\lambda$. For $\delta<3$ this follows from~\eqref{twin:crossbounds}. Suppose $\delta\ge3$. Then $C_E>\delta$, hence $v>1/2$ and $l>3/2-s$ by~\eqref{mass:sum}.
+
+For $s\le1/2$, using~\eqref{mass:gap} and $z\ge v$ gives $1-2t>0$. Since $l<z+1$, we have $3\le\delta<3+2s-2t$. Thus $sx<t<s$, so $x<1$. Moreover $\delta<4$, hence
+\[
+           y/\lambda=y'/\lambda+s\delta<1+v+4s<4 .
+\]
+For $s>1/2$ we have $t>sv/q>1/2$. Using the bound $z\ge v$ in~\eqref{mass:gap} gives
+\[
+ \delta < 2(1+s)-(3/2-s)\frac{2sv/q-1}{v+1}
+        \le 2(1+s)-(3/2-s)\frac{2s-1}{(3/2)q}<3 .
+\]
+In the second comparison the fraction increases with $v$ and we substitute $v=1/2$. The last comparison follows from $3/2-s>(3/2)q$. This contradicts the assumption.
+
+Thus in the original units $f(U)<3a_h$ and $Y(U)<4\lambda c_h$. If $\sum_{i\in U}\min(a_i/a_h,1)\ge7$, we could assign players with these truncated weights to the first resource until their sum reached three, using less than four units. More than three units would remain for the second resource, contrary to the bound on $f(U)$. For the other players $\sum_{i\notin U}c_i/c_h\le Y(U)/c_h<4\lambda$. Together these bounds contradict~\eqref{eq:mass} since $a_*\ge a_h$ and $c_*\ge c_h$. Thus the first allowed move rule terminates and gives the required equilibrium.

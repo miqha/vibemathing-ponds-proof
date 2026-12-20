@@ -1,0 +1,169 @@
+\section{Three groups of players with two actions}\label{app:binary}
+
+Group the players with two actions according to the pair of resources available to them. For each group, the loads due to the other groups enter the payoffs as two background loads. To prove Theorem~\ref{th:binary}, we will need to select equilibria of the group as these loads change. Future background loads depend on the equilibria already selected.
+
+\subsection{Sequential selection on two resources}
+
+Suppose that all $p$ players of a group choose between resources $A$ and $B$ with rewards $r_A,r_B>0$. Player $i$ has weights $a_i,b_i>0$, respectively. With external loads $Q,P\ge0$, the total loads are $Q+\sum_{s_i=A}a_i$ and $P+\sum_{s_i=B}b_i$. For each profile write
+\[
+ \alpha=\sum_{s_i=B} a_i,\qquad \beta=\sum_{s_i=B} b_i .
+\]
+Thus $\alpha$ sums the weights on $A$ of the players who chose $B$.
+
+\begin{lemma}\label{bin:choice}
+Suppose pairs $(Q,P)$ are revealed one at a time, with $Q$ nondecreasing and $P$ nonincreasing. There is a rule that selects a pure equilibrium of the group at each new pair of background loads so that both sums $\alpha,\beta$ are nondecreasing. The rule uses only pairs already revealed.
+\end{lemma}
+
+\begin{proof}
+Join each new point to its predecessor by a line segment, identifying consecutive identical points. We construct a selection along any such path, including a single point. Extending a path must preserve all previous selections. In particular, we can subdivide a segment already traversed without changing any selections.
+
+\medskip
+\noindent\emph{Ordering the players and testing stability.}
+Let $\lambda=r_B/r_A$. Number the players from $1$ to $p$ in nondecreasing order of $\rho_i=a_i/b_i$, breaking ties in a fixed arbitrary order chosen in advance. Put
+\[
+ A_k=\sum_{i\le k}a_i,\qquad B_k=\sum_{i\le k}b_i,\qquad
+ t=\lambda(Q+A_p),\qquad H_k(c)=\lambda A_k+c(P+B_k).
+\]
+Call $(k,c)$ a cut if $0\le k\le p$, $0<c<\infty$ and $\rho_k\le c\le \rho_{k+1}$, with $\rho_0=0$ and $\rho_{p+1}=+\infty$. For every profile,
+\begin{equation}\label{bin:cut}
+ \alpha-A_k\ge c(\beta-B_k).
+\end{equation}
+Indeed, the sum of $a_i-cb_i$ over the first $k$ players is minimal among all subset sums. Stability of player $j$ at the chosen resource is equivalent to the corresponding inequality below
+\begin{equation}\label{bin:best}
+ \begin{aligned}
+ t&\le \lambda\alpha+\rho_j(P+\beta)+a_j &&(s_j=A),\\
+ t&\ge \lambda\alpha+\rho_j(P+\beta)-\lambda a_j &&(s_j=B).
+ \end{aligned}
+\end{equation}
+In the first case we compare payoffs at loads $Q+A_p-\alpha$ and $P+\beta+b_j$, and in the second at loads $P+\beta$ and $Q+A_p-\alpha+a_j$.
+
+\medskip
+\noindent\emph{Induction hypothesis.}
+We argue by induction on $p$. In addition to equilibrium, monotonicity of both sums and consistency of the selection on initial portions of the path, we require three bounds for every cut $(k,c)$. At every point on the path we require
+\begin{equation}\label{bin:bounds}
+ \begin{aligned}
+ t\ge H_k(c)&\ \Longrightarrow\
+ 0\le c(\beta-B_k)\le\alpha-A_k\le t-H_k(c),\\
+ t\le H_k(c)&\ \Longrightarrow\
+ \alpha\le A_k,\quad\beta\le B_k .
+ \end{aligned}
+\end{equation}
+At the initial point we also require
+\begin{equation}\label{bin:start}
+ t\le H_k(c)\ \Longrightarrow\
+ 0\le A_k-\alpha\le c(B_k-\beta)\le \frac{H_k(c)-t}{\lambda}.
+\end{equation}
+Finally, if $t(\sigma)=H_k(c)(\sigma)$ at time $\sigma$, we require that for every $\tau\ge\sigma$,
+\begin{equation}\label{bin:past}
+ \alpha(\tau)\le\sup_{\sigma\le s\le\tau} E_{k,c}(s),\qquad
+ E_{k,c}=t-\lambda\alpha+A_k-c(P+B_k).
+\end{equation}
+The last bound will allow us to choose when a player switches from $A$ to $B$, and~\eqref{bin:start} will ensure monotonicity at the switch. For an empty group both sums vanish and in~\eqref{bin:past} we already have $E_{k,c}(\sigma)=0$. Thus all requirements hold.
+
+\medskip
+\noindent\emph{Partitioning the path.}
+Suppose $p>0$. When $t=H_k(c)$, assign the first $k$ players to $B$ and the rest to $A$. This is an equilibrium by~\eqref{bin:best}. For fixed background loads the values $H_k(c)$ fill the gaps between the intervals
+\begin{equation}\label{bin:interval}
+ H_{i-1}(\rho_i)\le t\le H_i(\rho_i),\qquad 1\le i\le p .
+\end{equation}
+For each $k$, the function $H_k$ is continuous and nondecreasing in $c$ over the range of the cut. Its infimum for $k=0$ is zero and its supremum for $k=p$ is infinite. Also $t>0$, even when $P=Q=0$. For a fixed cut, $t-H_k(c)$ increases strictly along any nonconstant part of the path. The path thus traverses the intervals in the indicated order, possibly covering only part of the first and last intervals.
+
+It suffices to prove~\eqref{bin:bounds} and, at the initial point, \eqref{bin:start} for the nearest cuts on either side of $t$. Indeed, given cuts $(k,c),(h,z)$ with $k\le h$ and $c\le z$, we have
+\[
+ H_h(z)-H_k(c)
+ =\lambda(A_h-A_k)+(z-c)(P+B_k)+z(B_h-B_k)\ge A_h-A_k,
+\]
+since $\rho_j\le z$ for $k<j\le h$. Thus for $t\ge H_h(z)$ the first bound in~\eqref{bin:bounds} for $(h,z)$ carries over to $(k,c)$ by~\eqref{bin:cut}. For $t\le H_k(c)$ we transfer \eqref{bin:start} from $(k,c)$ to $(h,z)$ using
+\[
+ \begin{aligned}
+ \frac{H_h(z)-t}{z}-\frac{H_k(c)-t}{c}
+ &= B_h-B_k+\lambda\frac{A_h-A_k}{c}
+    +\left(\frac1c-\frac1z\right)(t-\lambda A_h)\\
+ &\ge\lambda(B_h-B_k).
+ \end{aligned}
+\]
+Here $\rho_j\ge c$ for $k<j\le h$ and $t\ge\lambda A_h$. Dividing~\eqref{bin:start} by $c$ and applying the last inequality gives the desired upper bound. The middle inequality follows from~\eqref{bin:cut}. The comparisons with $A_k,B_k$ carry over by monotonicity of the partial sums. In particular, both bounds hold at points where $t=H_k(c)$, since $\alpha=A_k$ and $\beta=B_k$ there.
+
+\medskip
+\noindent\emph{Selection within an interval.}
+Consider interval $i$ in~\eqref{bin:interval}. Divide the weights on $A$ and $Q$ by $a_i$, and the weights on $B$ and $P$ by $b_i$. Payoffs are unchanged. The coefficient $c$ becomes $cb_i/a_i$, so both sides of~\eqref{bin:cut}, \eqref{bin:start} and~\eqref{bin:past} scale by the same factor. The same holds for each comparison in~\eqref{bin:bounds}. In these units $a_i=b_i=\rho_i=1$. Write
+\[
+ X=A_{i-1},\qquad Y=B_{i-1},\qquad
+ d=t-\lambda X-P-Y,\qquad 0\le d\le 1+\lambda .
+\]
+On every nonconstant part of the path, $d$ increases strictly and serves as a parameter for the interval. The two nearest cuts have coefficient $1$ and sums $(X,Y)$ and $(X+1,Y+1)$, respectively.
+
+\medskip
+\noindent\emph{While player $i$ chooses $A$.}
+Start with this choice if we have reached the left endpoint $d=0$ or if the entire path starts inside the interval at $d_0<1$. In the latter case, for the internal calculation prepend a segment from $(Q,P+d_0)$ to $(Q,P)$, where $(Q,P)$ are the initial background loads in the new units. On this extra segment $d$ rises from $0$ to $d_0$. If the path starts inside the interval at $d_0\ge1$, proceed directly to the choice of $B$ below.
+
+Fix $i$ at $A$ and, starting at $d=0$, apply the induction rule to the other players with background loads $(Q+1,P)$. Write the sums for the full group as $\alpha=X+x$, $\beta=Y+y$. In the smaller group $t$ is unchanged. At the position vacated by player $i$ we have a cut with coefficient $1$ and sums $(X,Y)$. At $d=0$ this cut gives equality. Applying~\eqref{bin:bounds} and~\eqref{bin:past} to the smaller group gives
+\begin{equation}\label{bin:first}
+ 0\le y(d)\le x(d)\le d,\qquad
+ x(d)\le\sup_{0\le e\le d}\bigl(e-\lambda x(e)\bigr).
+\end{equation}
+The functions $x,y$ are nondecreasing and take only finitely many values.
+
+Switch player $i$ to $B$ at the first time $d_*$ such that
+\begin{equation}\label{bin:switch}
+ d_*-\lambda x(d_*{-})=1 ,
+\end{equation}
+where $x(d_*{-})$ denotes the left limit. Until then use the selections of the smaller group with $i$ fixed at $A$. To see that such a time exists if we traverse the whole interval, consider $e-\lambda x(e)$. This function starts at zero, rises with unit slope between finitely many jumps and can jump only downwards. At each jump its value is at most the left limit and at least the right limit whenever the latter exists. Hence its supremum on any closed segment traversed from zero on which~\eqref{bin:switch} has not yet held is strictly less than one. Indeed, it suffices to inspect the right endpoints of all intervals of constancy of $x$, including the left limits. Thus by~\eqref{bin:first}, $x<1$ before the switch. If the entire interval ended without a switch, $x(1+\lambda)<1$ would imply $1+\lambda-\lambda x(1+\lambda)>1$, a contradiction. The decision to switch uses only values prior to $d_*$. Since $d_*\ge1$, no switch occurs on the extra initial segment.
+
+Before the switch $d\le 1+\lambda x+y$, so player $i$ is stable at $A$ by~\eqref{bin:best}. At the two nearest cuts, \eqref{bin:bounds} follows from~\eqref{bin:first} and $x\le1$. If the entire path starts here, then $d_0<1$. At the right cut, \eqref{bin:start} follows from
+\[
+ 0\le1-x\le1-y\le1\le (1+\lambda-d_0)/\lambda .
+\]
+
+\medskip
+\noindent\emph{When player $i$ chooses $B$.}
+Begin this part at $d_s=d_*$, including the switch itself, or at the starting point $d_s=d_0$ of the entire path if it lies inside the interval with $d_0\ge1$. Fix $i$ at $B$ and restart the induction rule for the remaining players with background loads $(Q,P+1)$ at $d_s$. Write the full sums as $\alpha=X+u$, $\beta=Y+v$. In the smaller group the sums are $X+u-1,Y+v-1$. The value of $t$ has fallen by $\lambda$, and $H$ at the cut with coefficient $1$ and sums $(X,Y)$ has risen by one. The resulting difference $d-1-\lambda$ is nonpositive, so~\eqref{bin:start} at this new starting point gives
+\begin{equation}\label{bin:second}
+ 0\le1-u(d_s)\le1-v(d_s)\le (1+\lambda-d_s)/\lambda .
+\end{equation}
+Thus $u(d_s)\ge v(d_s)\ge(d_s-1)/\lambda\ge0$. At a switch determined by~\eqref{bin:switch}, the last quotient equals $x(d_*{-})\ge y(d_*{-})$, so neither sum decreases.
+
+Both sums are nondecreasing thereafter by induction. By~\eqref{bin:bounds} for the same cut in the smaller group, $u,v\le1$ until the end of the interval. Hence $d\ge1\ge\lambda u+v-\lambda$, so player $i$ is stable at $B$ by~\eqref{bin:best}. For the full group we have $0\le v\le u\le1\le d$, where $v\le u$ follows from~\eqref{bin:cut}. This proves~\eqref{bin:bounds} at both nearest cuts. If the entire path began with this choice, \eqref{bin:second} gives~\eqref{bin:start} at the right cut.
+
+With either choice the other players are stable by induction, since the fixed player's weight enters the corresponding background load. At the endpoints of the interval, \eqref{bin:bounds} gives the sums of the first $i-1$ or first $i$ players. At points of equality $t=H_k(c)$ we use the profile specified above with the first $k$ players on $B$. This substitution preserves both sums, which stay constant between consecutive intervals. Thus monotonicity holds along the entire path. If the path ends at the left endpoint of an interval, the calculation for its interior can begin when the next point arrives. All decisions depend only on the part of the path already traversed, including the choice of the extra segment and the time at which we restart the rule for the smaller group.
+
+\medskip
+\noindent\emph{The bound after passing a cut.}
+It remains to prove~\eqref{bin:past}. If the actual path passes the left endpoint $d=0$ of interval $i$, then in normalized units $E_{i-1,1}=X+d-\lambda x$ before the switch. For the cut at the left endpoint the desired bound before the switch is therefore precisely~\eqref{bin:first}. At the switch the supremum already accounts for the left limit
+\[
+ E_{i-1,1}(d_*{-})=X+d_*-\lambda x(d_*{-})=X+1 .
+\]
+Indeed, $d_*\ge1>0$. For the rest of the interval $\alpha\le X+1$, which proves the bound there as well.
+
+Return to the original units. Suppose $t=H_k(c)$ at time $\sigma$. Until interval $k+1$ begins we have $\alpha=A_k=E_{k,c}(\sigma)$, and if $k=p$ this holds until the end of the path. At every point of each subsequent interval $i\ge k+1$,
+\[
+ E_{k,c}-E_{i-1,\rho_i}
+ =(\rho_i-c)(P+B_k)+\sum_{j=k+1}^{i-1}(\rho_i b_j-a_j)\ge0 .
+\]
+The path passed the left endpoint of this interval no earlier than $\sigma$. Combining the bound from that endpoint with the last inequality gives~\eqref{bin:past} throughout the interval. In the gap that follows, the bound at the right endpoint suffices because $\alpha$ stays constant. If the path began strictly inside its first interval, no bound from the left endpoint of that interval is required on the actual path. This completes the induction. Taking the selections at the given points yields the rule of the lemma.
+\end{proof}
+
+\subsection{Coordinating the three groups}
+
+\begin{proof}[Proof of Theorem~\ref{th:binary}]
+Fix the players with only one action and add their weights to the corresponding background loads. Write $b_j$ for the resulting loads. Number the resources modulo~$3$. Each remaining menu has a unique representation $\{j,j+1\}$. Let $D_j$ be the group of players with this menu. Put
+\[
+ T_j=\sum_{i\in D_j}w_{ij},\qquad
+ x_j=\sum_{\substack{i\in D_j\\s_i=j+1}}w_{ij},\qquad
+ y_j=\sum_{\substack{i\in D_j\\s_i=j+1}}w_{i,j+1}.
+\]
+Group $D_j$ contributes $T_j-x_j$ and $y_j$ to the loads on $j$ and $j+1$, respectively. It therefore faces external loads $b_j+y_{j-1}$ and $b_{j+1}+T_{j+1}-x_{j+1}$.
+
+Start with $x_j^0=y_j^0=0$ in all three groups. At step $\ell+1$ give each group the background loads
+\[
+ Q_j^{\ell+1}=b_j+y_{j-1}^{\ell},\qquad
+ P_j^{\ell+1}=b_{j+1}+T_{j+1}-x_{j+1}^{\ell}.
+\]
+For each group continue the selection of Lemma~\ref{bin:choice}, taking $j$ as the first resource and $j+1$ as the second. Compute $x_j^{\ell+1},y_j^{\ell+1}$ from the selected equilibrium. For an empty group both sums are always zero. The background loads are nonnegative since $x_j^\ell\le T_j$. None of the six sums decreases in the first step. If none decreases in a given step, then at the next step each group's first background load cannot decrease and its second cannot increase. By the lemma both sums in each group are again nondecreasing. This proves monotonicity by induction.
+
+The pair $(x_j,y_j)$ takes at most $2^{|D_j|}$ values, including $(0,0)$. By monotonicity, once the pair changes it never returns to its former value. Thus by step
+\[
+ 1+\sum_j\bigl(2^{|D_j|}-1\bigr)
+\]
+all six sums must have agreed with their values at the preceding step at least once. Combine the profiles selected at the first such step. The external loads faced by each group in the resulting profile are exactly those for which it selected its equilibrium. When one player deviates the other groups keep their actions, so all comparisons with allowed alternatives remain valid in the full game. The fixed players have no alternative actions.
+\end{proof}

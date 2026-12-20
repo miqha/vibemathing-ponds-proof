@@ -1,0 +1,106 @@
+\subsection{A larger reward on the special resource}\label{app:twinplus}
+
+Retain the assumptions of Theorem~\ref{twin:theorem} on menus, background loads and weights, but now let $\lambda=T/R>1$. The reduction to~\eqref{twin:goal} via the bound~\eqref{twin:load} remains valid. For a group membership set $S$ put
+\[
+ Y(S)=b_C+\sum_{i\notin S}c_i,\qquad
+ T_i(x)=\lambda c_i(1+x/a_i),\qquad t_i(x)=T_i(x)-c_i.
+\]
+Conditions~\eqref{twin:goal} become
+\begin{equation}\label{twin:thresholds}
+ Y(S)\ge t_i(f(S-i))\quad(i\in S),\qquad
+ Y(S)\le T_i(f(S))\quad(i\notin S).
+\end{equation}
+For $i\notin S$ allow entry $S\to S+i$ when $Y(S)>T_i(f(S))$ and exit $S+i\to S$ when $Y(S)<T_i(f(S))$. At equality neither move is allowed. A membership set with no allowed moves gives an equilibrium once we assign the members of the group by the lexicographic rule.
+
+\begin{proposition}\label{twin:lists}
+Suppose the players can be partitioned into two lists, one of which may be empty. If for any neighbors $i,j$ in each list, with $i$ preceding $j$, we have
+\begin{equation}\label{twin:listtest}
+ c_i\le c_j,\qquad
+ \frac{a_j}{a_i}\le1+\frac{\lambda-1}{\lambda}
+                           \left(\frac{c_j}{c_i}-1\right),
+\end{equation}
+then a pure Nash equilibrium exists. For the group it suffices to take a prefix of each list.
+\end{proposition}
+
+\begin{proof}
+For $i,j\notin S$, replacing $j$ by $i$ in an optimal assignment gives $f(S+j)\le f(S+i)+(a_j-a_i)_+$, where $u_+=\max(u,0)$. By~\eqref{twin:listtest}, $c_i/a_i\le c_j/a_j$ and $\lambda(c_i/a_i)(a_j-a_i)_+\le(\lambda-1)(c_j-c_i)$. Thus
+\begin{equation}\label{twin:neighbors}
+ T_i(f(S))\le T_j(f(S)),\qquad
+ t_i(f(S+j))\le t_j(f(S+i)).
+\end{equation}
+
+Denote the union of the two prefixes of lengths $k,l$ by $S(k,l)$. For fixed $l$ and player $i$ in position $k+1$ of the first list, put
+\[
+ d_{k+1}(l)=Y(S(k,l))-T_i(f(S(k,l))).
+\]
+The quantities $d_{k+1}(l)$ decrease strictly with $k$ by the first comparison in~\eqref{twin:neighbors} and monotonicity of $f$. They are nonincreasing in $l$. Thus the number $K(l)$ of positive differences is nonincreasing in $l$. At $k=K(l)$ the first row beyond the chosen prefix cannot enter the group, and by the first comparison in~\eqref{twin:neighbors} the same holds for the entire tail. If $k>0$, then the last selected row $i$ satisfies
+\[
+ Y(S(k,l))-t_i(f(S(k,l)-i))=d_k(l)>0 .
+\]
+The second comparison in~\eqref{twin:neighbors} rules out exit for all preceding rows as well. If the tail or prefix is empty, the corresponding check is unnecessary.
+
+Similarly we obtain a nonincreasing function $L(k)$ for the second list. The iterates of the nondecreasing map $k\mapsto K(L(k))$ starting at zero are nondecreasing and stabilize on a finite set. At a fixed point $k$ with $l=L(k)$, both lists satisfy~\eqref{twin:thresholds}.
+\end{proof}
+
+\begin{proposition}\label{twin:oneorder}
+If a single list orders the values $T_i(x)$ nondecreasingly at both $x=f(\varnothing)$ and $x=f(N)$, then a pure Nash equilibrium exists.
+\end{proposition}
+
+\begin{proof}
+By affinity the order persists throughout the interval. Start with $S=N$ and at each step remove the last player in the list among those allowed to exit. When another player is removed, a previously forbidden exit remains forbidden since $Y$ increases and $f$ does not increase. Thus the indices of removed players decrease strictly. Immediately after removing $j$ we have $Y(S)<T_j(f(S))\le T_i(f(S))$ in the new set $S$ for every previously removed $i$. No player outside $S$ is allowed to enter. After at most $n$ removals~\eqref{twin:thresholds} holds.
+\end{proof}
+
+\paragraph{The first allowed move rule.}
+Fix a nondecreasing order of $a_i$, breaking ties arbitrarily. In each state take the first allowed move in this order, regardless of direction. For each $h$ let $P_h$ be the set of earlier players $k$ with $c_k<c_h$ and $c_k/a_k>c_h/a_h$. For these players put
+\[
+ d_{kh}=\frac{c_h-c_k}{a_hc_k/a_k-c_h}.
+\]
+The thresholds $T_k,T_h$ cross at $x=a_hd_{kh}$.
+
+\begin{lemma}\label{twin:cycle}
+In a cycle of the first allowed move rule, let $h$ be last in the order among the players who change their choice. Take any entry of $h$ from $U$ and any exit of this player from $V+h$ in the cycle. Include players whose choices stay fixed in the membership sets as well. Divide weights $a$ and values of $f$ by $a_h$, and weights $c$ and loads $Y$ by $c_h$. In these units $a_h=c_h=1$. Put
+\[
+ \begin{gathered}
+ D=U\setminus V,\qquad E=V\setminus U,\qquad x=f(U),\quad v=f(V),\\
+ y=Y(U),\quad y'=Y(V),\quad \delta=y-y',\quad s=1/\lambda,\quad q=1-s .
+ \end{gathered}
+\]
+Then $\varnothing\ne E\subseteq P_h$, and for each $k\in E$ with $d=d_{kh}$ we have
+\begin{equation}\label{twin:crossbounds}
+ x>d,\qquad v<qd,\qquad \delta>(y-\lambda)/\lambda>x .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We have $y>\lambda(1+x)$ and $y'<\lambda(1+v)$. If $V\subseteq U$, then $v\le x$ and $y'\ge y$, which is impossible. All players in $D$ and $E$ precede $h$, so their own moves are forbidden before both moves of $h$. For $k\in E$ we obtain
+\[
+ T_k(x)\ge y>T_h(x),\qquad
+ t_k(v)\le t_k(f(V-k+h))\le y'-1<t_h(v).
+\]
+Here we used the replacement of $k$ by $h$ with $a_h\ge a_k$. The second chain gives $c_k<1$, since otherwise $t_k\ge t_h$ on the entire nonnegative half-line. The first now gives $\alpha=c_k/a_k>1$. Hence $k\in P_h$, and the crossing points of $T_k,T_h$ and of $t_k,t_h$ are $d=(1-c_k)/(\alpha-1)$ and $qd$, respectively. Thus $x>d$ and $v<qd$.
+
+Substitute $x<(y-\lambda)/\lambda$ and $v>(y'-\lambda)/\lambda$ into the same comparisons to obtain
+\[
+ y<\lambda c_k+\alpha(y-\lambda),\qquad
+ y'-1>(\lambda-1)c_k+\alpha(y'-\lambda).
+\]
+Consequently $y-\lambda>\lambda d$ and $y'-\lambda<(\lambda-1)d<q(y-\lambda)$. This gives the last comparison in~\eqref{twin:crossbounds}.
+\end{proof}
+
+\begin{corollary}\label{twin:crossing}
+If for every $h$ and every $k\in P_h$ we have
+\[
+       \sum_{\substack{i\in P_h\\d_{ih}\le d_{kh}}}
+                        \frac{c_i}{c_h}\le d_{kh},
+\]
+then the first allowed move rule terminates from any initial membership set and yields a pure Nash equilibrium.
+\end{corollary}
+
+\begin{proof}
+In a putative cycle take a player $k\in E$ with largest $d_{kh}$ as in Lemma~\ref{twin:cycle}. In the units of the lemma,
+\[
+ d_{kh}<x<\delta=\sum_{i\in E}c_i-\sum_{i\in D}c_i
+                      \le\sum_{i\in E}c_i\le d_{kh},
+\]
+a contradiction. The set of possible memberships is finite, so the rule terminates. To test the condition, it suffices to sort each $P_h$ by $d_{ih}$ and compare cumulative sums at the ends of blocks of equal values. This takes $O(n^2\log(n+1))$ comparisons and arithmetic operations.
+\end{proof}

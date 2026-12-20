@@ -1,0 +1,532 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{Libertinus Serif}}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=23mm]{geometry}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdflang={en-US},pdftitle={Additional Results on Proportional Resource Sharing},pdfauthor={Mikhail Sukhorukov}}
+\setcounter{tocdepth}{1}
+\setlength{\parskip}{0pt}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Additional Results on\\Proportional Resource Sharing}
+\author{Mikhail Sukhorukov}
+\date{December 20, 2026}
+\begin{document}
+\maketitle
+\noindent
+These notes supplement the preprint \emph{Pure Nash Equilibria under Proportional Resource Sharing}. Section~\ref{app:wall} gives a criterion for the existence of a game without a pure Nash equilibrium when all players have access to three resources and all background loads are zero. Whether the criterion holds for any number of players $n\ge6$ remains open. The data and certificates are included in the computational supplement to the preprint (\texttt{supplement/} at the repository root).
+
+\paragraph{Model.}
+Let $N=\{1,\ldots,n\}$ be the set of players and $J=\{1,\ldots,m\}$ the set of resources, with $n,m\ge1$.
+Each player $i$ has a nonempty menu $M_i\subseteq J$ and chooses a single resource $s_i\in M_i$. The rewards $r_j$ and weights $w_{ij}$ are positive, and the background loads $b_j$ are nonnegative. For a profile $s$, write
+\[
+  L_j(s)=\sum_{h:s_h=j}w_{hj},\qquad
+  u_i(s)=\frac{r_jw_{ij}}{b_j+L_j(s)},\quad j=s_i .
+\]
+A profile $s$ is a pure Nash equilibrium if for every $i$ and every $k\in M_i\setminus\{s_i\}$,
+\[
+  u_i(s)\ge u_i(s^{i\to k})=\frac{r_kw_{ik}}{b_k+L_k(s)+w_{ik}} .
+\]
+Here $s^{i\to k}$ denotes the profile after player $i$ alone moves to $k$. Unless otherwise stated, all menus are full and all background loads are zero.
+
+\paragraph{Preliminary results.}
+We use two theorems from \S\,2 of the preprint and retain their original numbering.
+
+\begin{theorem}\label{th:small}
+If all players have access to all three resources, the background loads are zero and $1\le n\le5$, then a pure Nash equilibrium exists for all positive weights and rewards.
+\end{theorem}
+\begin{theorem}\label{th:binary}
+Suppose there are three resources, the background loads are nonnegative and $1\le |M_i|\le2$ for every $i$. Then a pure Nash equilibrium exists for any number of players and all positive weights and rewards.
+\end{theorem}
+
+\noindent
+Mikhail Sukhorukov directed the research. A language model helped search for proofs, perform computations and check the arguments. The results have yet to undergo independent review by a human expert or end-to-end formal verification in Lean.
+
+\begingroup
+\makeatletter
+\renewcommand*\l@section[2]{\addvspace{.23em}\@dottedtocline{1}{0em}{2.1em}{#1}{#2}}
+\makeatother
+\small\tableofcontents
+\endgroup
+\clearpage
+
+\appendix
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theHsection}{S\arabic{section}}
+
+\input{faces.tex}
+\input{background.tex}
+
+\section{Four players and the reduction to smaller games}\label{sec:small}
+
+\subsection{Three free players with fixed background loads}\label{app:background}
+\begin{lemma}
+A game with three players, each with access to all three resources, has a pure Nash equilibrium for arbitrary positive weights and rewards and fixed background loads $b_j\ge0$. The payoff on $j$ is computed using the load $b_j+L_j(s)$.
+\end{lemma}
+\begin{proof}
+First suppose that $b_j>0$ and the rewards are pairwise distinct. Divide each column and its background load by $b_j$ to normalize all background loads to one. Order the rewards, divide them by the smallest reward and denote the logarithms of the resulting rewards by $p_j$. Renumber the players in nonincreasing order of their weights on the resource with the highest reward. On each resource there are four positive terms, the unit background load and the three weights. For any nonempty set $U$ of their indices, let $Y_U$ denote the logarithm of the sum over $U$. We suppress the resource index on $Y$ throughout.
+
+For pairwise disjoint nonempty sets $U,V,T$, we have $Y_{U\cup V}>\max(Y_U,Y_V)$ and
+\[
+ Y_{T\cup U}+Y_{T\cup V}>Y_T+Y_{T\cup U\cup V}.
+\]
+The second inequality follows from $(t+u)(t+v)-t(t+u+v)=uv>0$, where $t,u,v$ are the respective sums. Moreover, if $Y_U\ge Y_V$, then
+\[
+ 0\le Y_{T\cup U}-Y_{T\cup V}\le Y_U-Y_V .
+\]
+If $Y_U>Y_V$, both bounds are strict by $u>v$ and $(t+u)v<(t+v)u$. For equal sums, both differences vanish.
+
+The log payoff of player $i$ on $j$ is $p_j+Y_{\{i\}}-Y_{M_j}$, where $M_j$ contains the index of the background load and the indices of all players on $j$. When $i$ moves to a new resource, we add $i$ to its set of occupants. Requiring a strictly profitable deviation in each of the 27 profiles gives 27 disjunctions of six strict linear inequalities each. Together with the properties and normalizations above, these form a system of 994 assertions. A core of 174 assertions, including all 27 profile disjunctions, yields a contradiction. The computational supplement contains the full formula, the core and a verifiable derivation with 51\,790 nodes. The checker derives false with no undischarged assumptions. A separate program reconstructs the full formula from the identities and the description of deviations above.
+
+If some background loads vanish or some rewards coincide, suppose there is no equilibrium. Choose one strictly profitable deviation in each profile. All the chosen strict inequalities persist under small perturbations of the background loads and rewards because each denominator includes the player's own positive weight. We can make all background loads positive and all rewards pairwise distinct, a contradiction.
+\end{proof}
+
+\subsection{The largest reward is at least twice the smallest}
+Let $R=r_A\ge S=r_B\ge T=r_C>0$, with $R\ge2T$.
+Write $a_p=w_{pA}$, $b_p=w_{pB}$, $c_p=w_{pC}$ and
+$A(p;q)=Ra_p/(a_p+a_q)$. Define $B(p;q)$ and $C(p;q)$ analogously.
+By the lemma in Section~\ref{app:background}, we can fix one of the four players on a given resource and take an equilibrium of the remaining players. The fixed player's weight enters the load on that resource.
+
+Choose $h$ with maximal $a_h$, fix this player on $A$ and take such a conditional equilibrium. We need only consider the case where $h$ has a profitable deviation.
+If $h$ is alone on $A$, the payoff is $R$. If $B$ is empty and another player shares $A$ with $h$, this other player receives at least $S$, and $h$ receives at least as much.
+Thus $B$ is occupied and either one or two other players share the resource with $h$.
+
+\emph{Two other players on $A$.} Let them be $i,j$ and let $k$ be alone on $B$.
+Denote the original payoffs of the occupants of $A$ by $U_p$. Then
+$U_h\ge U_i,U_j\ge T$. Move $h$ to $B$, where
+$B(h;k)>U_h$. If $b_h\le b_k$, player $k$ earns at least as much as player $h$,
+and moving to $A$ would yield at most $U_h$ since $a_k\le a_h$. Both players
+remaining on $A$ earn more than before, and moving to $B$ has become less attractive to them.
+If $b_h>b_k$, let $k$ choose a best response. The resulting load on $A$ is at most the initial load, and $B$ still contains $h$, whose weight on this resource exceeds that of its former occupant $k$. Hence neither $B$ nor $C$ offers a profitable deviation for $i,j$.
+In both cases $h$ earns at least $B(h;k)$, returning to $A$ would yield at most $U_h$, and moving to $C$ would yield at most $T$. This gives an equilibrium.
+
+\emph{One other player $i$ on $A$.} Let $E>0$ be the initial total weight on $B$. Either both remaining players are on $B$, or $k$ is on $B$ and $l$ on $C$. Set
+$U_h=A(h;i)$, $U_i=A(i;h)$, $V_p=Sb_p/(b_p+E)$.
+Then $V_h>U_h\ge R/2\ge T$ and $U_h\ge U_i\ge V_i$.
+It follows that $b_h>E$ (since $U_h\ge S/2$), $b_h>b_i$ and
+\[
+  \frac{a_h}{a_i}=\frac{U_h}{U_i}
+  <\frac{V_h}{V_i}
+  =\frac{b_h}{b_i}\frac{b_i+E}{b_h+E}<\frac{b_h}{b_i}.
+\]
+If $l$ is on $C$, we also have $B(l;k)\le T<V_h=B(h;k)$.
+Consequently, $h$ has greater weight on $B$ than any of the other three players.
+
+Now fix $h$ on $B$ and take an equilibrium of the others. Resource $A$ is occupied, since any of the three players would earn more by moving to an empty $A$. We show that to establish stability of $h$, it suffices to rule out a profitable move to $A$.
+If $h$ is alone on $B$, moving to $C$ is unprofitable. If $C$ is empty, every player sharing $B$ with $h$ earns at least $T$, and $h$ earns more than each of them. In the remaining case exactly two players are on $B$ and one on $A$, so moving to $A$ would give $h$ at least $R/2\ge T$.
+
+If $i$ is on $B$ and the load on $A$ is $L$, conditional stability of $i$ gives
+$u_h=(b_h/b_i)u_i>(a_h/a_i)u_i\ge Ra_h/(L+a_i)\ge Ra_h/(L+a_h)$.
+Suppose $i$ is off $B$. Then $L\ge a_i$. If $i$ is on $C$, this follows from
+$Ra_i/(L+a_i)\le T\le R/2$. Thus moving to $A$ gives $h$ at most $U_h$, and $h$ is stable provided the total weight of the other players on $B$ does not exceed $E$. This always holds if the initial profile consisted of two pairs. In the other case $E=b_k$. If both $k,l$ were on $B$, then $i$ would be on $A$ and $l$ would receive less than $B(l;k)\le T$ while $C$ was empty. Thus instability is possible only when the pair $h,l$ shares $B$ and $b_l>b_k$. Then $T\ge B(l;k)>S/2$. If $C$ were empty, conditional stability would give the free player $l$ at least $T$ on $B$. The fixed player $h$ would earn strictly more than $l$ since $b_h>b_l$. Summing their payoffs would give $S>2T$, contrary to $S<2T$. Hence $C$ is occupied. Players $i,k$ therefore occupy $A,C$ in some order, one on each.
+
+\subsection{Returning to the resource with the largest reward}
+Denote the payoffs of the pair $h,l$ by $x_h,x_l$.
+If $h$ is stable, we have an equilibrium of the full game. Otherwise, returning to $A$ is profitable and gives $h$ at most $U_h$. Hence $x_h<U_h<V_h$.
+Player $l$ is stable when alone on $B$ with $h$ on $A$. Moving to $A$ yields no more than it did against the previous sole occupant, since $a_h$ is maximal, and moving to $C$ yields at most $T\le S$.
+
+\emph{Initially $i$ was on $A$ and $k$ on $C$.} Player $k$ has no incentive to leave $C$, since moving to $A$ has become less attractive and $B(k;l)<S/2<T$.
+Player $i$ earns $U_i$, and $B(i;l)<B(i;k)\le U_i$. If $i$ is unstable, move this player to $C$, so that $C(i;k)>U_i$.
+Now only $k$ may wish to move. Player $h$ is alone on $A$, and returning would give $i$ only $U_i$. If $k$ chooses $A$ as a best response, then $a_k\le a_i$ by the earlier conditional stability inequality $A(k;i)\le T\le R/2$. Thus the payoff of $h$ with $k$ on $A$ is at least $U_h>x_h$ and at least $T$. For $i$, now alone on $C$, moving to either $A$ or $B$ yields at most $U_i<T$.
+
+If a best response for $k$ is $B$, we show that $c_i>c_k$.
+Since $C(i;k)>U_i\ge C(i;l)$, we have $c_k<c_l$, whence
+$x_l\ge C(l;k)>T/2$. If $U_i\le T/2$, we would have
+$U_h=R-U_i\ge3T/2$, $B(h;k)>U_h$ and $S>3T/2$.
+Since $B(l;k)\le T$, this would imply
+\[
+  \frac{b_h}{b_l}>
+  \frac{3(S-T)}{2S-3T}\ge\frac{2S-T}{T}.
+\]
+The last inequality is equivalent to $(2T-S)(4S-3T)\ge0$.
+But then $x_l=S/(1+b_h/b_l)<T/2$. Thus $C(i;k)>U_i>T/2$,
+which gives $c_i>c_k$. After $k$ moves to $B$, player $l$ earns more than when paired with $h$, and moving to $A$ or $C$ is no better than it was against $i$ or $k$, respectively, since $a_h\ge a_i$ and $c_i>c_k$. Player $h$ is alone on $A$. For $i$, alone on $C$, the previous upper bounds $U_i$ still apply to both deviations. All players are stable.
+
+\emph{Initially $k$ was on $A$ and $i$ on $C$.} We have
+$A(i;k)\le T\le R/2$, hence $a_k\ge a_i$. Moreover,
+$U_i=A(i;h)\le A(i;k)\le T$. After $h$ returns, only $k$ may wish to move, since $B(i;l)<B(i;k)\le U_i$ and moving to $A$ has become less attractive to $i$. If $k$ chooses $B$, then $h$ is alone on $A$ and $i$ is stable by the same bounds. Player $l$ earns more than $x_l$, and moving to $A$ is no better than it was against $k$ since $a_h\ge a_k$. Player $i$ remains on $C$.
+
+If $k$ chooses $C$, only $i$ may become unstable.
+Moving to $A$ or $B$ would give this player $U_i$ or $B(i;l)<B(i;k)\le U_i$, respectively.
+If a profitable deviation exists, move $i$ back to $A$. Player $h$ earns
+$U_h>x_h$ with $U_h\ge T$, and player $i$ has chosen a best response. Player $k$ now earns the entire reward $T$ on $C$. Joining $h,i$ on $A$ would yield less than the earlier payoff $A(k;h)$, which the move to $C$ strictly improved upon, and the payoff from moving to $B$ is unchanged. Player $l$ is stable alone, as shown above.
+This completes the analysis for $R\ge2T$, including equality.
+
+\subsection{A certificate for rewards close in value}
+First suppose that \(T<S<R<2T\). Divide the rewards by \(T\), number the players
+\(0,1,2,3\) in nonincreasing order of their weights on \(A\), then divide each column by the weight of player~0 in that column. All payoff ratios are preserved. Write \(x^j_i=\log_2 w_{ij}\),
+\(e^j_{ik}=\log_2(w_{ij}+w_{kj})\) and \(p_j=\log_2(r_j/T)\)
+for the logarithms of the normalized quantities (the formula for \(p_j\) uses the original rewards). Then \(p_C=0<p_B<p_A<1\), \(x^j_0=0\),
+\(x^A_0\ge x^A_1\ge x^A_2\ge x^A_3\) and \(e^j_{ii}=1+x^j_i\).
+
+Temporarily suppress the column index. The formal variables
+\(x_i,e_{ik}=e_{ki}\) must satisfy
+\[
+\begin{gathered}
+ \max(x_i,x_k)<e_{ik}\le1+\max(x_i,x_k),\qquad
+ 2e_{ik}\ge2+x_i+x_k \quad(i\ne k),\\
+ 0\le e_{ik}-e_{ih}\le x_k-x_h \quad(x_k\ge x_h),\\
+e_{ik}<e_{ih}+e_{kh}-x_h \quad(i,k,h\text{ distinct}).
+\end{gathered}
+\]
+The indices in the second line are distinct, and both bounds are strict when \(x_k>x_h\).
+The first line follows by bounding a sum in terms of the maximum and the geometric mean.
+For the second, divide \(a_i+a_k\) by \(a_i+a_h\), where \(a_i=2^{x_i}\).
+The third follows by expanding
+\((a_i+a_h)(a_k+a_h)-a_h(a_i+a_k)=a_i a_k+a_h^2\).
+Finally, for arbitrary indices, including repeated ones,
+\(e_{ik}+e_{hv}-e_{ih}-e_{kv}\) has the same sign as
+\((x_i-x_v)(x_h-x_k)\). Indeed,
+\[
+ (a_i+a_k)(a_h+a_v)-(a_i+a_h)(a_k+a_v)
+ =(a_i-a_v)(a_h-a_k).
+\]
+These signs can be specified by finite Boolean combinations of linear equalities and inequalities.
+
+Consider all profiles \(s\) in which all three resources are occupied.
+There are three ways to choose the resource with two occupants, six ways to choose the pair and two ways to assign the other two players to the remaining resources. This gives \(3\cdot6\cdot2=36\) profiles. In each profile the current log payoff \(c_i(s)\) is \(p_{s_i}\) for a player alone on a resource and
+\(p_{s_i}+x_i^{s_i}-e_{ik}^{s_i}\) for a player paired with \(k\).
+If player \(i\) strictly benefits from moving to \(j\ne s_i\), then necessarily
+\[
+ \bigwedge_{k:\,s_k=j}
+ \bigl(p_j+x_i^j-e_{ik}^j>c_i(s)\bigr).
+\]
+When the destination has one occupant, this is precisely the payoff comparison.
+When it has two occupants, removing either increases the entrant's payoff, so both inequalities are necessary. If all 36 profiles are unstable, at least one such conjunction holds in each profile.
+
+This finite system of normalizations, logarithmic bounds and 36 disjunctions has a certificate of infeasibility.
+The certificate uses only 484 of the 2637 constraints, including 28 profile disjunctions.
+The constraints were reconstructed from the payoff formula separately from the verification of the derivation of a contradiction. Checking the 98\,721 nodes of the derivation uses Boolean rules and rational arithmetic. The root has no undischarged assumptions.
+Thus at least one of the 36 profiles is stable.
+The computational supplement contains the input and certificate in
+\texttt{output/section21/log\_pair\_relaxation/}
+(\texttt{core\_input.smt2} and \texttt{core\_proof.sexpr}). The checker
+\texttt{check\_core\_proof.py} is in the neighboring directory
+\texttt{audit\_general/}.
+
+For \(R<2T\), a limiting argument covers ties between rewards.
+Take \((R+2\varepsilon,S+\varepsilon,T)\) with
+\(0<2\varepsilon<2T-R\) and \(\varepsilon\downarrow0\).
+For each $\varepsilon$, choose an equilibrium among the 36 profiles occupying all resources. The same profile recurs along a subsequence.
+Its equilibrium conditions are weak inequalities between continuous functions of the rewards, so the profile remains stable in the limit.
+
+\subsection{Adding players of small weight}
+\begin{lemma}
+If a game without a pure Nash equilibrium exists for \(n\) players, then such a game exists for every \(N\ge n\) with the same three rewards.
+\end{lemma}
+\begin{proof}
+Fix one strictly profitable deviation in each original profile.
+Add \(N-n\) players, assigning each of them weight
+\(\varepsilon>0\) on each resource. Whatever their choices, the additional load on each resource lies between \(0\) and \((N-n)\varepsilon\). As
+\(\varepsilon\downarrow0\), both payoffs in each chosen comparison converge to their original values, since the deviating player's own weight is positive. There are finitely many comparisons and profiles. A single value of
+\(\varepsilon>0\) preserves all the chosen strict improvements. Thus in each extended profile one of the original players can strictly improve their payoff.
+\end{proof}
+Applying this lemma with \(N=4\) extends equilibrium existence from four players to all smaller games.
+
+\section{Repeated rows of the weight matrix}\label{sec:types}
+Two players have the same type if all their weights coincide. For $n=5$ and $m=3$, a pure Nash equilibrium exists whenever at least three players have identical rows of weights. The remaining two rows and the positive rewards are arbitrary. The weight spread $\rho=\max_{j\in J}(\max_i w_{ij}/\min_i w_{ij})$ can be arbitrarily large in this class. Scaling the columns makes the common row $(1,1,1)$. Once we fix the choices of the two exceptional players, there are ten possible triples of occupancy counts for the remaining players, giving $9\cdot10=90$ configurations in total.
+
+We describe the certificate for these 90 configurations. Denote the weights of the three types on resource $j$ by $v_0^j,v_1^j,v_2^j$. If $c_h$ players of type $h$ occupy $j$, the reciprocal payoff of a player of type $d$ on this resource is
+\[
+ \sum_{h=0}^2 c_h X^j_{dh},\qquad X^j_{dh}=\frac{v_h^j}{r_j v_d^j}.
+\]
+When a player moves, the corresponding count $c_d$ at the destination increases by one. Thus a strict improvement yields a strict linear inequality in $X$. Adding necessary constraints on the signs of linear forms implied by the fractional representation of $X$ gives a finite system. The certificate derives a contradiction from the requirement that a strict improvement exist in all 90 configurations. The complete derivation of the constraints appears in \href{https://github.com/miqha/vibemathing-ponds-proof/blob/main/en/details/five-certificate.tex}{\texttt{details/five-certificate.tex}}. The formula and the checker are included in the computational supplement.
+
+Two further results on repeated rows hold for arbitrary numbers of players. With two row types, an equilibrium exists for all population sizes, any finite number of resources accessible to all players and any fixed nonnegative background loads. In games with zero background loads, for each fixed finite set of types and each distinguished type, there exists a number $K$ such that if every other type has at least $K$ players, an equilibrium exists for every nonnegative population size of the distinguished type and all positive rewards. The bound $K$ may depend on the set of rows, but it is chosen before the population sizes and rewards. The computational supplement contains proofs of these population results (\href{https://github.com/miqha/vibemathing-ponds-proof/blob/main/en/details/two_populations.md}{\texttt{details/two\_populations.md}} and \href{https://github.com/miqha/vibemathing-ponds-proof/blob/main/en/details/one-scarce-type.md}{\texttt{details/one-scarce-type.md}}).
+
+\section{The boundary of equilibrium existence}\label{app:wall}
+
+\subsection{Cycles and boundary games}\label{sec:cycles}
+Call a matrix $W$ \emph{covered} if the game $(W,r)$ has an equilibrium for every $r>0$. A move $e=(s,i,j,k)$, where $j=s_i$ and $k\ne j$, defines an arc $j\to k$ with threshold
+\[
+ T_e(W)=\frac{w_{ij}(L_k(s)+w_{ik})}{w_{ik}L_j(s)} .
+\]
+For $r_j=\exp(x_j)$, the logarithm of the ratio of the new payoff to the old one is $x_k-x_j-\log T_e$. Choose one move for each profile. Let $\mathcal F$ denote the set of all such selections. For $F\in\mathcal F$, let $D$ denote a simple directed cycle of the selected arcs on the resources and put $P_D=\prod_{e\in D}T_e$. Arcs of the same cycle may come from different profiles.
+
+\begin{proposition}\label{prop:margin}
+Let $m\ge2$. The maximum margin of strictly profitable deviations over all reward vectors is
+\begin{equation}
+g(W)=\max_{x\in\mathbb R^m}\min_{s\in J^N}\max_{e\text{ from }s}
+       (x_k-x_j-\log T_e(W))
+=\max_{F\in\mathcal F}\min_{D\text{ in }F}
+       \frac{-\log P_D(W)}{|D|}.
+ \label{eq:margin}
+\end{equation}
+The matrix is covered if and only if $g(W)\le0$. If $\Delta_{ij}=\log w'_{ij}-\log w_{ij}$ and $R_j=\max_i\Delta_{ij}-\min_i\Delta_{ij}$, then
+\[
+ |g(W')-g(W)|\le\max_{j\ne k}(R_j+R_k).
+\]
+\end{proposition}
+
+If $g(W)<0$, every reward vector admits a strict equilibrium. If $g(W)=0$, the matrix is covered, and for some reward vector every equilibrium admits a payoff-neutral move. We prove the formula and the bound below.
+
+\begin{theorem}\label{th:wall}
+Fix $m=3$ and $n\ge3$. A game without a pure Nash equilibrium exists for this $n$ if and only if there are a covered rational matrix $W^0$, positive rational rewards $r^0$, a single coordinate $q=w_{ij}$ and a sign $\sigma\in\{-1,1\}$ with the following properties.
+
+The game $(W^0,r^0)$ has exactly three or four equilibria. At most three players in total have a payoff-neutral move in at least one of these equilibria. One such move can be chosen from each equilibrium so that the selected arcs contain a cycle and every simple directed cycle $D$ of these arcs satisfies
+\[
+ P_D(W^0)=1,\qquad \sigma\,\partial_q\log P_D(W^0)<0 .
+\]
+\end{theorem}
+
+With this sign of the derivative, we can perturb the weight and then adjust the rewards to make all the selected moves strictly profitable. The original strictly profitable deviations in the remaining profiles persist. The proof of necessity, including rationality and the bounds on the numbers of profiles and players, appears later in this appendix.
+
+Auxiliary games with background loads give another reduction. If a counterexample for three resources exists for some $n$, then for the same $n$ there is a rational game with positive background loads and exactly two or three equilibria. We can select one payoff-neutral move from each equilibrium so that the arcs form a pair of opposite arcs or a directed triangle and
+\[
+             \prod_{(i:j\to k)} \frac{w_{ik}}{w_{ij}}<1 .
+\]
+A small simultaneous decrease in the background loads can make all these moves strictly profitable. Converting back to a game with zero background loads may add three players. The proof appears in Appendix~\ref{app:backgroundwall}.
+
+A further restriction concerns the profiles from which profitable moves originate. If there is no equilibrium, then for any selection of one strict improvement from each profile, there exist two players whose selected moves each form a cycle on that player's actions in profiles minimizing a common function of the loads with player-specific linear shifts. Proposition~\ref{face:two} gives the construction. These cycles involve the actions of individual players. In Theorem~\ref{th:wall}, a cycle on resources may consist of moves by different players.
+
+\subsection{Maximum margin and consistency of comparisons}
+We prove Proposition~\ref{prop:margin}. For fixed $x$, a move maximizing the log payoff gain can be chosen independently in each profile. Thus the minimum over profiles on the left of \eqref{eq:margin} equals the maximum over $F$ of the minimum gain over the arcs of $F$. We may interchange the supremum over $x$ and the maximum over the finite set $\mathcal F$.
+
+Fix $F$. The profile in which all players occupy resource $j$ gives an arc leaving $j$. Thus the graph $F$ has a simple cycle. If the gain on every arc is at least $t$, summing over a cycle gives $t\le-\log P_D/|D|$. Take $t$ to be the minimum of these upper bounds. Assign length $\log T_e+t$ to arc $e:j\to k$. Every simple cycle has nonpositive length, hence so does every closed walk. Add a new vertex with an arc of length zero to each resource. The maximum length of a walk from the new vertex to $j$ is finite and attained, since removing cycles cannot decrease the length. Denoting this maximum by $x_j$, we obtain $x_k\ge x_j+\log T_e+t$ for every arc. This proves the formula and attainment of the maximum.
+
+When the weights in column $j$ change, the change in the logarithm of the sum of weights over any nonempty group lies in the interval $[\min_i\Delta_{ij},\max_i\Delta_{ij}]$. The logarithm of an individual player's share within that group therefore changes by at most $R_j$ in absolute value. Thus the absolute change in $\log T_e$ for an arc $j\to k$ is at most $R_j+R_k$. The bound for $g$ follows from the right side of \eqref{eq:margin}. Finally, $g>0$ is equivalent to the existence of rewards for which every profile admits a strictly profitable move.
+
+\subsection{Strict comparisons on a subgraph}
+
+Fix the weight matrix. A move $e=(s,i,j,k)$ takes player $i$ from resource $j=s_i$ to $k$. Let $O$ be the set of occupants of $j$ before the move and $I$ the set of occupants of $k$ after the move. Both groups contain $i$. Write the player's share and the threshold of the move as
+\[
+ p_{ij}(S)=\frac{w_{ij}}{\sum_{h\in S}w_{hj}},\qquad
+ T_e=\frac{p_{ij}(O)}{p_{ik}(I)}.
+\]
+The move is strictly profitable if and only if $x_k-x_j>\log T_e$, where $x_j=\log r_j$.
+Each edge of the resource graph is labeled by a specific move. Consecutive edges of a path may have different source profiles.
+
+\textbf{Path and cycle lemma.}
+A feasible system of weak comparisons $x_k-x_j\le\log T_e$ implies a new inequality $x_b-x_a\le\log U$, $a\ne b$, if and only if there is a path from $a$ to $b$ with threshold product at most $U$. A finite set of prescribed strict improvements can be realized by some reward vector if and only if every simple directed cycle $D$ of the set satisfies
+\begin{equation}\label{eq:wall-cycle}
+ P_D:=\prod_{e\in D}T_e<1.
+\end{equation}
+
+\emph{Proof.} In the first system all cycles have nonnegative length. Summing along a path gives the claim. If no suitable path exists, add an edge $b\to a$ of length $-\log U-\varepsilon$. For sufficiently small $\varepsilon>0$, there are still no negative cycles, since there are only finitely many simple cycles. Shortest distances from a new vertex connected to all resources by zero-length edges satisfy the extended system and violate the proposed inequality. For strict improvements, necessity follows by summing around a cycle. For sufficiency, add the same $\varepsilon>0$ to each length $\log T_e$, choosing it small enough that all cycles have nonpositive length. Maximum path lengths from the new vertex are finite and give the required $x_j$. \hfill$\square$
+
+Recall that a matrix is \emph{covered} if it admits an equilibrium for every positive reward vector. A matrix is uncovered if and only if one can choose one move from each profile so that~\eqref{eq:wall-cycle} holds. This condition is a finite Boolean combination of sign tests on polynomials in the weights, since all threshold denominators are positive.
+
+\subsection{Two arcs for fixed weights}
+
+Fix an uncovered matrix. In the plane $\sum_jx_j=0$, choose a connected component $D$ of the open set of log rewards for which there is no equilibrium. This component is bounded. Indeed, put $\eta=\min_{i,j}\frac{w_{ij}}{\sum_h w_{hj}}$. If the ratio of the highest reward to the middle reward is at least $1/\eta$, the profile in which all players choose the highest-reward resource is stable. If the ratio of the middle reward to the lowest reward is at least as large, an equilibrium on the two higher-reward resources is also stable against moves to the third. Each player in this equilibrium can guarantee a payoff of at least $\eta$ times the middle reward by choosing the middle resource. Here we apply Theorem~\ref{th:binary} with each player's menu restricted to the two higher-reward resources.
+
+Maximize $\max_j x_j$ over the closure of $D$. Let $J$ index a largest coordinate at a maximizer. This point lies on the boundary and admits an equilibrium. Approaching it from within $D$, we may pass to a subsequence and fix one strictly profitable move from each profile. In every boundary equilibrium the selected move is payoff-neutral. On the corresponding edge $j\to k$, the increments in log rewards satisfy $d_j<d_k$. These arcs contain a spanning tree directed away from root $J$. Otherwise place all vertices unreachable from $J$ below the reachable ones, preserving the original strict order along edges within each part. There are no edges from the reachable part to the other part. Increasing the gap and subtracting the mean then gives $d_J>0$. All sufficiently small increments satisfying the prescribed strict inequalities destroy the boundary equilibria and preserve the original strictly profitable moves in all other profiles. The intersection of this cone with a small disk is convex and meets $D$, so it lies in $D$. This contradicts maximality of $x_J$. The two edges of the tree come from distinct profiles, since only one move was chosen per profile.
+
+\subsection{Ruling out persistent indifference}
+
+We need one more local observation for $n\ge3$. Suppose that in an equilibrium the sole occupant $p$ of resource $B$ is indifferent between staying and moving to an empty $C$. Then every game in a neighborhood of these weights and rewards admits an equilibrium. Indeed, $r_B=r_C=b$, and the other $n-1$ players form a group $Y$ on $A$ with reward $R\ge(n-1)b$. Set $a_i=w_{iA}$, $S=\sum_{i\in Y}a_i$ and $t=bS/R$. The equilibrium conditions give $a_i\ge t$ for $i\in Y$ and $a_p\le Rt/(R-b)\le2t$. In a nearby game, order the two lower rewards as $q_1\ge q_2$. At the original point, joining an occupied lower-reward resource gives strictly less than $q_2$ for every pair of players. These strict comparisons persist in a neighborhood.
+
+If $a_p\ge t$, any group of $n-2$ players on $A$ has total weight at most $S$. When the group includes $p$, the two players removed from $Y$ compensate for this player's weight. Hence all $n-2$ occupants of $A$ in such a group receive at least $b$ at the original point and strictly prefer staying to joining either occupied lower-reward resource throughout a neighborhood. Write $R'$ for the current highest reward. Over groups $K$ on $A$ with $m=n-|K|\le2$, maximize
+\[
+ \log\sum_{i\in K}w_{iA}+c_m,\qquad c_0=0,\qquad
+ c_m-c_{m-1}=\log\frac{R'}{R'-q_m}\quad (m=1,2).
+\]
+When a player leaves $A$, increasing the number of players off $A$ from $m-1$ to $m$, the objective increases exactly when the departing player's old payoff is less than $q_m$. The reverse comparison corresponds to returning. Assign the remaining players, one each, to the $m$ best of the two lower-reward resources. Maximality rules out moves from $A$ to a vacant resource and moves back to $A$ (each of the $m$ players earns at least $q_m$). For $m=2$, the bound above applies to occupied resources.
+
+If $a_p<t$, place $p$ on the better of the two lower-reward resources and leave $Y$ on $A$. Player $p$ strictly prefers staying to moving to $A$ throughout a neighborhood. If a player must leave $A$, move a player $h$ of minimum current weight to the empty resource. For a sufficiently small perturbation, this can happen only for an original minimum $a_h=t$. After this departure, at the original parameter values the remaining occupants of $A$ earn strictly more than $b$, and moving to $A$ would give $p$ a payoff of $Ra_p/(S-t+a_p)<b$. Continuity preserves these strict comparisons, and $h$ rejects an immediate return since the move was profitable. This proves the local claim.
+
+\subsection{Varying a single coordinate}
+By Theorem~\ref{th:small}, we may assume $n\ge6$ when proving necessity.
+
+
+There is an open region of covered matrices around the all-ones matrix, since the weight spread condition holds strictly at $\rho=1$. Every uncovered matrix likewise has an open neighborhood of uncovered matrices. Choose a point in each of two corresponding open boxes and join them by changing one coordinate at a time. We specify below how to choose the endpoints in general position.
+
+Form a finite list of polynomials. Include the numerators of $P_D-1$ for every possible simple directed cycle. For every two moves involving different pairs of resources, include all payoff comparisons at the rewards determined by indifference for both moves, as well as comparisons between the rewards themselves. Up to a common scale, these rewards are rational functions of the weights. Also include differences between thresholds in the same orientation and differences between thresholds and one. Factor the nonzero polynomials on the list into irreducible factors over $\mathbb Q$. We can choose rational endpoints so that on each axis-parallel segment, with varying coordinate $q$, all factors independent of $q$ and the leading coefficients of the remaining factors are nonzero, and distinct factors depending on $q$ have no common root. Nonvanishing resultants ensure the last property, since distinct primitive factors are coprime over the field of rational functions in the remaining variables. For each segment, the fixed coordinates vary independently over open intervals, and the path has finitely many vertices. We can therefore also avoid zeros of all factors at the vertices.
+
+At the first transition to uncovered matrices, exactly one factor $H$ vanishes. Approach this point along the segment through uncovered matrices. For each, choose a tree as above, then arbitrarily close rewards inside $D$ for which both tree moves are strictly profitable. Retain both moves as witnesses in their source profiles. Along a subsequence the tree and the selection of moves from all profiles are fixed. Normalize one reward to one. The two thresholds determine the rewards that make the tree moves payoff-neutral, so these rewards have a positive finite limit $r^0$. We may choose the rewards from $D$ to have the same limit. The central matrix $W^0$ is covered since the set of uncovered matrices is open. Let $E$ be the set of all equilibria of $(W^0,r^0)$. In each $s\in E$ the selected move is payoff-neutral. Both source profiles of the tree belong to $E$. If the arcs selected from $E$ contained no cycle, slightly increasing the $x_j$ in topological order would destroy all equilibria for the fixed covered matrix. Hence these arcs contain a cycle. The two tree arcs come from different profiles and by themselves form no cycle. Since one arc was chosen per profile, $|E|\ge3$. For each such cycle $P_D=1$ at the center, while $P_D<1$ along the subsequence on the counterexample side.
+
+As a function of $q$, the product $P_D$ of any simple cycle is constant or has a nowhere vanishing derivative. Indeed, its contribution from the resource containing $q$ is a ratio of two reciprocal shares. Each is a constant, $(q+c)/d$ or $(q+c)/q$ for $c\ge0$, $d>0$. Apart from linear fractional functions, their ratios give, up to a constant factor and inversion, $q(q+c)/(q+b)$, with derivative $(q^2+2bq+bc)/(q+b)^2>0$. For every simple cycle $D$ of moves selected in $E$, we have $P_D=1$ at the center and $P_D<1$ along the subsequence above. Thus $P_D$ is nonconstant in $q$, and the equation $P_D=1$ has a simple root. Near the center, $P_D-1=H g_D$, where $g_D$ is smooth, $g_D(W^0)\ne0$ and $\partial_q H(W^0)\ne0$. In a sufficiently small neighborhood, the signs of the tests are constant separately on the surface $H=0$ and on each side of it. In particular, coverage, the set $E$, the order of the tree rewards and all indifferences persist on the surface. The preceding local argument rules out a payoff-neutral move by a sole occupant to an empty resource in any profile in $E$.
+
+The center can be chosen rational. The factor of the cycle product contributed by a single resource has the form
+\[
+ F=\frac{w_u L_I}{w_v L_O},\qquad L_K=\sum_{h\in K}w_h,\quad u\in O,\ v\in I .
+\]
+For nonconstant $F$ there always exists a coordinate $z$ in which this factor is linear fractional with nonzero derivative. If $I\mathbin{\triangle}O$ contains a player other than the two movers, take that player's weight. Otherwise, when $u=v$ the factor is constant, and when $u\ne v$ let $d$ denote the common total weight of the other players. If both cross-inclusions hold, then $F=w_u/w_v$. If neither holds, $F=w_u(d+w_v)/[w_v(d+w_u)]$. In the latter case use $w_u$ for $d>0$. If exactly one cross-inclusion holds, use $w_v$ when $u\in I$ and $w_u$ when $v\in O$. Clearing the denominator makes the equation $P_D=1$ linear in $z$ with a nonzero coefficient of $z$. Choosing the other coordinates rational and close to their original values gives rational $W^0$ and rational tree rewards. If $H$ depends on a column, the factor of the chosen cycle in that column is nonconstant, since otherwise $H$ could not divide the reduced numerator of $P_D-1$. The coordinate $z$ found above therefore satisfies $\partial_z H\ne0$. As we cross the surface, the products of all selected cycles retain the common sign condition $P_D-1<0$ on the uncovered side.
+
+Conversely, suppose we can make a single selection of one payoff-neutral move per equilibrium and choose a direction $\sigma\in\{-1,1\}$ along a single coordinate $q$ such that
+\[
+\sigma\,\partial_q\log P_D<0\quad\text{for every simple cycle of selected moves}.
+\]
+By the additive form of the cycle lemma, we can choose $v_k-v_j>\sigma\partial_q\log T_e$ on all selected arcs. With $q=q_0+\sigma\varepsilon$ and $r_j=r^0_j\exp(\varepsilon v_j)$, these moves are strictly profitable for sufficiently small $\varepsilon>0$. The strict improvements in all remaining profiles persist by finiteness. This gives a game without equilibrium on the same player set.
+\subsection{Counting equilibria and indifferent players}\label{app:counts}
+
+Work on the smooth patch of $H=0$ constructed above, where the two tree edges determine the rewards and all comparison signs are constant. Here an edge connects two profiles differing only in the choice of a single player. It is determined by this player and the two sets of occupants that include the player on the respective resources. All remaining players occupy the third resource. Call a weight column essential if $H$ depends on it.
+For each resource pair, fix an orientation $j\to k$.
+Set $\Theta_e=T_e$ for a move from $j$ to $k$ and $\Theta_e=1/T_e$
+for the reverse orientation. For all payoff-neutral edges of this pair,
+$\Theta_e=r_k/r_j$, so differences of thresholds in the common orientation vanish throughout the patch. If the pair omits an essential column, this equality holds identically in all weights. Otherwise its numerator would be divisible by $H$ despite containing no variable from the omitted column.
+Independence of the columns implies that the corresponding shares are proportional on each resource. The proportionality constant is one, since the supremum of any share on the positive orthant is one. A nonconstant share determines the player and the set of occupants by the signs of its partial derivatives. A constant share specifies a singleton. At equilibrium the two shares cannot both be one, by the lemma on a sole occupant. Hence such a pair admits at most one undirected payoff-neutral edge with an equilibrium endpoint.
+
+\paragraph{Independence of three gradients.}
+For each of three distinct players $i$, fix a set $S_i$ of occupants that includes $i$ and at least one other player. The sets may differ.
+The gradient of $\log p_i(S_i)$ with respect to $\log w$ is $e_i-P_i$, where $e_i$ is the corresponding unit vector and $P_i$ is the distribution of weights on $S_i$, extended by zeros outside $S_i$. These three gradients are affinely independent.
+Otherwise the coefficients of an affine dependence would form a nonzero row vector $c$ of sum zero, supported on the three players, with $cP=c$. Complete the matrix $P$ with unit rows $e_h$ for the remaining players.
+The inequality $|cP|\le |c|P$ and equality of the sums imply equality in every coordinate. Therefore $c^+P=c^+$ and $c^-P=c^-$. Each of the two supports is closed under transitions of $P$ and contains at least two players. This is impossible with only three players.
+
+For each resource pair, collect all players with a payoff-neutral move between these resources in at least one equilibrium profile. There are at most two such players. Indeed, on the resource with the higher reward all their shares are less than one. If the rewards are equal, either resource works. For three edges $e_1,e_2,e_3$ of distinct players, consider $\log(\Theta_{e_2}/\Theta_{e_1})$ and $\log(\Theta_{e_3}/\Theta_{e_1})$ in the common orientation. Their differentials are multiples of $dH$ since the functions vanish on the smooth hypersurface. Yet their restrictions to the chosen column are, up to a common sign, independent differences of three gradients.
+
+\paragraph{A global bound on the number of players.}
+Suppose four distinct players are indifferent. Select one payoff-neutral edge for each.
+For a distribution of $2,1,1$, denote the players on $AB$ by $i,j$ and those on $AC,BC$ by $x,y$, respectively. Column $C$ is inessential.
+Multiplying the payoff equalities around the triangle shows that the ratio of the shares of $x,y$ on $C$ remains constant as this column varies freely. The shares are identically equal. For distinct players this is possible only for unit shares, since a nonconstant share increases in the player's own weight.
+Thus $r_C=r_A a_x=r_B b_y$, where indexed letters $a,b$ denote shares on $A,B$ for the edges under consideration. On the boundary,
+$a_i/a_x=b_i/b_y$ and $a_j/a_x=b_j/b_y$. In the column with the larger of the rewards $r_A,r_B$, we obtain two independent differences of gradients of three log shares, all three shares being less than one. Their rank must be at most one, a contradiction.
+
+For a distribution of $2,2,0$ on $AB,AC$, only $A$ is essential. Comparing the two players on each pair while varying the outer column freely shows that both outer shares are one. This holds for every payoff-neutral edge of these pairs by comparing it with an edge of a different player.
+In particular, the reward ratios $r_B/r_A$ and $r_C/r_A$ are determined by shares on $A$.
+A payoff-neutral edge $BC$ would then require two unit shares, which is impossible. Hence $A$ has the largest reward, and the tree directed away from it consists of $A\to B$ and $A\to C$. Choose these two edges among the four while retaining two distinct players per pair (each pair has only two). On the boundary the two players on each pair have equal shares on $A$, both less than one. The differences of their log-share gradients are nonzero by the sign of the own-weight derivative and proportional as normals to $H=0$. This gives an affine dependence among four rows with all coefficients nonzero. In the argument with the matrix $P$, the two closed supports now have exactly two elements each.
+On $A$, each of the four sets of occupants consists of the corresponding pair.
+In the source profile of the move $A\to B$, resource $B$ is empty, so all $n-2$ occupants of $C$ receive at least $r_B$. Interchanging $B,C$ also gives
+$r_B\ge(n-2)r_C$, whereas $r_C\ge(n-2)r_B$ and $n\ge4$.
+Both distributions are impossible. This proves $|M|\le3$ for the set of \emph{all} players indifferent in at least one equilibrium.
+
+\paragraph{Number of edges per pair.}
+We now count the edges selected one per equilibrium.
+Opposite orientations of the same edge cannot both be selected, since both would have to become profitable after perturbation.
+We show that a pair containing all essential columns has at most two selected edges. Suppose first that $A$ is the only essential column and consider the pair $AB$. All shares on $B$ coincide identically since $B$ varies freely. For one player, three distinct edges would require three distinct sets of occupants on $A$ with equal total weights on the hypersurface.
+But any three distinct vertices of the Boolean cube are noncollinear, so equality of three sums has codimension two. For two distinct players, the shares on $B$ are one and those on $A$ are less than one. Two occurrences of the same player $i$ define a hyperplane of equality of two sums on $A$, independent of $w_{iA}$. On it, this player's share strictly increases in that variable while the other player's share is nonincreasing. They cannot coincide throughout the hyperplane.
+
+Suppose $A$ and $B$ are essential. If two sets of occupants for one player coincided on $A$, they would also coincide on $B$, since the equality of shares on $B$ cannot depend on $A$ and must therefore hold identically. Suppose there are three edges. In each column the two differences of log shares have differential rank at most one. This restriction holds identically in the column. Indeed, the projection of the boundary patch onto that column contains an open set because the boundary is transverse to some coordinate of the other essential column, and the minors are rational functions.
+For three edges of a single player, the three incidence vectors of the sets of occupants are linearly independent since they are affinely independent and each has a one in that player's coordinate. The map to the three weight sums has rank three, and the map to two ratios of sums has rank two.
+For players $i,i,j$, let $A$ be the resource with the higher reward (either one in a tie) and write the shares as $a_1,a_2,a_3$. As $x=w_{iA}\downarrow0$, the ratio $a_1/a_2$ tends to a nonconstant ratio of the total weights of two distinct nonempty sets of opponents, while $a_1/a_3=cx+O(x^2)$, $c>0$. Choose the remaining weights so that the derivative of the first limit with respect to one of their coordinates is nonzero. Both rational functions extend smoothly to $x=0$. The corresponding minor of their Jacobian is nonzero at this point.
+We have already ruled out three distinct players. Thus with one, two or three essential columns there are at most $2+2+1$, $2+1+1$ or $1+1+1$ edges, respectively.
+
+\paragraph{Ruling out a fifth profile.}
+The remaining pattern is $AB,AB,AC,AC,BC$, where only $A$ is essential.
+For each triangle formed by these edges, multiply the payoff equalities. Varying $B,C$ freely shows that on each of these resources all the shares involved are identically equal. The four shares on $A$ coincide on the boundary and are less than one. Otherwise they would all be one, and the threshold product of every selected cycle would be identically one, contradicting its strict decrease. If the players on each doubled pair were distinct, the outer shares on both pairs would be one, an impossibility for edge $BC$. Hence some player $i$ occurs twice on one pair.
+Equality of the two sums for this player on $A$ leaves $w_{iA}$ free. All four shares on $A$ increase with $w_{iA}$ since on the boundary they equal the share of $i$. Therefore all four belong to $i$. Edge $BC$ also belongs to this player, since a different player would force both shares on that edge to be one.
+
+The sets of opponents of $i$ on $B,C$ are fixed sets $Y,Z$. They are disjoint since they simultaneously specify the occupants at the endpoints of edge $BC$. On $A$ there are exactly two possible sets of opponents $X_1,X_2$, each occurring on both pairs, since three distinct sums could not coincide on a hypersurface. Denote the set of all players by $N$ and put
+$X_0=N\setminus(\{i\}\cup Y\cup Z)$, $D_l=X_0\setminus X_l$.
+Since each $X_l$ occurs on both $AB$ and $AC$, it meets neither $Y$ nor $Z$ and is contained in $X_0$. Compare the payoffs of player $i$ in a single perturbed game. Let $a_l$ be the payoff on $A$ with $X_l$, $b$ the payoff on $B$ with $Y$, and $c$ the payoff on $C$ with $Z$. Each arc points toward the larger payoff. Relabel $B,C$ so that $b<c$.
+
+If two equilibria differ only by a nonempty group moving from one resource to another, then the group consists of a single indifferent player. Indeed, if several players move, each player's final payoff at the destination is strictly below the payoff from joining it alone in the original profile, while a return would yield strictly more than the original payoff. This is incompatible with equilibrium at both endpoints. If $a_l<b$, then in the two source equilibria of the arcs leaving $A$, player $i$ is on $A$ and the profiles differ only by transferring $D_l$ between $B$ and $C$. The group is nonempty since the source profiles are distinct. This gives a second payoff-neutral edge $BC$ belonging to a different player, even though this pair omits the essential column. Otherwise, $b<a_1,a_2,c$.
+Compare the source profiles of $B\to C$ and $B\to A$ with set $X_1$.
+They differ by transferring a nonempty group $D_1$ from $A$ to $C$.
+Its only player $d\ne i$ is therefore indifferent between $A,C$.
+Comparison with the edge $AC$ of player $i$ forces both shares on the freely varying resource $C$ to equal one and the shares on $A$ to coincide on the boundary. The signs of the derivatives with respect to the free variable $w_{iA}$ make this impossible. Thus there are exactly three or four equilibria.
+
+\subsection{Fixing the choices of the other players}
+In the boundary game $(W^0,r^0)$ of Theorem~\ref{th:wall}, let $M$ be the set of players with a payoff-neutral move in at least one equilibrium. Fix an arbitrary profile $h$ of the players in $N\setminus M$. Their weights on the resources they occupy determine constant background loads. The lemma in Section~\ref{app:background} gives an equilibrium for three free players with arbitrary nonnegative background loads. If there are fewer free players, add enough players to reach three, giving each weight $\varepsilon>0$ on all resources. As $\varepsilon\downarrow0$, pass to a constant subsequence of equilibrium profiles. The original players' payoffs from staying and from deviating converge to their original values with the same fixed background loads. Thus the subgame on $M$ admits an equilibrium.
+
+\begin{corollary}
+For every $h$, the subgame on $M$ has an equilibrium in which some player outside $M$ can strictly benefit from changing resources. If $h$ occurs in an equilibrium of the full boundary game, then the subgame for this $h$ has at least two distinct equilibria.
+\end{corollary}
+\begin{proof}
+Approach the boundary game by a sequence of perturbations from Theorem~\ref{th:wall}. For each perturbation, keep the players outside $M$ at $h$ and take an equilibrium of the subgame. Since the profile set is finite, the profiles coincide along a subsequence. Their common profile $t$ is conditionally stable in the limit by continuity. If it were an equilibrium of the full boundary game, the move selected from $t$ by a player in $M$ would be strictly profitable under every sufficiently small perturbation. This contradicts conditional stability along the subsequence. Hence some player outside $M$ has a strict improvement in $t$. A full equilibrium with the same $h$, when one exists, gives a different conditional equilibrium.
+\end{proof}
+
+\section{Limiting scales and the volume of the exceptional set}\label{sec:scales}
+
+\subsection{Transfer under prescribed relations}
+For $W\in\mathbb R_{>0}^{d}$ and $u\in\mathbb Z^d$, write
+$W^u=\prod_jW_j^{u_j}$. Let $S\subset\mathbb R_{>0}^{d}$ be semialgebraic
+over $\mathbb Q$. One example is the set of matrices for which some common reward vector makes a prescribed move from every profile strictly profitable. After clearing positive denominators, we can eliminate the existential quantifier over rewards by the Tarski--Seidenberg theorem~\cite{coste}.
+
+\begin{lemma}\label{lem:scaletransfer}
+Let $a\in\mathbb R^d$, and let $u_1,\ldots,u_k\in\mathbb Z^d$ form
+a basis over $\mathbb Q$ of the space $\{u\in\mathbb Q^d:u\cdot a=0\}$.
+Choose $k$ columns on which the matrix $U$ with rows $u_i$ has a nonsingular minor. Denote the remaining coordinates of $W$ by $b$ and set
+$y_i=W^{u_i}$. There is a unique positive point with the prescribed data $(b,y)$. Denote it by $W(b,y)$.
+
+There exists $\gamma\in\mathbb Q_{>0}$ with the following property for each fixed $c\in\mathbb R_{>0}^{k}$. The direction $a$ and the limit $y\to c$ are attainable along a sequence in $S$ with $\log W/\log t\to a$, $t\to\infty$,
+if and only if for every sufficiently large $t$ one can obtain from
+$W(t^{a_b},c)$ a point of $S$ by multiplying only the selected
+$k$ coordinates by factors $1+O_c(t^{-\gamma})$.
+\end{lemma}
+\begin{proof}
+Inverting the chosen minor in logarithmic coordinates expresses $W(b,y)$ as monomials in $b,y$ with rational exponents. The components of $a_b$ are linearly independent over $\mathbb Q$. Otherwise a relation among them would extend by zeros in the chosen positions, where no nonzero linear combination of rows of $U$ vanishes.
+
+The condition that there exist $y$ with $\|y-c\|_\infty<\delta$ and $W(b,y)\in S$ is semialgebraic in $(b,\delta,c)$~\cite{coste}. In each polynomial of its quantifier-free description, group terms in the form
+$b^m\delta^h P_{mh}(c)$. After substituting $c$, discard zero coefficients. Along the given sequence, for sufficiently small fixed $\delta>0$ the sign is determined by the largest $m\cdot a_b$ and, for this $m$, the smallest $h$. Indeed, distinct $m$ have distinct orders $m\cdot a_b$, and as a polynomial in $\delta$ the leading coefficient has its sign determined by its lowest power as $\delta\downarrow0$. An identically vanishing polynomial has sign zero.
+Choose a rational $\gamma>0$ so small that subtracting $\gamma h$ preserves all strict orderings between distinct $m\cdot a_b$ throughout the finite list. We can make this choice before substituting $c$.
+On the ray $b=t^{a_b}$ with $\delta=t^{-\gamma}$, all signs eventually agree with those found above. Thus there exists $y$ with
+$\|y-c\|_\infty<t^{-\gamma}$ and $W(b,y)\in S$. For $c>0$, the inverse monomial substitution gives the required relative bound. Conversely,
+$Ua=0$ and the residual factors tend to one, so the resulting points have direction $a$ and $y$ tends to $c$.
+\end{proof}
+
+\subsection{A bound in a cube of log weights}
+Let $n\ge2$ and $x=\log W\in\mathbb R^{3n}$. Let $E$ consist of those $x$ for which some positive reward vector yields a game without a pure Nash equilibrium.
+In any axis-parallel cube $Q$ of side length $L>0$, we have
+\[
+\begin{gathered}
+  \frac{|E\cap Q|}{|Q|}\le
+    \min\left(1,\frac{4N^2(AB+1)}{L^2}\right),\\
+  M=[n(n+1)/2]^3,\qquad N=M(M-1)/2,\\
+  B=3\log n,\qquad A=6\log n+\log(4n^3)+2 .
+\end{gathered}
+\]
+Here $|\cdot|$ denotes Lebesgue measure. The cube may be placed arbitrarily.
+
+We derive the bound from an auxiliary lemma on two monomial comparisons.
+A complete proof of this lemma appears in the accompanying materials
+(\href{https://github.com/miqha/vibemathing-ponds-proof/blob/main/en/details/explicit-quadratic-volume.md}{\texttt{details/explicit-quadratic-volume.md}}). Consider monomials containing two weights from each column, with repetitions allowed. From each pair of opposite nonzero exponent differences
+$\{d,-d\}$, choose one vector. The set $D$ of chosen vectors contains at most $N$ elements. By the lemma, outside the hyperplanes
+$h\cdot x=0$, $h\in D$, every $x\in E$ admits vectors $h,d\in D$
+with $h,d$ linearly independent such that for a primitive integer vector
+$\ell$ proportional to $h$, we have
+\[
+  0<|u|\le B,\qquad |d\cdot x|\le A+\max(0,\log(1/|u|)),\qquad
+  u=\ell\cdot x .
+\]
+The first strip comes from comparing the leading monomials of cycles on resources. The second requires a classification of leading terms in the presence of a single integer relation. It yields logarithmic growth of the width as $u\to0$.
+
+The pair of integer linear forms $\ell,d$ has a minor of order two whose determinant has absolute value at least one. Fix all coordinates outside this minor. In the coordinates $(u,d\cdot x)$ the admissible area is at most
+$4\int_0^B(A+\max(0,\log(1/u)))\,du\le4(AB+1)$. The area cannot increase when we return to the original two-dimensional coordinate section. Integrating over the remaining coordinates and summing the bounds over at most $N^2$ pairs gives the result. The excluded hyperplanes have measure zero.
+
+\section{Individual menus and a limiting model}\label{sec:extensions}
+
+\subsection{Removing restrictions on choices}
+
+Fix $m\ge1$. Let $T_m$ denote the statement that a pure Nash equilibrium exists for any finite number of players with access to all $m$ resources. In the individual menu model~\cite{bgm}, player \(i\) has access to a nonempty set \(S_i\subseteq J\). We also allow fixed background loads \(b_j\ge0\), so that the denominator of a payoff on \(j\) is \(b_j+L_j(s)\).
+
+\begin{proposition}
+The statement $T_m$ is equivalent to universal equilibrium existence in the model with menus and fixed background loads. Every counterexample with \(n\) players in the extended model yields a counterexample with \(n+m\) players in the original model.
+\end{proposition}
+
+\begin{proof}
+Full menus and zero background loads recover the original game. For the converse, suppose some extended game has no equilibrium. In each admissible profile, choose one strictly profitable move. Finiteness of the profile set and continuity of payoffs allow us to make all \(b_j\) positive and the rewards pairwise distinct while preserving the chosen improvements.
+
+Give every player access to all resources by assigning weight \(\eta>0\) to previously forbidden actions. For \(\eta\le1\), the payoff from each originally admissible action has a positive lower bound uniform over profiles because its own weight is fixed and the total load is bounded above. A previously forbidden action on \(j\) pays at most \(r_j\eta/b_j\). For sufficiently small \(\eta\), any player choosing such an action strictly benefits from returning to the original menu. All chosen improvements persist in the originally admissible profiles.
+
+Remove the background loads and add one player \(d_j\) for each resource \(j\). This player's weight at home, on \(j\), is \(b_j\), and the weight away from home is \(\delta>0\). For \(\delta\le1\), returning home yields a payoff bounded below by a positive constant. Away from home the payoff tends to zero as \(\delta\to0\) if an original player or the resource's home player is present. Since there are finitely many profiles, we can choose a single \(\delta\) so that in any equilibrium every player away from home shares the destination only with others away from home.
+
+If anyone is away from home, map each absent player's home resource to that player's destination. The home player of the latter resource is also absent. This yields a directed cycle of length at least two. On the cycle choose \(j\) with the highest reward and let \(k\) be the resource occupied by \(d_j\). Since \(j\) has a visiting player, it has no original players. On returning, \(d_j\) receives at least
+\[
+  \frac{r_j b_j}{b_j+(m-1)\delta}>r_k
+\]
+for sufficiently small \(\delta\), chosen uniformly over pairs with \(r_j>r_k\). This exceeds the entire reward on the current resource. Thus all added players must be at home in any equilibrium. The payoffs of the original players then coincide with those in the game with background loads, where every profile admits an improvement.
+\end{proof}
+
+\newpage
+\subsection{The limit of high search intensity}
+
+Equation~(7) in Milchtaich~\cite{mil} gives an approximation for a habitat selection model. Here we study the payoff function itself, in which a factor multiplying the proportional payoff accounts for the probability of detecting prey. Scaling search intensities by a factor \(\lambda>0\) gives
+\[
+ H_i^\lambda(s)=\frac{r_jw_{ij}}{L_j(s)}\bigl(1-e^{-\lambda L_j(s)}\bigr),
+ \qquad j=s_i .
+\]
+We pose the following question about the limit \(\lambda\to\infty\). For a fixed matrix \(W\), call the rewards generic if no unilateral move in the original game leaves the moving player indifferent. It suffices to exclude finitely many hyperplanes in reward space. Each such equality has the form \(a r_j=b r_k\) with \(a,b>0\) and \(j\ne k\).
+
+\begin{proposition}
+The statement $T_m$ is equivalent to the existence of a pure Nash equilibrium in the game with payoffs \(H_i^\lambda\) for every \(n,W\), every generic positive reward vector \(r\) and all sufficiently large \(\lambda\). The threshold for \(\lambda\) may depend on \(n,W,r\).
+\end{proposition}
+
+\begin{proof}
+For fixed parameters, each payoff \(H_i^\lambda(s)\) converges to the original payoff. For generic rewards, all payoff differences associated with moves are nonzero. Since there are finitely many moves, the signs of these differences agree with the original signs for all sufficiently large \(\lambda\). The equilibrium sets then coincide. Conversely, if some original game has no equilibrium, fix one strict improvement in each of its profiles. All these improvements persist in a neighborhood of the reward vector. Choose generic rewards in this neighborhood. For these rewards the game with payoffs \(H_i^\lambda\) also has no equilibrium for all sufficiently large \(\lambda\).
+\end{proof}
+
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{9}
+\bibitem{brouwer} Takeuchi Y., Suzuki T. An easily verifiable proof of the Brouwer fixed point theorem. 2011. Theorem~1, \S\,4. \href{https://arxiv.org/abs/1109.4604v1}{arXiv:1109.4604v1}.
+\bibitem{coste} Coste M. \emph{An Introduction to Semialgebraic Geometry}. Institut de Recherche Mathématique de Rennes, 2002. Theorem~2.3. \href{https://perso.univ-rennes1.fr/michel.coste/polyens/SAG.pdf}{Online edition}.
+\bibitem{bgm} Bilò V., Gourvès L., Monnot J. Project games. \emph{Theoretical Computer Science}. 2023. Vol.~940, Part~A. P.~97--111. \href{https://doi.org/10.1016/j.tcs.2022.10.043}{doi:10.1016/j.tcs.2022.10.043}.
+\bibitem{mil} Milchtaich I. Weighted congestion games with separable preferences. \emph{Games and Economic Behavior}. 2009. Vol.~67, no.~2. P.~750--757. \href{https://doi.org/10.1016/j.geb.2009.03.009}{doi:10.1016/j.geb.2009.03.009}.
+\end{thebibliography}
+\end{document}

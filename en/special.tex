@@ -1,0 +1,87 @@
+\section{One group and two distinguished players}\label{app:special}
+
+We prove Theorem~\ref{th:twomin}. Denote the two distinguished players by $Y,Z$ and the remaining group by $X$, where $q=|X|\ge1$. Number the resources from $0$ to $2$ so that on resources $0,1$ player $Z$ has minimum weight among all players. For each of the nine pairs of actions of $Y,Z$ we assign exactly $q$ players of $X$. Thus the number of cases to check is independent of $q$.
+
+\paragraph{Choosing slots.}
+Divide each column, including its background load, by the weight of $Z$ in that column. Omitting the resource index, denote the reward by $r$, the background load by $g$, the weights of $Y,Z$ by $b,1$ and the weights of $X$ in nonincreasing order by $\alpha_1,\ldots,\alpha_q$. Put $W(l)=\sum_{k\le l}\alpha_k$, $W(0)=0$. Cost is the reciprocal of payoff.
+
+Let $P=(P_Y,P_Z)\in\{0,1,2\}^2$. For resource $j$ let $B_{P,j}$ be the subset of $Y,Z$ choosing it. For $M\subseteq\{Y,Z\}$ write $w(M)=\sum_{i\in M}w_i$, where $w_Y=b$, $w_Z=1$. On each resource order the slots of group $X$ by cost
+\begin{equation}
+            \frac{g+W(l)+w(B_P)}{r\alpha_l},
+            \qquad 1\le l\le q .
+ \label{special:slots}
+\end{equation}
+The cost is strictly increasing in $l$. Take the $q$ cheapest of all $3q$ slots. This gives prefixes of lengths $N_{P,j}$.
+
+It suffices to find a pair $P$ for which $Y,Z$ are stable at these loads. Indeed, the hypothesis of the theorem allows simultaneous realization of the prefixes. Each incumbent from $X$ pays at most the cost of the group's last occupied slot on the current resource. On any other resource the player's weight is at most that of the first vacant slot. The cost of entry $(L+w)/(rw)$ at load $L$ is nonincreasing in $w$. Thus the incumbent cannot improve.
+
+Until the realization step we work with independent lists of weights. Assume $g>0$ on all resources, $b>1$ and $\alpha_l>1$ on the first two, and $b\ne1$ on the third. Also exclude ties in costs~\eqref{special:slots} between different resources for each $P$. Arbitrarily small changes in the background loads, weights and rewards suffice. For the last condition it suffices to exclude finitely many reward ratios. At the end take a subsequence with the same pair $P$ and the same counts on all resources. Comparisons between costs of occupied and vacant slots, like those for $Y,Z$, are weak and persist in the limit. The prefixes need to be realized only for the original data.
+
+\paragraph{Linear conditions.}
+Let $p_P$ be the natural logarithm of a number strictly between the $q$th and the next cost in the overall ordering of slots. On each resource put
+\[
+ x_P=N_P-q/3,\quad a=\log b,\quad s_i=\log w_i,\quad
+ A_P=\log\alpha_{N_P},\quad
+ C_P(M)=\log\frac{g+W(N_P)+w(M)}r .
+\]
+For $N_P=0$ take a single dummy value $\alpha_0>\max(1,\alpha_1)$ for this resource, large enough to ensure the second of the following relations,
+\[
+      \sum_j x_{P,j}=0,\qquad C_P(B_P)-A_P<p_P .
+\]
+For $N_P>0$ the inequality follows from the selection of slots. On resources $0,1$ we have $A_P>0$. On each resource $C_P(M)$ strictly increases when a player is added to $M$, and the difference $C_P(\{Y\})-C_P(\{Z\})$ lies strictly between $0$ and $a$. Indeed, for $L=g+W(N_P)>0$ the ratio $(L+b)/(L+1)$ lies strictly between $1$ and $b$.
+
+The log cost to player $i\in\{Y,Z\}$ of choosing resource $j$ with the other players' actions fixed is
+\[
+ V_{P,j}(i)=C_{P,j}(B_{P,j}\cup\{i\})-s_{i,j}.
+\]
+If no pair works, then for every $P$ we must have
+\begin{equation}
+ \bigvee_{i\in\{Y,Z\}}\ \bigvee_{j\ne P_i}
+              \bigl(V_{P,P_i}(i)>V_{P,j}(i)\bigr).
+ \label{special:move}
+\end{equation}
+
+\paragraph{Comparing two assignments.}
+Fix distinct $P,Q$ and a resource. For $x_Q\ge x_P$ we have $A_P\ge A_Q$ and $C_Q(M)\ge C_P(M)$ for every $M$. If $x_Q>x_P$, then $x_Q\ge x_P+1$ and
+\[
+                        C_Q(B_P)-A_Q>p_P ,
+\]
+since slot $N_Q$ is omitted when the set of distinguished players is $B_P$. Now suppose $x_Q>x_P$, $i\in\{Y,Z\}$ and $i\notin M$. Write $M+i=M\cup\{i\}$. From $W(N_Q)-W(N_P)\ge\alpha_{N_Q}$ we obtain
+\begin{equation}
+ \begin{aligned}
+ s_i\le A_Q &\ \Longrightarrow\ C_Q(M)\ge C_P(M+i),\\
+ s_i\ge A_Q &\ \Longrightarrow\ C_Q(M)-A_Q\ge C_P(M+i)-s_i .
+ \end{aligned}
+ \label{special:weight}
+\end{equation}
+The second line also uses that the entry cost is nonincreasing in weight.
+For $i\notin B_P$ we also have
+\begin{equation}
+             C_P(B_P+i)-\min(s_i,A_Q)>p_P .
+ \label{special:entry}
+\end{equation}
+Indeed, $d=\min(w_i,\alpha_{N_Q})$ is at most the weight of the first omitted slot under $P$. Entry with weight $d$ costs more than $\exp p_P$. Replacing $d$ by $w_i$ only in the numerator preserves the strict inequality.
+
+Finally, let $i\in B_P$ and $B_P\setminus\{i\}\subseteq B_Q$. Then
+\begin{equation}
+          p_Q\le p_P,\quad s_i\le A_Q
+             \quad\Longrightarrow\quad x_Q\le x_P+1 .
+ \label{special:jump}
+\end{equation}
+Otherwise $W(N_Q)-W(N_P+1)\ge\alpha_{N_Q}\ge w_i$. The load at $N_Q,B_Q$ is at least that at $N_P+1,B_P$, with $\alpha_{N_Q}\le\alpha_{N_P+1}$. The last occupied slot under $Q$ costs at least as much as the first omitted slot under $P$, contradicting the choice of the two prices.
+
+\paragraph{Coverage and verification.}
+The number of resources with $a>0$ is $t=2$ or $3$. For each $t$ the program \texttt{two-min.py} builds a formula over real variables. Sets $M$ are encoded by adding $2$ for $Y$ and $1$ for $Z$. In the name \texttt{x\_k\_j\_u}, index $j$ specifies the resource and $u=3P_Y+P_Z$ the pair. The indices $k$ from $0$ to $7$ correspond to
+\[
+ a,\ C_P(\varnothing),\ A_P,\ p_P,\ C_P(\{Y,Z\}),\
+ C_P(\{Y\}),\ C_P(\{Z\}),\ x_P .
+\]
+By convention $j=0$ for $p_P$ and $u=0$ for $a$. There are $3+9+9\cdot3\cdot6=174$ variables. No numerical evaluation of logarithms is required.
+
+We specify three signs for $a$. For each $P$ we have the sum constraint, the comparison with $p_P$ on three resources, two signs for $A_P$, four monotonicity conditions and two bounds on the difference per resource, and~\eqref{special:move}. This gives $3+9(1+3+2+18+1)=228$ conditions. Each of the $9\cdot8\cdot3$ triples $P,Q,j$ contributes five monotonicity conditions, two comparisons when $x$ increases strictly and eight conditions~\eqref{special:weight}. This gives another $3240$ conditions. In~\eqref{special:entry}, for each resource and player we have six pairs $P$, eight pairs $Q$ and two orderings of the weights, giving $576$ conditions. In~\eqref{special:jump}, for fixed $j,i$ we have two pairs $P$ with $B_P=\{i\}$ and eight choices of $Q$ each. For $B_P=\{Y,Z\}$ two choices of $Q$ with the partner still present remain. This gives $3\cdot2(2\cdot8+2)=108$ conditions. Each formula thus has $4152$ conditions.
+
+Verification follows Section~\ref{five:replay}. The program \texttt{replay-grid.py} specifies a table of $174$ coordinates for checking linear equalities. From the \texttt{supplement/} directory of the repository, run
+\begin{verbatim}
+python3 -B experiments/positive1216/two-min.py replay
+\end{verbatim}
+For $t=2,3$ the checks verified $13\,663$ and $26\,277$ arithmetic lemmas and $36\,953$ and $81\,298$ RUP clauses, respectively, including the derivation of the empty clause in each case. Thus neither formula is satisfiable. Both distinguished players are stable for at least one of the nine pairs. Passing to the limit and realizing the prefixes completes the proof.

@@ -1,0 +1,59 @@
+\section{A neighborhood of a rank-one matrix}\label{app:rank}
+We prove Theorem~\ref{th:rank} in a slightly more general form. Allow nonempty menus $M_i$ and require that $a_i>a_h$ imply $M_i\subseteq M_h$. When $a_i=a_h$ no inclusion is required. Check the weight bounds only on allowed actions. Set $A_0=\sum_i a_i$, $B_0=\max_j b_j$.
+
+\subsection{Players at the same level}
+Introduce the players in decreasing order of $a_i$. Suppose the players with $a_i>a$ have already been assigned. Temporarily fix their choices. Let $M_j^*$ be the sum of the background load and the weights of these players on $j$. Consider all $N_a$ players with $a_i=a$ together. If $k$ of them are on $j$, the reciprocal of each one's payoff lies in the interval
+\[
+ [\ell_{jk},h_{jk}]
+ =\frac{1}{r_j}
+  \left[1+\frac{M_j^*/a+k-1}{\rho},\
+             1+M_j^*/a+(k-1)\rho\right].
+\]
+Here the unit term accounts for the player's own weight, and all other contributions to the load are divided by that weight.
+
+Sort all $mN_a$ intervals by their left endpoints, including slots that menu restrictions may leave unoccupied. Start a new group with the next interval and keep adding intervals as long as each new left endpoint is strictly less than the largest right endpoint among the intervals already in the group. Denote the group number of slot $(j,k)$ by $g_{jk}$. The right endpoint of any interval in an earlier group is at most the left endpoint of every interval in a later group.
+
+We show that no group contains two slots of the same resource. The ratio of the right to the left endpoint of every interval is at most $\rho^2$. Suppose the first repetition of a resource within a group occurs at slot $(j,k+1)$ after $(j,k)$. If any intervals in the group precede slot $(j,k)$, their right endpoints are at most $\rho^2\ell_{jk}$. After slot $(j,k)$ each additional interval increases the current maximum of the right endpoints by a factor of at most $\rho^2$. Before the repetition there were at most $m-1$ slots besides $(j,k)$. Thus just before the repetition the maximum is at most $h_{jk}\rho^{2(m-1)}$. For $x=M_j^*/a+k$ we have
+\[
+ h_{jk}\le\frac{\rho x}{r_j},\qquad
+ \ell_{j,k+1}\ge\frac{x+1}{\rho r_j},\qquad
+ ax=M_j^*+ka\le B_0+\rho A_0 .
+\]
+By~\eqref{eq:rank}, $(\rho^{2m}-1)x\le\delta/a\le1$, hence $h_{jk}\rho^{2(m-1)}\le\ell_{j,k+1}$. This contradiction shows that $g_{jk}$ is strictly increasing in $k$.
+
+Let $p_j$ be the number of players of the current level on $j$. Among their feasible assignments minimize
+\[
+             F=\sum_j\sum_{k=1}^{p_j}g_{jk}.
+\]
+For any two minimizers with counts $p_j$ and $q_j$ we have $|p_j-q_j|\le1$. Indeed, for each player draw an arc from their resource in the first assignment to their resource in the second. From any $j$ with $p_j>q_j$ we can reach some $t$ with $p_t<q_t$. Otherwise the sum of outdegrees minus indegrees over the set of reachable vertices would be positive, although no arcs leave this set. In the first assignment move the players of a simple path from $j$ to $t$ along the path, and in the second move them in reverse. The counts at internal vertices are preserved. Minimality of both assignments and monotonicity of the group numbers give
+\[
+ g_{j,p_j}\le g_{t,p_t+1}\le g_{t,q_t}\le g_{j,q_j+1}\le g_{j,p_j}.
+\]
+Thus $p_j=q_j+1$. For a difference of the opposite sign, interchange the two assignments.
+
+Let $d_j$ be the minimum number of players on $j$ among the minimizers of $F$. Then $p_j\in\{d_j,d_j+1\}$. Among all minimizers maximize
+\[
+ H=\sum_{i:a_i=a}\log w_{i,s_i}
+   +\sum_{j:p_j=d_j+1}
+       \log\frac{r_j}{M_j^*+\sum_{i:a_i=a,\,s_i=j}w_{ij}} .
+\]
+A move increasing $F$ vacates a slot in an earlier group and occupies one in a later group, so it is unprofitable. If $F$ is unchanged, the count at the original resource drops from $d_j+1$ to $d_j$, and at the destination it increases from the minimum by one. The increment in $H$ is exactly the logarithm of the ratio of the new payoff to the old one. This move is also unprofitable.
+
+\subsection{Stability of players at earlier levels}
+Suppose player $i$ with $a_i>a$ chose $j$ and was stable before we introduced the current level. If nobody joined $j$, the player's payoff is unchanged and the payoffs from joining other resources have not increased. Otherwise take a new player $h$ on $j$. All alternatives of $i$ are available to this player. For one such alternative $k$ let $X$ denote its final load, and let $V_{ik},V_{hk}$ be the payoffs from joining it separately. Then
+\[
+ \frac{V_{ik}}{V_{hk}}
+    =\frac{w_{ik}}{w_{hk}}\frac{X+w_{hk}}{X+w_{ik}}
+    \le\frac{\rho a_i}{a_h}\frac{X+\rho a_h}{X+a_i}.
+\]
+Since $X\le B_0+\rho(A_0-a_i-a_h)$ and $m\ge2$, by~\eqref{eq:rank},
+\[
+ (\rho^2-1)X+(\rho^3-1)a_h
+ \le(\rho^{2m}-1)(B_0+\rho A_0)\le\delta\le a_i-a_h.
+\]
+Consequently $\rho^2(X+\rho a_h)\le X+a_i$ and
+\[
+       \frac{V_{ik}}{V_{hk}}\le
+       \frac{a_i}{\rho a_h}\le\frac{w_{ij}}{w_{hj}}=\frac{u_i}{u_h}.
+\]
+Stability of $h$ implies $u_i\ge V_{ik}$. Induction over the levels completes the proof of Theorem~\ref{th:rank}.

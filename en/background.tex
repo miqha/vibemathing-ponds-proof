@@ -1,0 +1,181 @@
+\section{The boundary for total background load}\label{app:backgroundwall}
+
+Consider three resources, full menus and positive background loads $D_j$. We distinguish edges of the profile graph from arcs on the resource set. An \emph{indifference edge} joins two profiles differing only in one player's action if the player's payoffs in the two profiles are equal. We count the two orientations of an edge only once. A selected move from a profile defines an arc $e=(i:j\to k)$ labeled by the player and the source profile. An indifference edge may have one, two or no equilibrium endpoints.
+
+\begin{theorem}\label{bg:theorem}
+Suppose that with $n$ players, three resources accessible to all and zero background loads, there exists a game without a pure Nash equilibrium. Then on the same $n$ players there exists a game with positive rational weights, rewards and background loads having the following properties.
+
+The game has exactly three equilibria. One payoff-neutral move is selected from each, with pairwise distinct destination resources. The entire profile graph has at most four indifference edges. The unique simple directed cycle $K$ of selected arcs satisfies
+\begin{equation*}
+ \prod_{e=(i:j\to k)\in K}\frac{w_{ik}}{w_{ij}}<1 .
+ \tag{S}\label{bg:sign}
+\end{equation*}
+
+Alternatively, we can require one of the following two configurations under the same condition~\eqref{bg:sign}, selecting one payoff-neutral move from each equilibrium.
+\begin{enumerate}
+\item There are exactly two equilibria and exactly two indifference edges in the entire graph. The selected arcs form a pair of opposite arcs.
+\item There are exactly three equilibria. The selected arcs form a directed triangle. The three corresponding edges exhaust all indifference edges with an equilibrium endpoint.
+\end{enumerate}
+
+In any of these configurations, an arbitrarily small simultaneous decrease in all three background loads, with weights and rewards fixed, can eliminate all equilibria. Hence the existence of any of these configurations satisfying~\eqref{bg:sign} implies the existence of a game without equilibrium on three resources accessible to all, with zero background loads and $n+3$ players.
+\end{theorem}
+
+In particular, for a pair $i:A\to B$, $h:B\to A$, condition~\eqref{bg:sign} means $w_{iA}/w_{iB}>w_{hA}/w_{hB}$, so $i\ne h$. In a triangle, the three arcs likewise cannot all belong to one player. The theorem preserves $n$ in the passage to a game with background loads. The equivalence in both directions concerns the existence of a counterexample for some finite number of players.
+
+\subsection{Boundedness of the region without equilibria}\label{bg:bounded}
+
+For fixed weights, if all background loads are sufficiently large, an equilibrium exists for every reward vector. Suppose otherwise and choose a sequence of games without equilibria with $\min_jD_j\to\infty$. Normalize rewards by $\sum_j r_j/D_j=1$. Along a subsequence $r_j/D_j\to d_j\ge0$. The payoff of player $i$ on $j$ converges to $d_jw_{ij}$ uniformly over the finite profile set.
+
+Set $c_i=\max_jd_jw_{ij}>0$ and retain for each player only the actions attaining this maximum. For the actual parameters of the current member of the sequence, minimize the following function over the restricted menus,
+\[
+ \Phi(s)=\sum_{j:d_j>0}
+ \frac{\left(d_jD_j+\sum_{i:s_i=j}c_i\right)^2+
+                 \sum_{i:s_i=j}c_i^2}{2r_j}.
+\]
+Adding player $i$ to a group with sum $H$ of values $c_h$ increases the corresponding term by $c_i(d_jD_j+H+c_i)/r_j$. On the retained actions $w_{hj}=c_h/d_j$, so this increase equals $c_i^2$ divided by the new payoff of player $i$. Removing the player decreases the term by $c_i^2$ divided by the old payoff. Thus a strictly profitable move would decrease $\Phi$. A minimizer is stable on the restricted menus, and for all sufficiently large indices every discarded action is strictly worse. This contradicts the choice of sequence.
+
+Now fix the rewards as well. If the set of background loads admitting no equilibrium is unbounded, take a sequence of such loads along which each coordinate has a limit in $[0,+\infty]$ and at least one tends to infinity. We have already ruled out three infinite limits. If one background load is bounded, a resource with background load tending to infinity eventually becomes strictly worse than the resource with bounded background load for every player, regardless of the opponents' choices. By Theorem~\ref{th:binary}, an equilibrium exists on the two remaining resources and is also stable against moves to the excluded resource. This contradiction proves boundedness.
+
+\subsection{The maximum and the sign of the product}\label{bg:maximum}
+
+Choose one strict improvement from each profile of the assumed counterexample. These improvements all persist under small changes in weights and rewards and the introduction of small positive background loads. Choose rational $W,r$ in this open region, normalizing one reward to one. We specify the finite list of algebraic equalities to exclude in Section~\ref{bg:generic}. Choose $\delta>0$ so that the set
+\[
+\mathcal U=\{D:\ D_j>\delta\ \text{for all }j,\
+                  \text{the game with }W,r,D\text{ has no equilibrium}\}
+\]
+is nonempty. Maximize $\sum_j D_j$ on its compact closure.
+
+At a maximizer $D^*$ there is an equilibrium. Otherwise a small increase in all three background loads would preserve a strict improvement in each profile. Along a sequence from $\mathcal U$ converging to $D^*$, pass to a subsequence and fix one strictly profitable move from each profile. In every equilibrium at $D^*$ the selected move is payoff-neutral.
+
+For a move $e=(i:j\to k)$ from $s$, let $X_{e,j}=L_j(s)$ be the player load before departure and $X_{e,k}=L_k(s)+w_{ik}$ the player load after entry. Both loads include player $i$. Put
+\[
+ \alpha_e=\frac{r_kw_{ik}}{r_jw_{ij}}.
+\]
+For a payoff-neutral move, $D_k^*+X_{e,k}=\alpha_e(D_j^*+X_{e,j})$. After the background loads change by $d$, this move is strictly profitable if and only if
+\begin{equation}
+ d_k<\alpha_e d_j .
+ \label{bg:strict}
+\end{equation}
+Include in system~\eqref{bg:strict} the selected arcs from all equilibria at $D^*$. The system has a strict solution $v$ given by the difference between any member of the fixed subsequence and $D^*$.
+
+We show that every strict solution has all coordinates negative. Otherwise, by openness, there is a solution $d$ with a positive coordinate. Then $d^+_j=\max(d_j,0)$ defines a nonzero solution of the weak system since $\alpha_e>0$. For small $\varepsilon>0$, the vector $d^++\varepsilon v$ solves~\eqref{bg:strict} strictly, has a positive sum of coordinates and points into the region $D_j>\delta$ wherever $D^*_j=\delta$. Indeed, $v_j>0$ in these coordinates. A small step in this direction destroys all equilibria at the maximizer and preserves one strict improvement in every other profile. This contradicts maximality of the sum.
+
+In particular, $v_j<0$ for all $j$, whence $D^*_j>\delta$. The same conclusion about negativity now holds \emph{for any selection} of one payoff-neutral move from each equilibrium if the corresponding system~\eqref{bg:strict} has a strict solution. In the previous argument we may take any strict solution as $v$, since there are no longer any active bounds $D^*_j=\delta$.
+
+Every resource has at least one incoming selected arc. Otherwise its coordinate in a strict solution could be increased arbitrarily. Thus there are at least three equilibria and a simple directed cycle. On each such cycle $K$, multiplying the inequalities $-v_k>\alpha_e(-v_j)>0$ gives
+\[
+ \prod_{e\in K}\alpha_e<1.
+\]
+The rewards cancel, giving~\eqref{bg:sign}.
+
+\subsection{General position and local coordinates}\label{bg:generic}
+
+Choose a simple cycle of the arcs found above. For a cycle of length two, add one arc with destination outside the cycle. The resulting three indifference equations uniquely determine the background loads for fixed $W,r$. Indeed, in the homogeneous system, going around the cycle gives $d_j=(\prod_{e\in K}\alpha_e)d_j$. All coordinates on the cycle vanish, and so does the remaining coordinate if the cycle has length two. Hence $D^*$ is a rational function of $W,r$ and is therefore rational.
+
+We now specify the choice of $W,r$ before maximization. Enumerate all triples of moves of the form just described, including their source profiles. For each triple whose determinant does not vanish identically, exclude its zeros. Substitute the rational solution for the background loads into all payoff comparisons in the game. Write the differences as ratios of polynomials and exclude the zeros of every numerator and denominator that does not vanish identically. The list is finite and the complement of these zero sets is open and dense, so we can choose admissible rational $W,r$ in the original open region. The determinant for the triple actually selected is nonzero by~\eqref{bg:sign}. Consequently all payoff equalities at the maximizer persist on the local graph of the resulting background loads over $W,r$. We do not need maximality at other points on this graph.
+
+For player $i$ in a group $U$ on resource $j$, write the share as
+\[
+ p_j(i,U)=\frac{w_{ij}}{D_j+\sum_{h\in U}w_{hj}},\qquad i\in U .
+\]
+For an arc $e$, let $T_e$ be the ratio of the share before departure to the share after entry. On the chosen cycle the equalities $r_k/r_j=T_e$ give $P=\prod_{e\in K}T_e=1$. Let $X_{\mathrm{out},j}$ and $X_{\mathrm{in},j}$ be the player loads before departure from $j$ and after entry into $j$, respectively, along the cycle arcs. The indifference equations give
+\[
+ \prod_{e\in K}\alpha_e
+=\prod_{j\text{ on }K}
+      \frac{D_j^*+X_{\mathrm{in},j}}{D_j^*+X_{\mathrm{out},j}}<1 .
+\]
+Thus for some $A$ we have $X_{\mathrm{out},A}>X_{\mathrm{in},A}$. The dependence of $P$ on $D_A$ takes the form
+\[
+ P=H\,\frac{D_A+X_{\mathrm{in},A}}{D_A+X_{\mathrm{out},A}},
+ \qquad H>0
+\]
+with a factor $H$ independent of $D_A$. Hence $\partial_{D_A}P>0$.
+
+For any nearby $W,D_B,D_C$, the equation $P=1$ determines a unique nearby $D_A$. Among the three selected edges, take two forming a spanning tree on the resources. The two reward ratios recover nearby positive normalized rewards. The remaining equality holds because $P=1$. Uniqueness of the solution of the three equations for the background loads shows that the resulting point lies on the same graph. Thus all indifferences at the maximizer persist on an open patch of the smooth surface $P=1$ in the space of $W,D$ with the recovered rewards.
+
+\subsection{Bounding the number of indifference edges}\label{bg:edges}
+
+Include the background load among the variables of the corresponding column. A column contributes to $P$ the ratio of two shares on its resource. Call a column \emph{essential} if this ratio is nonconstant. The ratio of two shares is constant only when both the player and the group containing that player coincide. Indeed, for distinct players, increasing the first player's weight strictly increases that player's share because the background load is positive, while the second share is nonincreasing. For a single player with different groups, vary a weight in their symmetric difference. The same arguments show that the differential of a nonconstant ratio is nowhere zero. Thus on the surface $P=1$ we can make arbitrary small changes outside any one essential column and compensate by adjusting a single coordinate in that column.
+
+Column $A$ is essential. If it were the only one, in every other column of the cycle the entering and departing players would coincide. All arcs of the cycle would then belong to one player, contrary to~\eqref{bg:sign}. Hence at least two columns are essential.
+
+A resource pair omitting an essential column admits at most one indifference edge. Indeed, orient two such edges in the same direction. Their thresholds $T_e$ equal the same reward ratio throughout the surface patch under consideration. The two columns of the pair can vary independently, so the ratio of the corresponding shares in each column is constant. The player and both groups containing that player on the two resources coincide. All other players occupy the third resource. Thus the profile edges themselves coincide.
+
+For a pair containing both essential columns we need the following property.
+
+\begin{lemma}\label{bg:rank}
+Let $p_1,p_2,p_3$ be three distinct share functions in one column with positive background load. The map
+\[
+   \left(\log(p_1/p_3),\log(p_2/p_3)\right)
+\]
+has rank two on an open dense set of positive column parameters.
+\end{lemma}
+
+\begin{proof}
+The derivatives of the log shares are rational functions. It suffices to find a nonzero minor at one point.
+
+If all three players are distinct, differentiate the three log shares with respect to the log weights of these players. This gives a matrix $I-B$, where $B_{\nu h}$ is the share of player $h$ in the group defining $p_\nu$ if that player is present and zero otherwise. All row sums of $B$ are less than one because the background load is positive. The matrix $I-B$ is invertible, so the differences of the first two rows with the third are independent.
+
+If all three shares belong to the same player, their denominators are linear forms giving the total loads. These forms are independent since each background coefficient is one and three distinct vertices of the Boolean cube are affinely independent. Indeed, the line through two distinct vertices contains no third vertex, as seen from any coordinate in which the two differ. The three forms serve as independent local coordinates, and the logarithms of two ratios to a common denominator have rank two.
+
+Suppose the first two shares belong to player $i$ and the third to another player. As $w_i\to0$, the ratio $p_1/p_2$ tends to a nonconstant ratio of two positive linear forms in the remaining variables, since the groups differ outside $i$. Meanwhile $p_1/p_3=cw_i+O(w_i^2)$ with $c>0$. At $w_i=0$ both ratios extend smoothly after canceling the common factor in the first. The first ratio has a nonzero derivative with respect to some other variable, while the derivative of the second with respect to that variable is zero and its derivative with respect to $w_i$ equals $c$. The resulting minor remains nonzero for sufficiently small positive $w_i$. Taking logarithms and replacing these two ratios by those in the statement preserves rank.
+\end{proof}
+
+Suppose exactly two columns $A,B$ are essential. Distinct indifference edges on $AB$ have distinct shares as functions on $A$, and likewise on $B$. Otherwise equality of thresholds would imply equality of the shares on the other side throughout the surface patch. The projection onto each individual column is open, so this equality would be an identity and the edges would coincide.
+
+If there were three edges on $AB$, denote their shares on $A$ by $x_1,x_2,x_3$ and those on $B$ by $y_1,y_2,y_3$. On the surface we would have
+\begin{equation}
+ \log(x_l/x_3)-\log(y_l/y_3)=0,\qquad l=1,2 .
+ \label{bg:ratios}
+\end{equation}
+The differentials of both left sides are proportional to the normal to the surface. Restricted to the variables of column $A$, they have rank at most one. Since the projection onto $A$ is open, this contradicts Lemma~\ref{bg:rank}. Thus $AB$ has at most two edges. Each of $AC,BC$ has at most one. If all three columns are essential, each pair has at most one edge. In every case the profile graph has at most four indifference edges.
+
+\subsection{Ruling out four equilibria}\label{bg:four}
+
+Consider the case of four indifference edges. Their resource pairs are $AB,AB,AC,BC$, where $A,B$ are essential. Varying column $C$ preserves the surface $P=1$. In the triangle of threshold equalities formed by either edge $AB$ together with $AC,BC$, the ratio of the shares on $C$ stays constant under such variation. Hence the shares on $C$ coincide identically. Both edges $AC,BC$ belong to the same player $i$ with the same set of opponents on $C$.
+
+Denote the shares on $A$ of the two edges $AB$ by $x_1,x_2$ and that of edge $AC$ by $x_3$. On $B$ take the corresponding shares $y_1,y_2$ and the share $y_3$ of edge $BC$. Since the shares on $C$ coincide, we again have~\eqref{bg:ratios}. By Lemma~\ref{bg:rank}, the function $x_3$ coincides identically with one of $x_1,x_2$. Then $y_3$ coincides with $y_l$ for the same index $l$, since the projection onto $B$ is open. Thus three edges, one on each pair, belong to player $i$. On each resource $j$, both occurrences of $i$ involve the same set of opponents $U_j$. Call these three edges consistent. The sets $U_A,U_B,U_C$ are pairwise disjoint since they occur simultaneously for each pair of resources.
+
+Observe that if two equilibria differ only by a nonempty group moving from one resource to another, then the group consists of a single indifferent player. Indeed, for each member the original payoff is at least the payoff from moving alone, which in turn is at least the final payoff. The reverse direction gives the same comparisons. All must be equalities, whereas for a group of several players the payoff from moving alone strictly exceeds the final payoff.
+
+Now suppose there are four or more equilibria. Moves selected from different equilibria use different edges since the two orientations of a single edge cannot both be strictly profitable under one perturbation. Thus there are exactly four equilibria and all four edges are selected. After a perturbation making all these moves strictly profitable, the three consistent edges compare in pairs the three payoffs of player $i$ against the opponents $U_A,U_B,U_C$. Two arcs of player $i$ leave the resource with the lowest payoff, originating in distinct equilibria at $D^*$.
+
+In these two equilibria, player $i$ and all players in $U_A,U_B,U_C$ occupy the same respective resources. The remaining players form a group
+\[
+ F=N\setminus\bigl(\{i\}\cup U_A\cup U_B\cup U_C\bigr),
+\]
+that in each of the two profiles occupies the resource absent from the corresponding edge. This group is nonempty since the profiles differ. By the preceding observation, an indifference edge of a player in $F$ connects the two equilibria. This edge was never selected, since the chosen moves at both endpoints belong to player $i$. This is a contradiction.
+
+Thus there are exactly three equilibria. Each resource has exactly one of the three selected arcs entering it. Every cycle has length at least two, and two distinct simple cycles in a graph with one incoming arc at each vertex would be disjoint. On three vertices the cycle is therefore unique. This proves the first part of the theorem.
+
+\subsection{Reduction to a pair of opposite arcs or a triangle}\label{bg:reduce}
+
+\paragraph{A pair of opposite arcs.}
+Suppose we select $A\to B$, $B\to A$ and an arc with destination $C$. Decrease only $D_C$ by a small positive amount, making the third arc strictly profitable. Both equilibria from which the opposite arcs were selected persist. Indeed, for a sufficiently small shift, the only move that could become profitable in either equilibrium is a previously payoff-neutral move to $C$. Replacing the corresponding arc of the pair with this move and keeping the other two arcs would give an acyclic selection at the maximizer. For such a selection, system~\eqref{bg:strict} has a positive solution. Simply visit the vertices in topological order, assigning each new coordinate a positive value below all previously imposed upper bounds. This contradicts the property of all feasible selections established in Section~\ref{bg:maximum}.
+
+Every previous nonequilibrium profile retains a strict improvement. The shift can be rational and avoid the finitely many values yielding indifference on pairs involving $C$, since the payoff on $C$ is strictly monotone in $D_C$. Exactly two edges remain on $AB$, since two are already selected and no pair can have more than two. They retain~\eqref{bg:sign}.
+
+\paragraph{A triangle.}
+If there is a fourth edge, apply the description from Section~\ref{bg:four}. Interchanging $A,B$ if necessary, write the selected arcs as $A\to B$, $B\to C$, $C\to A$. The last two belong to player $i$. The edge $AB$ consistent with them is the fourth edge. Otherwise all three arcs would belong to player $i$, contrary to~\eqref{bg:sign}.
+
+If $F$ is empty, the actions of the other players coincide in the source profiles of the two selected moves of player $i$. In the perturbed game, this player's payoffs against the opponents $U_j$ strictly increase in the order $B,C,A$. Thus from the source of $B\to C$ we can choose $B\to A$ instead. All three selected moves still become strictly profitable under the same change in background loads, but $C$ now has no incoming arc. This contradicts Section~\ref{bg:maximum}.
+
+Now suppose $F$ is nonempty. In the source profiles of $B\to C$ and $C\to A$, the locations of player $i$ and group $F$ are $(B,A)$ and $(C,B)$, respectively. On the fourth edge $F$ occupies $C$. If the edge has an equilibrium endpoint, this endpoint is the third equilibrium. In the case $(B,C)$, two equilibria would differ only by moving $F$ between $A$ and $C$, giving an indifference edge of another player on $AC$, contrary to uniqueness of this edge.
+
+The remaining case is $(A,C)$. Compare the three equilibria with locations
+\[
+ (A,C),\qquad (B,A),\qquad (C,B).
+\]
+For $h\in F$, let $u_C,u_A,u_B$ be this player's payoffs in the three profiles, respectively. In the first profile $u_C$ is at least the payoff from joining $B$, occupied only by $U_B$. That payoff is at least $u_B$ in the third profile, where the entire group $F$ has joined $U_B$. Proceeding cyclically gives $u_C\ge u_B\ge u_A\ge u_C$. All comparisons are equalities, so $|F|=1$, and in the first profile player $h$ is indifferent between $C$ and $B$. This gives a second edge on $BC$, which is impossible. Thus the fourth edge has no equilibrium endpoints.
+
+\subsection{Decreasing all background loads simultaneously}\label{bg:reverse}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{bg:theorem}]
+For each of the stated configurations, it suffices to construct $z_j>0$ with $z_k>\alpha_e z_j$ on all selected arcs. Let the cycle $K$ have length $m$ and put $\beta=\prod_{e\in K}\alpha_e<1$ by~\eqref{bg:sign}. Assign an arbitrary positive value to one vertex of the cycle and proceed around it by the rule
+\[
+ z_k=\beta^{-1/m}\alpha_e z_j .
+\]
+The factor $\beta^{-1/m}$ exceeds one, and a complete circuit restores the starting value. For a pair with a third arc into $C$, take $z_C$ sufficiently large. For a pair alone, any $z_C>0$ works.
+
+The increment $-\varepsilon z$ for sufficiently small $\varepsilon>0$ keeps all background loads positive, makes all selected moves strictly profitable by~\eqref{bg:strict} and preserves one strict improvement in each previous nonequilibrium profile. The direction can be approximated rationally if desired. This gives a game without equilibrium with positive background loads. By the elimination of fixed background loads in Appendix~\ref{sec:extensions}, adding three players yields a game without equilibrium with full menus and zero background loads.
+\end{proof}

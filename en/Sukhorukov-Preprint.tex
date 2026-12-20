@@ -1,0 +1,405 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{Libertinus Serif}}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=23mm]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{babel,arrows.meta}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\captionsetup[figure]{name=Fig.,skip=6pt}
+\definecolor{ink}{RGB}{26,72,102}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdflang={en-US},pdftitle={Pure Nash Equilibria under Proportional Resource Sharing},pdfauthor={Mikhail Sukhorukov}}
+\setcounter{tocdepth}{1}
+\setlength{\parskip}{0pt}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Pure Nash Equilibria under Proportional Resource Sharing}
+\author{Mikhail Sukhorukov}
+\date{December 20, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Each player chooses one resource and receives a share of its reward proportional to the player's weight on that resource. For three resources available to all players, we prove the existence of a pure Nash equilibrium for up to five players with arbitrary positive weights and rewards. The case of six players remains open.
+
+For any number of players we give two sufficient conditions based on pairwise weight comparisons. If two weight columns are proportional and the corresponding resources have equal rewards, a bound on weight dispersion guarantees existence above an explicit population threshold. If each player can choose at most two of the three resources, no weight restrictions are needed. For four resources we give a six-player game with no pure equilibrium.
+\end{abstract}
+\begingroup
+\makeatletter
+\renewcommand*\l@subsection[2]{\@dottedtocline{2}{1.8em}{2.4em}{#1}{#2}}
+\renewcommand*\l@section[2]{\addvspace{.28em}\@dottedtocline{1}{0em}{1.8em}{#1}{#2}}
+\makeatother
+\small\tableofcontents
+\par\bigskip
+\noindent\textit{Companion paper.} The boundary of existence, a second proof for four players and related models are discussed in \emph{Additional Results on Proportional Resource Sharing} (\S\S\,S1--S7).
+\endgroup
+\clearpage
+
+\section{Model and question}\label{sec:model}
+Let $N=\{1,\ldots,n\}$ and $J=\{1,\ldots,m\}$, where $n,m\ge1$. Each player can choose any resource. Write $r_j>0$ for the reward of resource $j$ and $w_{ij}>0$ for the weight of player $i$ on that resource. For a profile $s\in J^N$, loads and payoffs are
+\[
+ L_j(s)=\sum_{h:s_h=j}w_{hj},\qquad
+ u_i(s)=\frac{r_jw_{ij}}{L_j(s)},\quad j=s_i .
+\]
+Write $s^{i\to k}$ for the profile obtained when player $i$ switches to resource $k\ne s_i$. A profile $s$ is a pure Nash equilibrium if
+\begin{equation}
+ u_i(s)\ge u_i(s^{i\to k})
+       =\frac{r_kw_{ik}}{L_k(s)+w_{ik}}
+ \quad(i\in N,\ k\ne s_i).
+ \label{eq:nash}
+\end{equation}
+A player alone on a resource receives its entire reward. Scaling the columns of $W=(w_{ij})$ independently preserves payoffs, and scaling all rewards by a common positive factor preserves all comparisons.
+
+\subsection{Related work}
+In Rosenthal's congestion games~\cite{rosenthal}, the cost of a resource depends on its number of users. The sum of marginal costs is an exact potential. In our model, changing the identities of the users can change a payoff even when their number stays fixed.
+
+Bilò, Gourvès and Monnot~\cite{bgm} used the same payoff rule in project games with individual menus. They proved existence for two and three players with any number of projects (Propositions~1 and~2) and asked about games with few projects.
+
+Gusev, Nesterov, Reshetov and Suzdaltsev~\cite{gnrs} proved existence for resources available to all in each of three cases. It suffices that each player's weight is independent of the resource, that all rewards are equal, or that there are two resources. Their asymptotic theorem gives a relative approximation to equilibrium for fixed resources and rewards under bounds $0<a\le w_{ij}\le b<\infty$ uniform in $n$. We study exact equilibrium for finite $n$.
+
+Section~S7 of the companion paper shows how to turn a counterexample with menus and fixed background loads into one with $m$ resources available to all by adding $m$ players. It also discusses the connection with Milchtaich's habitat selection model~\cite{mil}.
+
+In a seminar program dated September~1, 2026, Yakov Zhukov~\cite{zhukov} announced nonexistence for four resources. Section~\ref{sec:limits} gives an explicit six-player matrix. The author found this counterexample independently of Zhukov. At the time he had seen only the announcement that such a counterexample exists. He had not seen Zhukov's construction. The author makes no claim to scientific priority for this counterexample.
+
+\addtocontents{toc}{\protect\setcounter{tocdepth}{2}}
+\section{Three resources}\label{sec:results}
+\begin{theorem}\label{th:small}
+With three resources available to all, zero background loads and $1\le n\le5$, a pure Nash equilibrium exists for any positive weights and rewards.
+\end{theorem}
+
+In the proof we restrict players' choices and fix players on particular resources. A \emph{menu} $M_i$ is the nonempty set of resources available to player $i$. We denote the three resources by $A,B,C$ and write, for example, $AC$ for $\{A,C\}$. With a \emph{background load} $b_j\ge0$, we replace $L_j$ by $b_j+L_j$ in the payoff formula. Fixing a player on $j$ adds that player's weight to $b_j$.
+
+\begin{theorem}\label{th:binary}
+Suppose there are three resources, background loads are nonnegative and $|M_i|\le2$ for every $i$. Then a pure Nash equilibrium exists for any number of players and any positive weights and rewards.
+\end{theorem}
+
+Partition the players with two actions into groups $AB$, $BC$, $CA$. An increase in the total weight that group $AB$ places on $B$ makes $C$ more attractive to players in group $BC$. Appendix~\ref{app:binary} constructs a consistent choice of equilibria for the three groups. For the players taking the second action in each pair, the sums of weights in both columns change monotonically. The process terminates.
+
+\subsection{Five players}
+A \emph{response} to fixing player $i$ on resource $j$ is a profile in which $s_i=j$ and no other player has a profitable deviation. Only player~$i$'s deviations remain to be checked.
+
+\begin{proposition}\label{prop:fourbackground}
+For three resources and at most four players, an equilibrium exists for arbitrary nonempty menus and nonnegative background loads. For five players with zero background loads, an equilibrium exists if at most three players have full menus.
+\end{proposition}
+
+The proof in Appendix~\ref{app:five} proceeds by the number of players and the number of full menus. Deleting an action from a full menu decreases the second number. Fixing a player decreases the first but may create a positive background load. This is why the first part of the proposition allows background loads. When there are no full menus, Theorem~\ref{th:binary} applies.
+
+\begin{proof}[Proof of Theorem~\ref{th:small}]
+For $n\le4$, Proposition~\ref{prop:fourbackground} suffices. Suppose that a five-player game with full menus has no equilibrium. Choose one strictly profitable deviation at each profile. All these deviations remain profitable under sufficiently small perturbations, so we may assume general position (Section~\ref{five:method}). In particular, given the other players' actions, all payoff comparisons are strict.
+
+Choose a resource $A$ of maximum reward $R$ and a player $0$ of maximum weight on $A$. Number the others from 1 to 4. Proposition~\ref{prop:fourbackground} gives a response to fixing player $0$ on $A$. In every such response player $0$ can profitably leave $A$.
+
+\smallskip
+\emph{Choosing $P$.} By Lemma~\ref{five:shape}, player $0$ has exactly one partner on $A$, and resources $B,C$ are occupied. If some reward is at most $R/2$, the response with the lightest partner already yields a contradiction (Section~\ref{five:small}). Thus all rewards exceed $R/2$.
+
+By Lemma~\ref{five:common}, player $0$ has a common profitable destination in all responses on $A$. Call it $B$. We may arrange that $B$ is better than $C$ in at least one response. If only one destination is profitable in some response, choose it. If both are always profitable, choose the better one in any response.
+
+Among responses in which $B$ is better than $C$, choose a profile $P$ minimizing the partner's weight on $A$. Then
+\[
+ P_0=A,\qquad
+ u_0(P^{0\to B})>\max\{u_0(P),u_0(P^{0\to C})\}.
+\]
+
+\emph{Choosing $Q$.} Restrict player $0$'s menu to $AB$. By Lemma~\ref{five:two}, this game has an equilibrium $Q$. Player $0$ cannot be on $A$, since a move to $B$ would be profitable. Hence player $0$ is on $B$. In the full game the only possible improvement is for player $0$ to move to $C$. Thus
+\[
+ Q_0=B,\qquad
+ u_0(Q^{0\to C})>u_0(Q)>u_0(Q^{0\to A}),
+\]
+where the second inequality is strict by general position.
+
+\smallskip
+\emph{Incompatibility of $P$ and $Q$.} Label player $0$'s partner on $A$ in $P$ as player~$1$. Section~\ref{five:finish} establishes two restrictions. If $Q_1=B$, at least two players are on $A$ in $Q$. If $Q_1\ne B$, at least one player who chose $C$ in $P$ changes action in $Q$.
+
+Up to relabeling these restrictions leave $17+22=39$ possibilities for $(P,Q)$. In each case Section~\ref{five:finish} derives a contradiction from necessary conditions for such a pair to occur in the putative counterexample.
+\end{proof}
+
+The verification covers real parameters. We introduce variables for logarithms of weight sums and impose necessary linear constraints. Dropping some relations can only enlarge the feasible set. The certificates in Section~\ref{five:replay} prove infeasibility even in this larger set.
+
+\newpage
+\subsection{Two conditions on the player graph}
+For arbitrary numbers of players, we compare rows of the weight matrix. Write $i\succ k$ if player $i$ is strictly heavier than player $k$ on at least two resources, that is,
+\[
+             i\succ k\quad\Longleftrightarrow\quad
+                    \#\{j:w_{ij}>w_{kj}\}\ge2 .
+\]
+Form an undirected graph on the players. Join $i,k$ by an edge if $i\succ k$ or $k\succ i$. If all weights in each column are distinct, the graph is complete.
+
+\begin{theorem}\label{th:prices}
+Suppose all three resources are available to every player. If the graph is bipartite, a pure Nash equilibrium exists for any number of players, positive rewards and nonnegative background loads.
+\end{theorem}
+
+Constructing the graph and testing bipartiteness take $O(n^2)$ operations. Lemma~\ref{price:graph} gives the key property of each part. Prescribe a count for each resource so that the counts sum to the size of the part. We can assign the prescribed number of heaviest players in that part to each resource simultaneously.
+
+It remains to coordinate the counts of the two groups. Appendix~\ref{app:prices} finds a price for each group that separates the reciprocal payoffs of assigned players from the reciprocal payoffs upon entering another resource. The example in Section~\ref{price:example} shows why a price sometimes has to decrease.
+
+\begin{theorem}\label{th:twomin}
+Let $n\ge3$. Suppose all three resources are available to all and deleting two vertices $Y,Z$ leaves no edges in the graph. If the weight of $Z$ is minimal among all players on two resources, a pure Nash equilibrium exists for all positive rewards and nonnegative background loads. Ties for the minimum are allowed.
+\end{theorem}
+
+\paragraph{Comparing the conditions.} Give six players the following weights in the order $A,B,C$.
+\[
+    w_{X_i}=(3,3,3)\quad(1\le i\le4),\qquad
+    w_Y=(2,2,2),\qquad w_Z=(1,b,4).
+\]
+For $b=2$, player $Y$ is heavier than $Z$ only on $A$. For $b=1$, this also holds on $B$. The single new edge $YZ$ completes four triangles $X_iYZ$ (Fig.~\ref{fig:graph}).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,
+  vertex/.style={circle,draw=black!85,line width=.55pt,fill=white,inner sep=.65pt,minimum size=6.4mm},
+  edge line/.style={draw=black!82,line width=.55pt}]
+\foreach \offset/\case/\weight in {0/a/2,7.15/b/1}{
+ \begin{scope}[xshift=\offset cm]
+ \coordinate (Y) at (-2.45,0);
+ \coordinate (Z) at (2.45,0);
+ \foreach \i/\y in {1/1.53,2/.54,3/-.54,4/-1.53}{
+    \draw[edge line] (Y) -- (0,\y) -- (Z);
+    \node[vertex] at (0,\y) {$X_{\i}$};
+ }
+ \ifnum\weight=1
+    \draw[ink,line width=1.05pt,dash pattern=on 4pt off 2pt] (Y) -- (Z);
+ \fi
+ \foreach \v in {Y,Z}{\node[vertex] at (\v) {$\v$};}
+ \node at (0,-2.30) {(\case)\enspace $b=\weight$};
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{The player graph for two values of $w_{ZB}$. The dashed line marks the new edge.}\label{fig:graph}
+\end{figure}
+
+Both conditions hold in case~(a), and only the condition of Theorem~\ref{th:twomin} holds in case~(b). Indeed, deleting $Y,Z$ leaves no edges, and $Z$ has minimum weight on $A,B$ in both cases. We can repeat the row $(3,3,3)$ arbitrarily often.
+
+Conversely, take three copies each of the rows $(3,3,3)$ and $(2,2,2)$. The resulting graph is the complete bipartite graph $K_{3,3}$. Deleting any two vertices leaves at least one edge. Only the first condition holds.
+
+In the proof of Theorem~\ref{th:twomin}, for each of the nine action pairs of $Y,Z$ the remaining players occupy the cheapest slots in three lists. Two certificates in Appendix~\ref{app:special} rule out the possibility that at least one of the two distinguished players has a strict improvement in each of the nine assignments. The number of remaining players is arbitrary.
+
+\newpage
+\subsection{Proportional columns}
+
+\begin{theorem}\label{th:mass}
+Suppose all menus are full, background loads are nonnegative, $r_A=r_B=R$ and $r_C=\lambda R$. After scaling columns together with their background loads, suppose that $w_{iA}=w_{iB}=a_i$, $w_{iC}=c_i$. Write $a_*=\max_i a_i$, $c_*=\max_i c_i$. For $\lambda\le1$ a pure equilibrium always exists. For $\lambda>1$ a sufficient condition for existence is
+\begin{equation}\label{eq:mass}
+                  \sum_i\min\{a_i/a_*,c_i/c_*\}\ge7+4\lambda.
+\end{equation}
+\end{theorem}
+
+If the ratio of the largest to the smallest weight in each column is at most $K$, each summand in~\eqref{eq:mass} is at least $1/K$. Thus for $\lambda>1$ it suffices that
+\[
+                          n\ge K(7+4\lambda).
+\]
+For example, with $K=2$ and $r_C=2R$, an equilibrium is guaranteed for all $n\ge30$. The weights on $C$ can vary independently of the $a_i$.
+
+Another sufficient condition applies for any $n$. It suffices that one of the columns $a$ or $c$ contains at most two distinct weights (Proposition~\ref{twin:lists}).
+
+In Appendix~\ref{app:twins} we assign the players on $A,B$ so as to maximize the smaller of the two loads. For $\lambda>1$ an auxiliary move rule selects a player with smallest $a_i$ among those with an allowed move. In a putative cycle, at one of the entries into the group the smaller load falls below $3a_*$ and the load on $C$ is below $4\lambda c_*$. These bounds contradict~\eqref{eq:mass}.
+
+\subsection{A constant column and individual menus}
+\begin{theorem}\label{th:constant}
+Suppose there are three resources, $w_{iC}=c>0$ is independent of the player and each menu is $AC$, $BC$ or $ABC$. Then a pure Nash equilibrium exists for any number of players, positive rewards, positive weights on the other available actions and nonnegative background loads.
+\end{theorem}
+
+With $k$ players on $C$, each receives $r_Cc/(b_C+kc)$. The proof in Appendix~\ref{app:constant} applies to any nonincreasing sequence of positive payoffs indexed by $k$. It also yields a result for a variable column. With full menus, it suffices that $w_{iC}>w_{hC}$ imply both $w_{iA}\le w_{hA}$ and $w_{iB}\le w_{hB}$.
+
+Appendix~\ref{app:menus} proves two more cases without weight restrictions. If one player has menu $ABC$, another has $AC$ and the rest have $BC$, any background loads are allowed. If two players have menu $ABC$ and the rest have $AB$, it suffices to have zero background load on $C$.
+
+In the first case we can replace the player with menu $AC$ by an entire group under the following condition.
+\begin{corollary}\label{th:equalmenu}
+Suppose one player $h$ has menu $ABC$ and the others have $AC$ or $BC$. If all players with menu $AC$ have the same weight on $C$ as $h$, then a pure Nash equilibrium exists for arbitrary remaining positive weights, positive rewards and nonnegative background loads.
+\end{corollary}
+Indeed, order the players with menu $AC$ by nonincreasing weight on $A$. After normalization by the weights of $h$, their weights on $C$ equal one, so Theorem~\ref{mp:main} of Appendix~\ref{app:menuplus} applies. For $r_C\ge r_A$ the same argument allows any common weight of this group on $C$ no greater than the weight of $h$.
+
+\addtocontents{toc}{\protect\setcounter{tocdepth}{1}}
+\newpage
+\section{An arbitrary number of resources}\label{sec:weights}
+\begin{theorem}\label{th:rank}
+Let $m\ge2$, with full menus and nonnegative background loads. Suppose that after independently scaling the columns together with the background loads we have
+\[
+  a_i\le w_{ij}\le\rho a_i,\qquad a_i>0,\quad \rho\ge1 .
+\]
+Let $\delta$ be the minimum distance between distinct elements of $\{0,a_1,\ldots,a_n\}$. A sufficient condition for existence for all positive rewards is
+\begin{equation}\label{eq:rank}
+ (\rho^{2m}-1)\left(\max_j b_j+\rho\sum_i a_i\right)\le\delta .
+\end{equation}
+\end{theorem}
+
+In particular, every positive rank-one matrix $w^0_{ij}=a_i c_j$ has an open neighborhood in which an equilibrium exists for all positive rewards. Indeed, if $(1-\eta)w^0_{ij}\le w_{ij}\le(1+\eta)w^0_{ij}$, divide columns by $(1-\eta)c_j$ and take $\rho=(1+\eta)/(1-\eta)$. As $\eta\downarrow0$, the left-hand side of~\eqref{eq:rank} tends to zero. Appendix~\ref{app:rank} introduces players in decreasing order of $a_i$, treating those with equal $a_i$ together.
+
+\begin{theorem}\label{th:spread}
+Let $n\ge2$, with full menus and zero background loads. Put $\rho=\max_{j\in J}\frac{\max_i w_{ij}}{\min_i w_{ij}}$. For any positive rewards a pure Nash equilibrium exists if for every $k=1,\ldots,n-1$ we have
+\[
+ (1+(k-1)\rho)\,\rho^{\min(n-k,\,2m-2)}\le 1+k/\rho .
+\]
+In particular, for five players and any $m$, it suffices that $\rho\le\alpha$, where $\alpha$ is the unique root of $2\alpha^4+\alpha^3-\alpha-3=0$ on $(1,\infty)$ and $87/80<\alpha<109/100$.
+\end{theorem}
+
+The proof in Appendix~\ref{sec:spread} identifies a set of profiles from which no strictly profitable move leads outside the set and constructs an exact potential for log payoffs on this set. This bounds the spread of weights within each column. The levels $a_i$ in Theorem~\ref{th:rank} may differ arbitrarily.
+
+\section{Four resources}\label{sec:limits}
+\begin{theorem}\label{th:six}
+There is a game with six players, four resources available to all, positive rational weights and positive rational rewards that has no pure Nash equilibrium.
+\end{theorem}
+
+Take rewards $(r_A,r_B,r_C,r_D)=(1,53/25,27/20,11/5)$ and put $e=10^{-8}$, $v=10^{-20}$. The rows of the following matrix give the players' weights.
+\[
+\begin{array}{c|rrrr}
+ &A&B&C&D\\ \hline
+ x&100&9/10&e&e\\
+ y&e&1&1&e\\
+ z&1&e&3/25&e\\
+ h&e&21/20&e&1\\
+ p_C&v&v&1/5&v\\
+ p_D&v&v&v&1
+\end{array}
+\]
+Appendix~\ref{sec:four} gives an analytic proof and describes the check of all $4^6$ profiles. Adding resources with sufficiently small rewards gives an example without an equilibrium for every $m\ge4$. For two resources an equilibrium always exists~\cite{gnrs}.
+
+\paragraph{Open question.} Does a pure Nash equilibrium exist for arbitrary positive parameters with three resources available to all and zero background loads? Theorem~\ref{th:small} covers $n\le5$. The first case left open here is $n=6$.
+
+\clearpage
+\appendix
+\addtocontents{toc}{\protect\par\protect\medskip\protect\noindent\protect\textbf{Proofs}\protect\par\protect\smallskip}
+\input{binary.tex}
+\input{five.tex}
+\input{prices.tex}
+\input{special.tex}
+\input{constant.tex}
+\input{rank.tex}
+\input{twins.tex}
+\input{twinplus.tex}
+\input{mass.tex}
+\input{menus.tex}
+\input{menuplus.tex}
+\section{Bounded weight dispersion}\label{sec:spread}
+
+Suppose $n\ge2$, all $m\ge1$ resources are available to each player, and
+$\rho=\max_j\frac{\max_i w_{ij}}{\min_i w_{ij}}$.
+For all positive rewards we will prove sufficiency of the inequalities
+\begin{equation}
+ \bigl(1+(k-1)\rho\bigr)\rho^{\min\{n-k,\,2m-2\}}
+ \le 1+k/\rho,\qquad k=1,\ldots,n-1 .\label{eq:spread-test}
+\end{equation}
+
+\subsection{Intervals of reciprocal payoffs}
+With $k$ players on resource $j$, the reciprocal payoff of each lies in the interval
+\[
+ I_{jk}=[\ell_{jk},h_{jk}]
+ =\frac{1}{r_j}\,[1+(k-1)/\rho,\ 1+(k-1)\rho].
+\]
+Indeed, $1/u_i$ is the product of $1/r_j$ and the quantity obtained by adding one to the sum of the $k-1$ ratios $w_{hj}/w_{ij}$. Call $I_{jk}$ the $k$th slot of resource $j$. Sort all $mn$ slots by left endpoint, breaking ties arbitrarily. Start a new group whenever the left endpoint of the next interval is at least the largest right endpoint in the current group. Otherwise add the interval to this group. The right endpoint of any slot in an earlier group is at most the left endpoint of every slot in a later group.
+
+\begin{lemma}
+If fewer than $n$ slots precede a group, each resource occurs in it at most once.
+\end{lemma}
+\begin{proof}
+Let $d_a$ slots of resource $a$ precede the group. Suppose resource $j$ is the first to repeat in it. Its two slots have indices $k=d_j+1$ and $k+1$, since the left endpoints for each resource are strictly increasing. Up to the repetition, every other resource $a$ occurs in the group at most once, with index $d_a+1$. The ratio of the right to the left endpoint of such an interval satisfies
+\[
+ W(d_a)=\frac{1+d_a\rho}{1+d_a/\rho}\le\rho^{\min\{d_a,2\}}.
+\]
+For $d_a=0,1$ we have equality. For $d_a\ge2$ use
+$1+d_a\rho\le\rho^2+d_a\rho$.
+
+Immediately before the putative repetition, the largest right endpoint in the group is at most $h_{jk}\prod_{a\ne j}W(d_a)$. Indeed, before the first occurrence of $j$, each left endpoint is at most $\ell_{jk}$. After that occurrence each interval added increases the running maximum by a factor of at most $W(d_a)$. All factors are at least one, and each other resource contributes at most once before the repetition. Since $\sum_a d_a\le n-1$, we have $\sum_{a\ne j} d_a\le n-k$, so
+\[
+ h_{jk}\prod_{a\ne j}W(d_a)
+ \le h_{jk}\rho^{\min\{n-k,2m-2\}}\le\ell_{j,k+1}.
+\]
+The last inequality is \eqref{eq:spread-test}. Hence slot $k+1$ starts a new group, even in the case of equality of endpoints.
+\end{proof}
+
+\subsection{A potential on selected assignments}
+Let $G$ be the group containing the $n$th slot in the list. On each resource fill all slots in earlier groups and allow the slot in $G$, if any, to be occupied as well. Let $D$ be the set of all profiles with these counts and $n$ players in total. Slots on each resource occur in index order. By the lemma there are no repetitions in $G$, and fewer than $n$ slots precede it. Filling the requisite number of slots in $G$ gives feasible counts. Full menus imply $D\ne\varnothing$.
+
+Suppose a player moves from $j$ to $a\ne j$ at a profile $s\in D$. This frees the last occupied slot on $j$ and fills the first vacant slot on $a$. If the move leaves $D$, the former slot belongs to an earlier group than the latter. An exchange of two slots in $G$ would preserve feasibility of the counts. By the ordering of interval endpoints, the player's reciprocal payoff cannot decrease upon leaving $D$.
+
+For $s\in D$ let $S(s)$ denote the set of resources with an occupied slot in $G$, and put
+\[
+ H(s)=\sum_{i=1}^{n}\log w_{i,s_i}
+      +\sum_{j\in S(s)}\log\frac{r_j}{L_j(s)} .
+\]
+In a move $s\to s'$ within $D$, resource $j$ drops out of $S(s)$ and resource $a$ enters $S(s')$. The loads of all other resources stay fixed, giving
+\[
+ H(s')-H(s)=\log\frac{w_{ia}}{w_{ij}}
+             +\log\frac{r_a}{L_a(s')}-\log\frac{r_j}{L_j(s)}
+           =\log\frac{u_i(s')}{u_i(s)} .
+\]
+Any maximizer of $H$ on the finite set $D$ is stable against internal moves. Moves out of the set cannot increase payoffs either. This proves existence under~\eqref{eq:spread-test}.
+
+\paragraph{Five players.}
+Replace the exponent in \eqref{eq:spread-test} by $5-k$ to obtain a single condition for all $m$. For $k=3$, multiplying by $\rho$ gives
+\[
+ 2\rho^4+\rho^3-\rho-3\le0 .
+\]
+The polynomial is strictly increasing for $\rho\ge1$ and takes opposite signs at $87/80$ and $109/100$. For $k=1,2,4$ at $\rho=109/100$, the right-hand side minus the left-hand side after multiplication by $\rho$ equals, respectively,
+\[
+ \frac{5513760451}{10^{10}},\qquad
+ \frac{1397944351}{10^{10}},\qquad
+ \frac{16813}{10^6}.
+\]
+Before multiplication the right-hand side decreases with $\rho$ and the left-hand side increases. Thus all four conditions hold on $[1,\alpha]$.
+
+\section{A counterexample for four or more resources}\label{sec:four}
+
+\subsection{The six-player game}
+We prove Theorem~\ref{th:six} for the matrix of Section~\ref{sec:limits}.
+\begin{proof}
+Call $C,D$ the home resources of $p_C,p_D$, respectively, and call $x,y,z,h$ the main players. Returning home guarantees each of $p_C,p_D$ a payoff above $1/10$ regardless of the other players' choices. Away from home, sharing with a main player or the resident of the chosen resource gives at most $(11/5)v/e<1/10$. Thus in equilibrium $p_C$ and $p_D$ can share a resource away from home only with each other.
+
+If neither $p_D$ nor $h$ is on $D$, returning home gives $p_D$ at least $(11/5)/(1+3e+v)>53/25$, exceeding the largest reward outside $D$. Thus in equilibrium $D$ must contain $p_D$ or $h$. If none of $x,y,h$ is on $B$, moving to $B$ against weight at most $e+2v$ gives $y$ more than $27/20$. On $A$ or $C$ player $y$ earns at most $27/20$, and on $D$ with $p_D$ or $h$ the payoff is below $27/20$. Thus at least one of $x,y,h$ is on $B$, ruling out $B$ for both $p_C$ and $p_D$.
+
+Returning home always gives $p_D$ more than one, ruling out $A$. If $p_D$ is on $C$, neither the main players nor $p_C$ can be there, and $h$ must be on $D$. This leaves $p_C$ on $A$, from which returning to $C$ against weight $v$ gives more than one and is profitable. Thus $p_D$ is home.
+
+Suppose now that $p_C$ is away from home. Then $p_C$ is alone on $A$. Player $z$ must be on $C$, since both $B$ and $D$ pay less than moving to $A$ against $v$. Player $x$ must be on $B$, since from $C$ or $D$ a move to $A$ would also be profitable. On $C$ player $h$ would profit by moving to $A$. With $h$ on $B$, player $x$ would profit by moving to $A$, since
+\[
+ \frac{(53/25)(9/10)}{9/10+21/20}<\frac{100}{100+v}.
+\]
+Thus $h$ is on $D$. If $y$ is on $B$, the payoff $106/95$ falls short of $135/112$ from joining $z$ on $C$. On $D$ player $y$ would profit by moving to $B$. Thus $y$ is on $C$, and then $z$ would profit by moving to $A$. This contradiction forces $p_C$ to stay home.
+
+With the residents on $C,D$, an action of weight $e$ on either resource pays less than moving to a resource where the player's weight is at least $9/10$. One of $x,y,h$ is already on $B$, so $z$ is unstable there as well. If neither $x$ nor $z$ is on $A$, player $z$ earns at most $81/160$ on $C$, whereas entering $A$ against weight at most $2e$ yields at least $1/(1+2e)$. Thus $x$ or $z$ is on $A$. For $y,h$ we can now rule out the actions of weight $e$ on $A$ by the same comparison with a resource on which their own weight is at least $9/10$. The remaining choices for $x,y,z,h$ are $AB,BC,AC,BD$, respectively.
+
+If $x$ is on $A$, player $z$ chooses $C$, earning more than $1/101$ even with $y$ present. Then $y$ chooses $B$, which pays at least $212/205>45/44$, where the latter is the payoff on $C$ with $z$. If $x$ is on $B$, then $z$ chooses $A$ and earns $1>81/160$, while $y$ chooses $C$ and earns $9/8>106/95$. This leaves two possible placements of $(x,y,z)$,
+\[
+ S=(A,B,C),\qquad T=(B,C,A).
+\]
+In $S$ with $h$ on $D$, player $x$ benefits from moving to $B$ and earning $(53/25)(9/19)>1$. In $T$ with $h$ on $B$, player $x$ benefits from leaving $B$ for $A$, since $(53/25)(6/13)<100/101$. Finally, in $S$ with $h$ on $B$ and in $T$ with $h$ on $D$, player $h$ has a strict improvement. The payoff on $D$ is $11/10$, and the two payoffs on $B$ lie on opposite sides of this value.
+\[
+ (53/25)(21/41)<11/10<(53/25)(7/13).
+\]
+This rules out every candidate equilibrium.
+\end{proof}
+
+The reproducible check enumerates all $4^6=4096$ profiles. For $j=s_i$ a move $i\to k$ is strictly profitable if and only if
+\[
+ r_kw_{ik}L_j(s)>r_jw_{ij}(L_k(s)+w_{ik}).
+\]
+After multiplying all weights by $10^{20}$ and rewards by $100$, we can perform every comparison with integers. The minimum over profiles of the largest available payoff gain is $2/475$.
+
+\subsection{Adding resources}
+Let $A$ be a resource in a game without equilibrium. The quantity
+\[
+  d=\min_i\frac{r_A w_{iA}}{\sum_h w_{hA}}>0
+\]
+is a lower bound on every player's payoff from choosing $A$. Add any number of resources with positive rewards below $d$ and arbitrary positive weights. Any player on a new resource benefits from moving to $A$. If the new resources are empty, an original strict improvement persists. Thus the set of resource counts guaranteeing existence for all positive parameters and all player counts is an initial segment of the positive integers. The two-resource theorem and Theorem~\ref{th:six} leave $\{1,2\}$ if a three-resource counterexample exists and $\{1,2,3\}$ if existence holds universally for three resources.
+
+\medskip
+\phantomsection\addcontentsline{toc}{section}{About the research}
+\section*{About the research}
+\paragraph{Contributions of the author and AI.}
+Mikhail Sukhorukov directed the research, formulated the questions, wrote prompts for the models, set priorities and revised the research plan. The language models, working in particular through Codex, proposed conjectures, searched for counterexamples, developed proofs, wrote the verification programs and prepared the manuscript. In separate sessions the models checked arguments and replayed the finite certificates.
+
+\paragraph{Reproducibility.}
+The \texttt{supplement/} directory contains the certificates, programs and execution records. See \href{https://github.com/miqha/vibemathing-ponds-proof/blob/main/supplement/README.md}{\texttt{README.md}} for instructions. Repeated checks for five players use the same verification core. It verifies the derivation of a contradiction from the recorded premises. Appendix~\ref{app:five} justifies the premises themselves. Independent review by a human expert and end-to-end formal verification in Lean remain to be done.
+
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{9}\raggedright
+\bibitem{rosenthal} Rosenthal R. W. A class of games possessing pure-strategy Nash equilibria. \emph{International Journal of Game Theory}. 1973. Vol.~2. P.~65--67. \href{https://doi.org/10.1007/BF01737559}{doi:10.1007/BF01737559}.
+\bibitem{bgm} Bilò V., Gourvès L., Monnot J. Project games. \emph{Theoretical Computer Science}. 2023. Vol.~940, Part~A. P.~97--111. \href{https://doi.org/10.1016/j.tcs.2022.10.043}{doi:10.1016/j.tcs.2022.10.043}.
+\bibitem{gnrs} Gusev V., Nesterov A., Reshetov M., Suzdaltsev A. The existence of a pure-strategy Nash equilibrium in a discrete ponds dilemma. \emph{Games and Economic Behavior}. 2024. Vol.~147. P.~38--51. \href{https://doi.org/10.1016/j.geb.2024.06.001}{doi:10.1016/j.geb.2024.06.001}.
+\bibitem{mil} Milchtaich I. Weighted congestion games with separable preferences. \emph{Games and Economic Behavior}. 2009. Vol.~67, no.~2. P.~750--757. \href{https://doi.org/10.1016/j.geb.2009.03.009}{doi:10.1016/j.geb.2009.03.009}.
+\bibitem{zhukov} Zhukov Y. Four Schools Are Enough: Non-Existence of Pure Nash Equilibrium in the Discrete Ponds Dilemma. Seminar announcement, International Laboratory of Game Theory and Decision Making, HSE University, September~1, 2026. \href{https://game.hse.ru/en/internal_seminar/}{Seminar program}.
+\end{thebibliography}
+\end{document}

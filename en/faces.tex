@@ -1,0 +1,132 @@
+\section{Common minimizers and cycles of a single player}\label{app:faces}
+Represent each admissible profile $s$ by the vector
+$\chi_s=(\mathbf 1_{s_i=j})_{i\in N,\,j\in M_i}$, whose first index runs over the players and whose second index runs over the actions available to that player. Denote the profile set by $V$. From each
+$s\in V$, choose one unilateral move. Write $s^+$ for the resulting profile and $i(s)$ for the moving player. For each player, consider the graph with that player's menu as its vertex set. Each selected move by this player gives one arc in the graph. Distinct arcs may have the same endpoints but originate in different profiles.
+
+\begin{lemma}\label{face:common}
+For any $F\colon V\to\mathbb R$, there exist numbers $p_{ij}$ and a simple directed cycle in one player's graph such that the source profiles of all its arcs simultaneously minimize
+\[
+                 E_p(s)=F(s)-p\cdot\chi_s .
+\]
+\end{lemma}
+\begin{proof}
+For $0<\varepsilon<1$, put
+\[
+ t_s=(\varepsilon+\min_{v\in V}E_p(v)-E_p(s))_+,\qquad
+ \mu_s=\frac{t_s}{\sum_v t_v},\qquad
+ g=\sum_s\mu_s(\chi_{s^+}-\chi_s),
+\]
+where $z_+=\max(0,z)$. The denominator is at least $\varepsilon$.
+Let $K>\max F-\min F+1$. Add the vector $g$ to $p$ and project each coordinate onto the interval $[-K,K]$ by replacing any value outside the interval by its nearest endpoint. By Brouwer's theorem~\cite{brouwer}, this continuous map from the cube to itself has a fixed point.
+
+At this point $g=0$. Otherwise some row would have $g_{ij}<0<g_{ik}$
+since the coordinates in each row sum to zero. Then $p_{ij}=-K$ and
+$p_{ik}=K$. Replacing $j$ by $k$ reduces $E_p$ by more than one, so for $s_i=j$ the mass $\mu_s$ is zero. This contradicts $g_{ij}<0$.
+
+Let $\varepsilon$ tend to zero and pass to a subsequence along which
+$p,\mu$ converge. In the limit all profiles with positive mass minimize $E_p$.
+At every vertex of every graph the incoming mass equals the outgoing mass.
+The total mass of the arcs is one, so one of the graphs has a simple cycle of positive-mass arcs.
+\end{proof}
+
+\subsection{One smaller weight per column}
+\begin{theorem}\label{face:light}
+Suppose the number of resources is arbitrary and all menus are nonempty. For each $j$, the players with access to this resource all have the same weight $W_j>0$
+on $j$, with the possible exception of one player of smaller weight. If the payoff of
+$i$ on $j$ is any nonincreasing function $f_{ij}$ of the total weight of the other players on $j$, then a pure Nash equilibrium exists.
+\end{theorem}
+\begin{proof}
+For each resource, consider two groups of players, the full set with access to it and the subset of players with weight $W_j$. Omit empty and duplicate groups.
+For each group $G$, let $N_{jG}$ count its members who chose $j$.
+Take $F=\sum_{j,G}N_{jG}^2$.
+
+For any two minimizers $s,t$ of $E_p$, we have
+\begin{equation}\label{face:round}
+               |N_{jG}(s)-N_{jG}(t)|\le1 .
+\end{equation}
+To see this, draw an arc from each smaller group to the full group of the same resource and from each full group to a common sink.
+Connect each player to the smallest group containing that player on each available resource. A profile defines an integral flow in which each player vertex sends one unit to the sink. Conversely, every such flow defines a profile.
+The arc leaving a group carries $N_{jG}$ units.
+
+The difference of two flows has zero balance. Orient the differences according to their signs, keeping multiplicities, and decompose them into simple directed cycles. If~\eqref{face:round} fails, choose a cycle containing the corresponding arc, subtract it with the original signs from the first flow and add it to the second. On each affected arc, one unit is transferred from a larger value $a$ to a smaller value $b$. Both flows remain feasible and the sum of the linear shifts is preserved. The sum of squares decreases by $2(a-b-1)\ge0$ for each affected group and decreases strictly for the chosen group. This contradicts minimality.
+
+If no equilibrium exists, choose one strict improvement from each profile and apply Lemma~\ref{face:common}. Let $h$ be the player whose graph contains the resulting cycle, and let $s^j$ be the source profile of the move leaving $j$. For the move entering $j$, denote the source profile by $s^{j^-}$. By~\eqref{face:round}, the number of other players on $j$ in $s^j$ is no larger than in $s^{j^-}$. If $h$ has the standard weight, the same holds for the number of other players of standard weight.
+Let $m_j$ be the smallest weight on $j$. If there are $a$ other players,
+of whom $b$ have the standard weight, their total weight is $m_j a+(W_j-m_j)b$. If $h$ has the smaller weight, all other players have weight $W_j$. Consequently, in $s^j$ the total weight of the other players on $j$ is no larger than in $s^{j^-}$.
+
+The payoff of $h$ in $s^j$ is at least the payoff from moving to $j$ in
+$s^{j^-}$, which strictly exceeds the payoff in $s^{j^-}$.
+Following the cycle gives a contradiction.
+\end{proof}
+
+\subsection{Two players with cycles on the same set of minimizers}
+We return to proportional payoffs with arbitrary nonnegative background loads.
+Here $L_j(s)$ includes the background load. Fix a numbering of the players and an arbitrary initial profile
+$z$. For integer $i$, put $q_j(i)=1/w_{ij}^2$ for available actions
+and $q_j(i)=1$ otherwise. Interpolate linearly between successive values and set
+\[
+              F_x(s)=\sum_j\frac{q_j(x)L_j(s)^2}{2r_j},
+                     \qquad 1\le x\le n .
+\]
+
+\begin{proposition}\label{face:two}
+If no equilibrium exists, then for any selection of one strictly profitable move from each profile there exist $x,p$ and a set $T$ of simultaneous minimizers of $F_x(s)-p\cdot\chi_s$ with the following properties.
+Let $R_i=\{s_i:s\in T\}$ and $d=\sum_i(|R_i|-1)$. Then $|T|=d+2$.
+In the graphs of the moves selected from $T$, all destinations belong to the respective sets $R_i$, and all vertices of $R_i$ are reachable from $z_i\in R_i$. Exactly two players $h<x<k$ have a simple directed cycle, one each.
+For all other players the graphs on $R_i$ are trees.
+\end{proposition}
+\begin{proof}
+For $n=1$ the premise is impossible. For $0<\tau<1$, choose numbers
+$|\eta_s|<\tau$ so that on each segment $[l,l+1]$ and for every set of simultaneous minimizers of
+\[
+               E_{p,x}(s)=F_x(s)+\eta_s-p\cdot\chi_s
+\]
+the vectors $(\chi_s,F_{l+1}(s)-F_l(s))$ are affinely independent.
+For each dependent set and each segment, take one nontrivial affine dependence with coefficients $\lambda_s$. Equality of the values of $E_{p,x}$ would require
+$\sum_s\lambda_s(F_l(s)+\eta_s)=0$. Avoid these finitely many proper hyperplanes.
+
+Let $D$ bound the range of $F_x+\eta$ over all $x$ and
+$|\eta_s|\le1$. Take $K>m(D+1)$ and $c_{ij}=K\mathbf1_{j=z_i}$.
+Define $t,\mu,g$ as in Lemma~\ref{face:common}, using $E_{p,x}$
+in place of $E_p$. For $\delta>0$, the map
+\[
+       (p,x)\longmapsto
+          \left(c+g/\delta,\ \sum_s\mu_s i(s)\right)
+\]
+takes the product of the cube with coordinates in $[-1/\delta,K+1/\delta]$
+and the interval $[1,n]$ into itself. Take a fixed point of this map.
+
+In each row, $\sum_jp_{ij}=K$. If action $j$ occurs in row $i$ of a positive-mass profile, then
+$p_{ij}\ge K/m-D-1>0$, since otherwise switching to an action with a largest coordinate would reduce $E_{p,x}$ by more than $\varepsilon$.
+A negative coordinate $p_{ij}$ would require $g_{ij}<0$ and hence positive mass on departures from $j$. Thus $0\le p_{ij}\le K$.
+
+Take $T$ to be the support of $\mu$ before passing to the limit. In the graph of player $i$, let $U$ be the set of actions unreachable from $z_i$.
+No arcs enter this set from outside, so
+\[
+          0\ge\sum_{j\in U}g_{ij}=\delta\sum_{j\in U}p_{ij}\ge0 .
+\]
+Strict positivity of the coordinates of the actions that occur implies that all vertices of $R_i$ are reachable. If $z_i$ did not occur, it would have no outgoing arcs.
+Let $A_i$ be the union of $R_i$ with all destinations of arcs of player $i$ from $T$. All vertices of $A_i$ are also reachable.
+
+First fix $\eta$ and let $\varepsilon,\delta$ tend to zero along a subsequence with constant $T$ and convergent $p,x,\mu$.
+In the limit $g=0$ and all profiles in $T$ minimize $E_{p,x}$, even if some of their masses have vanished. Then let $\tau$ tend to zero, again fixing along a subsequence both $T$ and the index $l$ of a segment containing the intermediate limit of $x$. Affine independence depends only on $T$ and $l$, so it persists. We have obtained simultaneous minimizers without perturbations, the balance $g=0$ and $x=\sum_s\mu_s i(s)$.
+
+Every player whose own arcs have positive total mass has a directed cycle.
+On such a cycle for player $i$, denote the profiles by $s^j,s^{j^-}$ as above and put
+$D_j=L_j(s^j)-w_{ij}-L_j(s^{j^-})$. Then
+\[
+       \sum_j\frac{D_j}{r_jw_{ij}}>0,\qquad
+       \sum_j\frac{q_j(x)w_{ij}D_j}{r_j}\le0 ,
+\]
+where the sums run over the vertices of the cycle. The first sum is the total decrease in reciprocal payoffs. The second is the sum of the differences
+$F_x(s^j)-F_x((s^j)^+)$, since the squares of the player's own weights cancel upon summation. It is nonpositive by minimality and cancellation of the shifts. If only one player $i$ had positive total mass on their own arcs, then $x=i$ and the two sums would coincide.
+
+Thus there are at least two such players. Each connected graph on
+$A_i$ requires at least $|A_i|-1$ arcs and one more if it contains a cycle. Opposite arcs count separately. On the other hand, the affine dimension of the vectors $\chi_s$ is at most $d$. Accounting for one additional coordinate gives
+\[
+          d+2\le2+\sum_i(|A_i|-1)\le|T|\le d+2 .
+\]
+It follows that $A_i=R_i$, exactly two players have cycles, and each of their graphs has one edge beyond a spanning tree. The cycle is unique. Finally, $x$ is a strictly convex combination of the indices of these two players.
+\end{proof}
+
+With three resources, the two cycles together use four to six source profiles. A profile reached by a selected move need not belong to $T$. Thus this condition leaves open whether the profile set is closed under profitable moves.

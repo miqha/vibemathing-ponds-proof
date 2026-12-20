@@ -1,0 +1,8 @@
+* -text
+*.gz binary
+*.pdf binary
+*.zip binary
+*.sexpr binary
+*.smt2 linguist-generated=true
+*.log linguist-generated=true
+*.html linguist-documentation

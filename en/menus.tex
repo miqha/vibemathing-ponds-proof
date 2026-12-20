@@ -1,0 +1,455 @@
+\section{One or two players with full menus}\label{app:menus}
+
+Here $A,B,C$ denote the resources, and a menu written as $AC$ means the set $\{A,C\}$. A background load is added to the load on a resource and is independent of the players' actions. As in the main model, rewards and weights on all permitted actions are positive.
+
+\begin{theorem}\label{menu:one}
+Suppose player $h$ has menu $ABC$, player $i$ has menu $AC$, and each of the remaining players, who form a finite group $V$, has menu $BC$. A pure Nash equilibrium exists for any nonnegative background loads.
+\end{theorem}
+
+We first reduce the problem to comparing costs and handle the case $w_{iC}\le w_{hC}$. For the reverse inequality we refine Lemma~\ref{bin:choice}. We need to extend a single initial response in either direction and to pass between the groups $V$ and $V\cup\{h\}$. We end the section by proving a separate result, Theorem~\ref{menu:two}, for two players with full menus.
+
+\subsection{Costs and the case of small weight on the third resource}
+
+Divide each column, including its background load, by the weight of $h$ in that column. All three weights of $h$ are now one. Write $t$ and $k$ for the weights of $i$ on $A$ and $C$, respectively, and $q$ for the background load on $A$. Set $\lambda=r_C/r_A$, $\mu=r_C/r_B$. Define the cost to $h$ as $r_C$ divided by the payoff, and use $kr_C$ as the numerator for $i$. Each player minimizes their own cost. On $C$ both costs equal the total load after the choice. On $B$ the cost to $h$ is the total load times $\mu$. On $A$ we obtain
+\begin{equation}\label{menu:cost}
+\begin{array}{c|cc}
+ &\text{without the other player}&\text{together}\\ \hline
+ h &x=\lambda(q+1)&X=\lambda(q+1+t)\\
+ i &y=\lambda k(q+t)/t&Y=\lambda k(q+1+t)/t .
+\end{array}
+\end{equation}
+In particular, $x<X$, $y<Y$ and $y-x=\lambda((k/t-1)q+k-1)$.
+
+Denote a position with specified actions of $h,i$ by two letters in that order. At each position choose an equilibrium of $V$ for the corresponding background loads. Write $p$ for the load on $C$ due to $V$ and the original background load. Let $b$ be the cost of $B$ to $h$, accounting for $V$, the original background load and the unit weight of $h$ itself. Along a path on which the increment in the background load on $B$ is nondecreasing and that on $C$ is nonincreasing, Lemma~\ref{bin:choice} gives nondecreasing $p$ and nonincreasing $b$. Both monotonicities reverse in the opposite direction.
+
+\begin{proof}[Proof of Theorem~\ref{menu:one} for $k\le1$]
+If $y>x$, then in this case $(k/t-1)q>1-k\ge0$, whence $Y>X$. Use two paths with common initial segment $0,1,2$ and continuations $3,4$ and $5,6$. The increments in the background loads come from $h$ and $i$.
+\[
+\begin{array}{c|ccccccc}
+ \text{index} &0&1&2&3&4&5&6\\ \hline
+ \text{position}&CC&CA&AC&AA&BA&BC&BA\\
+ B&0&0&0&0&1&1&1\\
+ C&1+k&1&k&0&0&k&0
+\end{array}
+\]
+Along each path $p$ is nondecreasing and $b$ is nonincreasing. The responses at indices 4 and 6 may differ.
+
+Suppose $p_3+k\ge Y$. At index 3 player $i$ is stable on $A$. If $A$ is optimal for $h$ as well, we are done. If $B$ is optimal for $h$, then at index 4 we have $p_4+k\ge Y>y$ and $b_4\le b_3\le\min(X,p_3+1)\le\min(X,p_4+1)$. This leaves $p_3+1<\min(X,b_3)$. Then at index 1 player $h$ is stable on $C$ since $p_1+1\le p_3+1<\min(X,b_1)$. If $i$ prefers to move to $C$, then
+\[
+ p_0+k+1\le p_1+k+1<y<Y\le p_3+k\le p_3+1<\min(X,b_3).
+\]
+In particular, $Y<X$, so $y\le x$. At index 0 both players prefer to stay on $C$ since $b_0\ge b_3$.
+
+Now suppose $p_3+k<Y$. At index 2 player $i$ is stable on $C$ because $p_2+k\le p_3+k$. If $A$ is optimal for $h$, this is an equilibrium. If $C$ is optimal, then $p_0+k+1\le p_2+k+1\le\min(x,b_2)$, so player $h$ is stable at index 0. If $p_0+k+1>y$, proceed to index 1. There $i$ is stable on $A$ since $p_1+k+1\ge p_0+k+1$, and $h$ is stable on $C$ since $p_1+1\le p_2+k+1\le\min(x,b_2)\le\min(X,b_1)$.
+
+It remains to consider $b_2<\min(x,p_2+k+1)$. At index 5 player $h$ is stable on $B$ since $b_5\le b_2$ and $p_5\ge p_2$. If $p_5+k>y$, player $i$ is stable on $A$ at index 6. There $b_6\le b_5<x<X$, so only $p_6+1<b_6$ could prevent equilibrium. In that case player $h$ is stable on $C$ at index 1 because $p_1+1\le p_6+1<b_6\le b_2<x<X$ and $b_2\le b_1$. If $i$ is unstable there, then
+\[
+ p_0+k+1\le p_1+k+1<y<p_5+k\le p_6+1<b_6\le b_2<x .
+\]
+We obtain an equilibrium at index 0 since $b_0\ge b_2$.
+\end{proof}
+
+\subsection{Refinements of the two-resource rule}\label{menu:aux}
+
+For the rest of Theorem~\ref{menu:one} it suffices to consider positive background loads on $B,C$ and distinct ratios of weights on these resources in $U=V\cup\{h\}$. We can also exclude ties at interval endpoints and at the thresholds for choosing a regime in the original problems with prescribed background loads and in their subgroups with any choices fixed for the other players. Indeed, arbitrarily small perturbations of the weights of $V$ and the background loads on $B,C$ suffice. For fixed weights, the excluded equalities define finitely many lines in the plane of background loads, as the formulas below show. The parameters in~\eqref{menu:cost} and $k$ are unchanged. We allow ties at intermediate points of the paths, including those in new calls after a switch. Continuity of payoffs and the existence of a constant subsequence among finitely many profiles justify passing back to the original data.
+
+In a two-resource group denote the resources by $F,G$ and put $\theta=r_G/r_F$. Let row $j$ have weights $a_j,c_j$, and let $\rho_j=a_j/c_j$. Order the rows by increasing $\rho_j$. A row is a player with the indicated weights. With total loads $D,Q$ on $F,G$, the stability conditions are
+\begin{equation}\label{menu:stable}
+ \theta D\le\rho_j Q+a_j \quad(j\text{ on }F),\qquad
+ \rho_jQ\le\theta(D+a_j) \quad(j\text{ on }G).
+\end{equation}
+At a cut $\ell$ with coefficient $b$ between consecutive ratios (as in Lemma~\ref{bin:choice}), the prefix profile sends all rows to the left of the cut to $G$ and the others to $F$. Denote its loads by $D_\ell,Q_\ell$. Put
+\[
+ d_\ell=\theta D_\ell-bQ_\ell,\qquad
+ x_\ell=D_\ell-D,\qquad y_\ell=Q-Q_\ell .
+\]
+In particular, $x_\ell\ge b y_\ell$ by~\eqref{bin:cut}. When the selection makes both sums of weights on $G$ nondecreasing, both excesses $x_\ell,y_\ell$ are nondecreasing as well. Row $j$ crosses a cut if its action differs from that in the prefix profile. For such a row we will bound $m_j(b)=\max(a_j,bc_j)$.
+
+\paragraph{Starting at a given point.}
+At an exact cut $d_\ell=0$ we choose the prefix. Otherwise the point lies inside the interval of row $g$, as in~\eqref{bin:interval}. Write $a=a_g$, $c=c_g$, $r=\rho_g$ and denote by $-,+$ the cuts immediately before and after $g$ with coefficient $r$. Then
+\[
+ D_+=D_--a,\qquad Q_+=Q_-+c,\qquad
+ 0<d_-<(1+\theta)a,\qquad d_+=d_--(1+\theta)a .
+\]
+If $d_-\le a$ we can fix $g$ on $F$ (first regime), and if $d_-\ge a$ we can fix it on $G$ (second regime). Add its weight to the corresponding background load and repeat the selection in the smaller group for the same input data. Call the resulting response a \emph{pointwise response}.
+
+\begin{lemma}\label{menu:start}
+A pointwise response can be continued by Lemma~\ref{bin:choice} in either direction of change in the background loads. Choose the direction $F\to G$ in which the first background load is nondecreasing and the second nonincreasing, and start time at $s$. Bounds~\eqref{bin:bounds} and~\eqref{bin:start} still hold. More precisely, put
+\[
+ W_\ell(t)=\max\left\{d_\ell(s),\
+      \sup_{s\le w\le t}\big(\theta D(w)-bQ_\ell(w)\big)\right\}.
+\]
+For every cut and each row $j$ crossing it we have
+\begin{align}
+ d_\ell(t)\ge0\quad&\Longrightarrow\quad
+ 0\le b y_\ell(t)\le x_\ell(t)\le W_\ell(t)\le d_\ell(t),
+ \quad m_j(b)\le W_\ell(t), \label{menu:left}\\
+ d_\ell(t)\le0\quad&\Longrightarrow\quad
+ x_\ell(t),y_\ell(t)\le0,\qquad
+ m_j(b)\le -d_\ell(s)/\theta . \label{menu:right}
+\end{align}
+If $d_\ell(s)\le0$, then at the starting point
+\begin{equation}\label{menu:rightstart}
+ 0\le-x_\ell(s)\le-b y_\ell(s)\le-d_\ell(s)/\theta .
+\end{equation}
+Define $P(t)=\max\big(\{\theta D(t)\}\cup  \{\rho_jQ(t)\mid j\text{ on }G\}\big)$. Then
+\begin{align}
+ P(t)&\le\max(\theta D_\ell(t),bQ_\ell(t)), \label{menu:pay}\\
+ d_\ell(\sigma)=0,\quad s\le\sigma\le t
+ &\quad\Longrightarrow\quad P(t)\le\sup_{\sigma\le w\le t}\theta D(w).
+ \label{menu:after}
+\end{align}
+For each row $j$ on $G$ we also have
+\begin{equation}\label{menu:individual}
+ \rho_jQ(t)\le\max\left\{\theta(D(s)+a_j),\
+                         \sup_{s\le w\le t}\theta D(w)\right\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We use induction on the number of rows and the construction of Lemma~\ref{bin:choice}. In each call we start directly with the pointwise response, omitting the auxiliary segment before the start of the first regime.
+
+\emph{Passing between cuts.} If a cut $p$ with coefficient $f$ precedes $\ell$ with coefficient $b$, then $f\le b$. Let $A,C$ be the sums of weights between the cuts. Then $fC\le A\le bC$, $D_p-D_\ell=A$ and $Q_\ell-Q_p=C$, whence
+\begin{equation}\label{menu:shift}
+ bQ_\ell-fQ_p\ge A,\qquad
+ W_p\ge W_\ell+A,\qquad
+ \frac{-d_\ell(s)}{\theta}\ge
+ \frac{b}{f}\frac{-d_p(s)}{\theta}+bC .
+\end{equation}
+In the second comparison we transfer both terms of the maximum. In the third we use $(b/f)D_p-D_\ell\ge(b/f)A\ge bC$. To transfer~\eqref{menu:left} to the left, we have $x_p=x_\ell+A$, $m_j(f)\le m_j(b)$, and for newly crossing rows $m_j(f)=a_j\le A$. To transfer~\eqref{menu:right} to the right, we have $m_j(b)\le(b/f)m_j(f)$, and for new rows $m_j(b)=bc_j\le bC$. The signs carry over by the order of the prefixes, and~\eqref{menu:rightstart} by~\eqref{menu:shift} and $x_\ell\ge by_\ell$. The bound $W_\ell(t)\le d_\ell(t)$ for $d_\ell(t)\ge0$ follows from the sign of $x_\ell$ for $d_\ell\ge0$ and from $\theta D\le bQ_\ell$ for $d_\ell\le0$ by~\eqref{menu:pay}. Thus we can check it after the other bounds. For~\eqref{menu:pay} the nearest cuts suffice because $D_\ell$ and $bQ_\ell$ are monotone in opposite directions.
+
+At an exact cut $x_\ell=y_\ell=0$, there are no crossings and $P=\theta D=bQ$. The transfer argument covers the other cuts. This also covers the empty group with positive background loads. On the interval of $g$ we will prove at the nearest left cut, along with~\eqref{menu:left}, the additional bound
+\begin{equation}\label{menu:joint}
+ P(t)\le rQ_-(t)+W_-(t).
+\end{equation}
+If the interval starts at its left endpoint at time $\sigma\ge s$, we may compute $W_-$ starting at $\sigma$ in this bound and in~\eqref{menu:left}. For the induction we need the same strengthening of~\eqref{menu:joint} at any cut $\ell$ with $d_\ell(t)\ge0$, in the form $P(t)\le bQ_\ell(t)+W_\ell(t)$. It transfers to the left since $Q_\ell-Q_p=C$ is constant and for $w\le t$
+\[
+ b(Q_\ell(w)-Q_\ell(t))\ge f(Q_p(w)-Q_p(t)).
+\]
+This transfers the supremum term. For the initial term we also use $D_p(s)\ge D_\ell(s)$. If the left endpoint is reached later than $s$, its initial term is zero and is already covered by the supremum. At an exact cut the stronger bound follows from the current value of $\theta D$.
+
+\emph{First regime.} Suppose it starts at time $u$ with $d_-(u)\le a$, at the left endpoint or inside the interval. In the smaller group with $g$ in the background load on $F$, the place of $g$ is a cut with loads $D_-,Q_-$. Apply induction starting at $u$. Switch $g$ to $G$ at the first contact
+\begin{equation}\label{menu:contact}
+ \theta D(v-)=rQ_+(v),\qquad
+ d_-(v)-\theta x_-(v-)=a .
+\end{equation}
+Before contact, $W_-$ computed from $u$ is at most $a$, since $rQ_+=rQ_-+a$. Between jumps, the difference $\theta D-rQ_+$ increases along each nonconstant part of the path, and its jumps can only be downward. Both sums change finitely many times. Thus, as in~\eqref{bin:switch}, accounting for left limits suffices. If we reach the end of the interval, contact occurs no later than that endpoint, since $d_-=(1+\theta)a$ and $x_-\le a$ imply $\theta D\ge rQ_+$.
+
+By induction, $0\le r y_-\le x_-\le W_-\le a$, and $m_j(r)\le W_-$ for all rows crossing the position of $g$. Thus~\eqref{menu:left} and~\eqref{menu:joint} hold at the left cut. Indeed, $g$ on $F$ contributes no terms to $P$. At the right cut we have $x_+,y_+\le0$ and $-d_+(s)/\theta\ge a$, which also covers $g$ itself. For $s=u$ we have $-r y_+(s)\le a$, giving~\eqref{menu:rightstart}. By~\eqref{menu:joint} we obtain $P\le rQ_+$ and $P\le\theta D_-$, since $W_-\le d_-$ by induction. Player $g$ is stable by $\theta D\le rQ_+\le rQ+a$.
+
+\emph{Second regime.} At its start $v$ we have $d_-(v)\ge a$, either by contact or by the initial choice. In the smaller group with $g$ in the background load on $G$, the right cut now applies at its position. By~\eqref{menu:rightstart},
+\[
+ x_-(v)\ge r y_-(v)\ge (d_-(v)-a)/\theta\ge0 .
+\]
+At contact the last quotient is $x_-(v-)\ge r y_-(v-)$, which ensures monotonicity. If $d_-(u)=a$ and $x_-(u)=0$ at the start of the first regime, take $v=u$. Retain the response issued at $u$ and use the second regime starting at $u$ only for subsequent points. Use $x_-(u)=y_-(u)=0$ in the comparison.
+
+Until the end of the interval $x_+,y_+\le0$, and $m_j(r)\le-d_+(v)/\theta\le a$ for rows crossing the position of $g$. The right-hand bounds follow by induction. On the left $0\le r y_-\le x_-\le a$, and $W_-\ge a$ by the initial choice or the left limit in~\eqref{menu:contact}. This covers $g$ itself. By~\eqref{menu:pay} in the smaller group and $Q\le Q_+$ for $g$ we obtain $P\le rQ_+\le\theta D_-$. This gives~\eqref{menu:joint}, while $rQ\le rQ_+\le\theta(D_++a)\le\theta(D+a)$ yields stability of $g$. When we join intervals, the exact prefix preserves both sums by~\eqref{menu:left}, \eqref{menu:right}. The continuation is therefore consistent on common initial segments of paths.
+
+\emph{Individual bounds.} After an exact cut is reached at $\sigma$, every subsequent interval is entered at its left endpoint at some time $u\ge\sigma$. By~\eqref{menu:joint} starting at $u$ and the fact that $Q_-$ is nonincreasing, $P(t)\le\sup_{u\le w\le t}\theta D(w)$. At an exact cut the current value suffices. This proves~\eqref{menu:after}. For~\eqref{menu:individual} it remains to check the initial interval. Before a change of regime, induction with the same starting point covers all rows except $g$. If $g$ starts on $G$, then
+\[
+ rQ(t)\le rQ_+(s)\le\theta D_-(s)\le\theta(D(s)+a).
+\]
+After an actual change of regime we have $P(t)\le rQ_+(t)\le\theta D(v-)$ until the end of the interval, with $D(s)$ in place of the left limit in the case of an immediate switch.
+
+Finally, when the resources are exchanged, reverse the row order. In units with $a=c=1$ on the interval of $g$, the parameter $d_-$ becomes $(1+\theta-d_-)/\theta$. The threshold decisions therefore coincide, provided ties are broken consistently. The prefix solutions coincide as well, and once $g$ is fixed, the same holds recursively. This proves that the direction can be chosen after the initial response.
+\end{proof}
+
+\subsection{Removing one row from a two-resource group}
+
+When a pointwise response is restricted to a subgroup, the first row fixed by the rule may change. To pass to the smaller group we will need to preserve the very profile already selected.
+
+\begin{lemma}\label{menu:projection}
+Consider a group $U=V\cup\{h\}$ on the pair $F,G$ with both weights of $h$ equal to one. In the pointwise response at the original background loads $D_0,Q_0$, player $h$ chooses $G$. Impose the general position assumptions of Subsection~\ref{menu:aux} on the original problem. On any finite segment of the path starting at $t=0$ with background loads for $V$ given by
+\[
+ D_0+\eta(t),\qquad Q_0+1-u(t),\qquad
+ u(t)=\min(t,1),\qquad \eta(t)=\max(0,t-1)
+\]
+we can choose equilibria of $V$, starting with the restriction of the given response, so that both sums of weights on $G$ are nondecreasing.
+\end{lemma}
+
+\begin{proof}
+For a cut $\ell$ in $U$ with coefficient $b$ denote the original prefix loads and the difference by $D_\ell^0,Q_\ell^0,d_\ell^0$. In $V$ remove $h$ from the order and keep the cut coefficient. Let $\epsilon_\ell=1$ if $h$ is to the right of the cut, and 0 otherwise. The prefix loads in $V$ are now
+\[
+ D_\ell=D_\ell^0-\epsilon_\ell+\eta,\qquad
+ Q_\ell=Q_\ell^0+\epsilon_\ell-u .
+\]
+The total loads $D,Q$, differences $d_\ell$ and excesses $x_\ell,y_\ell$ refer to this varying problem.
+
+We prove two bounds along with the lemma by induction on $|U|$. As before, conditions on $m_j$ apply to rows of $V$ crossing the cut.
+\begin{align}
+ d_\ell^0\ge0\quad&\Longrightarrow\quad
+ x_\ell(t),\,m_j(b)\le
+ W_\ell^0(t):=\max\left\{d_\ell^0,\
+ \sup_{0\le w\le t}\big(\theta D(w)-bQ_\ell(w)\big)\right\},
+ \label{menu:projleft}\\
+ d_\ell^0\le0,\ d_\ell(t)\le0\quad&\Longrightarrow\quad
+ x_\ell(t),y_\ell(t)\le0,\qquad m_j(b)\le-d_\ell^0/\theta .
+ \label{menu:projright}
+\end{align}
+In~\eqref{menu:projleft} the excesses may have either sign. We propagate the bounds to the left and right by~\eqref{menu:shift}, where $A,C$ count only rows of $V$. Indeed, the sums between cuts in $U$ are at least as large as those in $V$, so $d_p^0-d_\ell^0\ge A$ and $(b/f)D_p^0-D_\ell^0\ge (b/f)A\ge bC$. The expression under the supremum uses cuts in $V$ with $bQ_\ell-fQ_p\ge A$.
+
+\emph{Starting and ending an interval.} If the original response is an exact prefix, it includes $h$. The same cut is exact in $V$ at time 0. Apply Lemma~\ref{menu:start} starting at this cut. On the left it suffices to use~\eqref{menu:left} at the cut itself and propagate the bound. On the right $\epsilon_\ell=0$ and $d_\ell(0)=d_\ell^0$.
+
+Otherwise let $g$ denote the boundary row in the initial problem, retaining the notation $a,c,r,-,+$ of Subsection~\ref{menu:aux}. If $g=h$, then $d_-^0>1$ and the original response restricted to $V$ is itself a pointwise response. Continue it by Lemma~\ref{menu:start}. For cuts on the right, \eqref{menu:projright} holds. On the left $d_\ell^0\ge1$, $b\le1$, $d_\ell(0)=d_\ell^0-\theta-b$. For $d_\ell(t)\ge0$ use~\eqref{menu:left}. For $d_\ell(t)\le0$ we have $x_\ell(t)\le0$ and $m_j(b)\le-d_\ell(0)/\theta\le1$ by~\eqref{menu:right}. This also covers the case of empty $V$.
+
+Suppose $g\ne h$. Until $d_+(t)=0$ is first reached, it suffices to prove~\eqref{menu:projleft} at cut $-$ and~\eqref{menu:projright} at $+$. Initially $d_+(0)\le d_+^0<0$. Below, whenever we fix $g$ in both problems, we include its load in the background. At the position of $g$ in the smaller group, choosing $F$ gives the loads at cut $-$ and choosing $G$ gives those at cut $+$.
+
+If $d_+$ reaches zero, choose the prefix at cut $+$ in $V$ at that point. By~\eqref{menu:projright} on the left, neither sum decreases. Now apply Lemma~\ref{menu:start} starting at this cut. For earlier cuts with $d_\ell^0\ge0$, propagate the supremum term of~\eqref{menu:left}, which at cut $+$ already includes zero. For later cuts $\ell$ we have $d_\ell\ge d_\ell^0$ when we resume. Indeed, if $\epsilon_+=0$, these cuts have $\epsilon_\ell=0$. If $\epsilon_+=1$, reaching zero from $d_+^0<0$ requires $\eta>1$, hence $u=1$. Thus~\eqref{menu:right} gives~\eqref{menu:projright} with the required constant.
+
+\emph{Row $g$ starts on $F$.} Then $d_-^0<a$. Apply the induction hypothesis with $g$ in the background load on $F$. Initially $\theta D(0)<rQ_+(0)$, since $D(0)\le D_-^0$ by~\eqref{menu:left} for $U$ and $Q_+(0)\ge Q_+^0$. Wait for first contact $\theta D(v-)=rQ_+(v)$ as in~\eqref{menu:contact}. Until then, including the left limit, at the position of $g$ in the smaller group we have
+\[
+ x_-,\,m_j(r)\le W_-^0\le a .
+\]
+Hence $x_+,y_+\le0$ by $r y_-\le x_-$. This proves~\eqref{menu:projright} at $+$, since $m_g(r)=a\le-d_+^0/\theta$.
+
+If $y_-\ge0$, we have $\theta D\le rQ_+\le rQ+a$. If $y_-<0$, some row $j$ to the left of $g$ is on $F$. It crosses the position of $g$, so $a_j\le a$. By stability of $j$,
+\[
+ \theta D\le\rho_jQ+a_j\le rQ+a<rQ_+ .
+\]
+Thus $g$ is stable on $F$ and at contact $y_-(v-)\ge0$. Since there are finitely many profiles, we can take a subsequence from the left with a constant profile. If $d_+=0$ is reached, contact must occur by then, since $x_+\le0$ then implies $\theta D\ge rQ_+$.
+
+At contact $d_-(v)=a+\theta x_-(v-)\ge a$. Fix $g$ on $G$ and apply Lemma~\ref{menu:start} to the remaining rows of $V$ starting at $v$. At the position of $g$, by~\eqref{menu:rightstart},
+\[
+ x_-(v)\ge r y_-(v)\ge(d_-(v)-a)/\theta=x_-(v-)\ge r y_-(v-).
+\]
+Neither sum decreases. Until the end of the interval $x_+,y_+\le0$ and $m_j(r)\le-d_+(v)/\theta\le a$ at the position of $g$. Stability of $g$ follows from $rQ\le rQ_+\le\theta(D_++a)\le\theta(D+a)$. Bound~\eqref{menu:projright} persists, and~\eqref{menu:projleft} on the left follows from $x_-\le a$ and $W_-^0\ge a$ by contact.
+
+\emph{Row $g$ starts on $G$.} Now $d_-^0>a$. Apply the induction hypothesis with $g$ in the background load on $G$. At cut $+$ we have $x_+,y_+\le0$ and $m_j(r)\le-d_+^0/\theta\le a$. Since $x_-\le a$ and $W_-^0\ge d_-^0>a$, this also gives~\eqref{menu:projleft} on the left, including $g$ itself.
+
+We check stability of $g$. If $h$ is to the left of $g$, then $D\ge D_+\ge D_+^0$, $Q\le Q_+\le Q_+^0$ and $rQ_+^0\le\theta(D_+^0+a)$. If a row $j$ of $V$ to the right of $g$ is on $G$, then $a_j\le a$ and $rQ\le\rho_jQ\le\theta(D+a_j)\le\theta(D+a)$.
+
+It remains to consider the case where $g$ is to the left of $h$, so $r<1$, and all rows of $V$ to the right of $g$ choose $F$. We show that in the original pointwise response of $U$ there is a row $f$ before $g$ on $F$ satisfying
+\begin{equation}\label{menu:witness}
+ a_f\ge1,\qquad \theta(D_+^0+a_f)\le\rho_f Q_+^0 .
+\end{equation}
+Once we fix $g$, the difference at its position is $d_+^0<0$. Thus the next boundary row precedes this cut. The selection cannot end with an exact prefix before this cut because $h$ on the right chooses $G$. As long as rows on the left are fixed on $G$, the difference at the position of $g$ stays unchanged and $h$ remains free. Hence we encounter a first row $f$ on the left to be fixed on $F$. Its threshold comparison counts all still free rows between $f$ and $g$ as being on $F$. Returning them to $G$ lowers the load on $F$ after adding $f$ and raises the load on $G$ before adding $f$. This gives the second inequality in~\eqref{menu:witness}. In the smaller call with $f$ on $F$, row $h$ crosses the position of $f$. Applying~\eqref{menu:left} at a single point gives $1\le m_h(\rho_f)\le d_{f,-}^0\le a_f$, where the difference is computed in the call that fixes $f$. This proves~\eqref{menu:witness}.
+
+Let $A,C$ be the sums of the weights of the rows before $g$ that currently choose $F$. Then $A\le rC$, and the load differences are
+\[
+ E=\theta(D-D_+^0)=\theta(A-1+\eta),\qquad
+ J=Q-Q_+^0=1-u-C .
+\]
+If $g$ is unstable, then $rQ>\theta(D+a)$, so $rJ>E$ by $rQ_+^0\le\theta(D_+^0+a)$. If $J\le0$, we obtain $E<0$, $A<1$ and $\rho_fJ\ge rJ>E$. If $J>0$, then $C<1$, $A\le rC<1$ and $u<1$, so $\eta=0$. Again $E<0$ and $\rho_fJ>E$. Since $a_f\ge1>A$, row $f$ is now on $G$. But
+\[
+ \theta(D+a_f)\le\rho_fQ_+^0+E<\rho_f(Q_+^0+J)=\rho_fQ ,
+\]
+contradicting stability of $f$. This completes the induction.
+\end{proof}
+
+\subsection{Applying the projection}
+
+\begin{proof}[Proof of Theorem~\ref{menu:one} for $k\ge1$, $y<x$]
+By~\eqref{menu:cost}, $Y\le X$. With $i$ on $A$, take a pointwise equilibrium of $U=V\cup\{h\}$ on $BC$. Let $z$ be the total load on $C$ and $v$ the cost to $h$ of the chosen action. If the full game has no equilibrium, we must have $v>X$. Indeed, otherwise $h$ has no profitable deviation to $A$ and $i$ wants to move to $C$, so $z+k<y$. Increase the background load on $C$ by $k$ and continue the response of $U$ in the direction $C\to B$. Throughout the path the load on $C$ is at most $z+k$ by monotonicity of the contribution of $U$. The cost to $h$ on $C$ is therefore at most $z+k$. On $B$ the same bound follows from~\eqref{menu:individual} with $a_h=\rho_h=1$, $\theta=1/\mu$ and $k\ge1$. Since $z+k<y<x$, both players are stable with $i$ on $C$, a contradiction.
+
+Suppose $h$ is on $C$ in the original response. By Lemma~\ref{menu:projection} with $F=B$, $G=C$, along $CA\to AA\to BA$ the quantity $p$ is nondecreasing and $b$ is nonincreasing. At $AA$ we have $p_{AA}+1\ge p_{CA}+1=v>X$. Thus $p_{AA}+k>X\ge Y$, and if $b_{AA}\ge X$ we have an equilibrium. If $b_{AA}<X$, then $BA$ works, since $b_{BA}\le b_{AA}<X<p_{BA}+1$ and $p_{BA}+k>y$.
+
+Suppose $h$ is on $B$. Apply the same lemma with $F=C$, $G=B$ along $BA\to AA\to CA\to AC\to CC$. After removing one unit from $B$, the increments on $C$ are $0,1,k,k+1$. The quantity $p$ is nonincreasing and $b$ is nondecreasing, with $b\ge v>X$. If $p_{AA}+1\ge X$, then $AA$ works by $p_{AA}+k\ge X\ge Y$. Otherwise $p_{CA}+1<X$ and $h$ is stable at $CA$. Then $p_{CA}+k+1<y$, since otherwise we already have an equilibrium. But $p_{CC}+k+1\le p_{CA}+k+1<y<x$, so $CC$ works.
+\end{proof}
+
+\subsection{Adding one row while removing two external loads}
+
+In the remaining case we compare two problems on $B,C$. Take $F=B$, $G=C$, $\theta=\mu$ and retain the unit weights of $h$. In the first problem the free group is $V$. The original background load on $C$ is increased by $k\ge1$, while the increment $t$ on $B$ grows continuously from $s\in[0,1]$ to 1. We use Lemma~\ref{menu:start}, starting each call with a pointwise response. In this first problem, including all its recursive calls, we choose the second regime in the direction $B\to C$ in the event of an initial tie $d_-=a$. Thus in the first regime $d_-(s)<a$ if we start inside an interval and there is no immediate contact at the starting point. In the application below the original response at $AC$ is unchanged, since general position already rules out threshold ties there. Denote the total loads by $D(t),Q(t)$. Set
+\[
+ H=\mu(D(s)+1-s),\qquad T=Q(1)-k .
+\]
+In the second problem both increments are removed and the free group is $U=V\cup\{h\}$. Denote its total loads by $D,z$ and the cost to $h$ by $v$.
+
+\begin{lemma}\label{menu:add}
+Suppose $Q(1)>H$. Assume also that either $s=0$ or every row on $C$ at the end of the first problem satisfies $\rho_j<1$. Then the second problem has an equilibrium satisfying
+\begin{equation}\label{menu:goal}
+ z\ge T,\qquad \mu D\le H,\qquad v\le H .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{End of the path in the first problem.} Monotonicity of the contribution of $V$ on $B$ gives $D(t)\le D(s)+t-s$, hence $\mu D(t)\le H$. After passing an exact cut, every row $j$ on $C$ satisfies $\rho_jQ(t)\le H$ by~\eqref{menu:after}. This also holds from an actual switch within an interval to the end of that interval. Indeed, at a switch at time $u$ with coefficient $r$, the right prefix load $Q_+^V$ satisfies $rQ_+^V=\mu D(u-)\le H$. It is constant on this interval, and~\eqref{menu:pay} in the smaller call together with $Q(t)\le Q_+^V$ gives $\rho_jQ(t)\le rQ_+^V$ for all rows on $C$. Thus if at the end some row on $C$ lies to the right of $h$ in the order of $U$, then $s=0$ and the entire path stayed in a single regime on a single interval.
+
+Suppose the path ends inside the interval of row $g$, with weights $a,c$ and ratio $r$. Write $d^V(t)=\mu D_-^V(t)-rQ_-^V$, where the superscript $V$ refers to prefixes in the first problem. In the first regime any row $j$ to the right of $g$ on $C$ has $a_j\le a$. In the second regime any row $f$ to the left of $g$ on $B$ has $c_f\le c$. Indeed, at the position of $g$ in the smaller group, \eqref{menu:left} applies with $W_-\le a$ in the first regime, and~\eqref{menu:right} applies with $-d_+^V(u)/\mu\le a$ at the start $u$ of the second regime.
+
+If $r>1$, then at the end some row on $C$ must lie to the right of $h$. Otherwise the set of rows on $C$ would be a subset of the prefix before $g$ and would coincide with it by $Q(1)\ge Q_-^V$. Then $\mu D(1)=\mu D_-^V(1)\ge rQ(1)>H$. Thus when $r>1$ the regime has remained unchanged since $s=0$. If this is the second regime, then
+\begin{equation}\label{menu:large}
+ \mu D_-^V(0)\ge rQ_+^V\ge rQ(1)>H=\mu(D(0)+1),
+ \qquad a>1 ,
+\end{equation}
+where the last conclusion uses $D(0)\ge D_+^V(0)$.
+
+\emph{Strengthening the induction hypothesis.} In the second problem, for a cut $\ell$ with coefficient $b$, let $e_\ell=1$ if the prefix includes $h$ and $e_\ell=0$ otherwise. To match the cuts of the two problems, remove $h$ from the order. Then
+\[
+ D_\ell^V(t)=D_\ell-(1-e_\ell)+t,\qquad
+ Q_\ell^V=Q_\ell-e_\ell+k,\qquad d_\ell=\mu D_\ell-bQ_\ell .
+\]
+Write $w_+=\max(0,w)$ for the positive part of a number and set
+\begin{equation}\label{menu:limits}
+\begin{aligned}
+ R_\ell&=\max\left\{\mu D_\ell^V(s)-bQ_\ell^V,\
+             \sup_{s\le t\le1}(\mu D(t)-bQ_\ell^V)\right\},\\
+ M_\ell&=\min\{H,\ \mu(D_\ell-b(T-Q_\ell)_+)\},\\
+ L_\ell&=\max\{R_\ell,\ M_\ell-bQ_\ell\},\\
+ \widehat L_\ell&=\max\{R_\ell-e_\ell,\ M_\ell-bQ_\ell\}.
+\end{aligned}
+\end{equation}
+For any response satisfying~\eqref{menu:goal}, if $D\le D_\ell$ then $\mu D\le M_\ell$ by $D_\ell-D\ge b(z-Q_\ell)$.
+
+Along with~\eqref{menu:goal} we prove four conditions for each cut by induction on $|V|$. In the first problem we always take the actions at the endpoint. For items 1 and 4, a row on $B$ qualifies if it is $h$ itself on $B$ in the second problem, or a row to the left of $h$ on $B$ in both problems.
+\begin{enumerate}
+\item If $d_\ell\ge0$, then $D\le D_\ell$ and $z\ge Q_\ell$.
+An exception for $z$ is possible only when $e_\ell=1$. In that case $z\ge Q_\ell-1$, some row $j$ beyond the cut is on $C$ in the first problem with $a_j>1$, and there is a qualifying row $f$ on $B$. If $f\ne h$, we require $a_f\le a_j$.
+\item If $d_\ell\ge0$, then $D_\ell-D\le\widehat L_\ell$.
+An exception is possible if some row to the right of $h$ is on $C$ in both problems. In this case we require $L_\ell\ge0$ and
+\begin{equation}\label{menu:exception}
+ D_\ell-D\le L_\ell+1-e_\ell,\qquad
+ z-Q_\ell\le L_\ell/b+1-e_\ell .
+\end{equation}
+\item If $d_\ell\le0$, then $D\ge D_\ell$, $z\le Q_\ell$.
+An exception is possible only when $e_\ell=0$. In this case $D\ge D_\ell-1$, $z\le Q_\ell+1$, some row $f$ before the cut is on $B$ in the first problem, and some row $j$ to the right of $h$ is on $C$ in both problems with $a_j\le a_f$.
+\item If $d_\ell\le0$ and $e_\ell=1$, then either
+\begin{equation}\label{menu:extra}
+ b(Q_\ell-z)\le \frac{bQ_\ell^V-\mu D_\ell^V(0)}{\mu}
+\end{equation}
+or there is a qualifying row on $B$. In this formula $D_\ell^V(0)$ is evaluated without the increment on $B$, even when $s>0$.
+\end{enumerate}
+
+\emph{Propagating the conditions.} For an earlier cut $p$ with coefficient $f\le b$, set $A=D_p-D_\ell$, $C=Q_\ell-Q_p$, $E=e_\ell-e_p$. We have $fC\le A\le bC$ and $M_p\ge M_\ell$, since $(T-Q_p)_+\le(T-Q_\ell)_++C$. From the load differences in $V$ we obtain
+\[
+ R_p-R_\ell\ge bQ_\ell^V-fQ_p^V
+       \ge\max\{A-E,\ f(C-E)\}.
+\]
+Indeed, the sums of weights on $B,C$ between the cuts in $V$ are $A-E,C-E$. The term $M_\ell-bQ_\ell$ increases in the process by at least $bQ_\ell-fQ_p\ge\max(A,fC)$. Thus
+\[
+ \widehat L_p\ge\widehat L_\ell+A,\qquad
+ L_p\ge L_\ell+A-E,\qquad L_p\ge L_\ell+f(C-E).
+\]
+This propagates item 2 to the left, including~\eqref{menu:exception}, since $L_\ell\ge0$ in the exceptional case and $L_\ell/b+C+1-e_\ell\le L_p/f+1-e_p$. The exception in item 1 disappears when crossing $h$ because $C\ge1$. Otherwise the same rows suffice.
+
+When we propagate item 3 to the right, the exception disappears on reaching $h$ because $A,C\ge1$. Otherwise we retain the same pair of rows. For item 4 after $h$, divide~\eqref{menu:extra} by $b$. The right-hand side becomes $(Q_\ell+k-1)/\mu-D_\ell/b$. Moving from $p$ to $\ell$, this quantity increases by at least $C$, since $D_p/f-D_\ell/b\ge A/f\ge C$. The exception in item 4 retains the same row on $B$.
+
+\emph{A sufficient condition and the base case.} Suppose there is a cut $\ell$ in the second problem with
+\begin{equation}\label{menu:sufficient}
+ d_\ell\ge0,\qquad \mu D_\ell\le H,\qquad Q_\ell\ge T .
+\end{equation}
+Then the pointwise response of $U$ gives~\eqref{menu:goal} by~\eqref{menu:left}, \eqref{menu:pay} and $\rho_h=1$. For cuts $p$ at or to the right of $\ell$ with $d_p\ge0$ we have $M_p=\mu D_p$. Thus $D_p-D\le d_p\le\widehat L_p$, and propagation covers earlier cuts. For $d_p\le0$ we apply~\eqref{menu:right}, \eqref{menu:rightstart}. After $h$ we also obtain~\eqref{menu:extra} by $Q_p^V\ge Q_p$ and $D_p^V(0)=D_p$.
+
+If the response at the end of the first problem is an exact prefix, its coefficient $b$ satisfies $bQ(1)=\mu D(1)\le H<Q(1)$, so $b<1$. At the corresponding cut in the second problem $h$ is on the right, $D_\ell=D(1)$ and $Q_\ell=T$. Hence~\eqref{menu:sufficient} holds. This includes the case of empty $V$.
+
+Otherwise consider the final interval of $g$ in the first problem. The signs $-,+$ without superscript $V$ now refer to cuts at $g$ in the second problem. For $g$ to the left of $h$ we have $d_-=d^V(1)+rk\ge0$. For $g$ to the right of $h$ the regime has been unchanged from the start, so $d_-=d^V(0)+r(k-1)\ge0$. Also $Q_+\ge T$ and $\mu D_+\le H$, since $Q(1)\le Q_+^V$ and $D_+\le D_+^V(1)\le D(1)$. If $d_+\ge0$, we can again apply~\eqref{menu:sufficient}.
+
+Suppose $d_+<0$. When fixing $g$ for the induction, retain in the first problem only the last regime from its start $s'\ge s$. The second regime begins with a pointwise response, the first with such a response at $s$ or with an exact cut. The actual loads are preserved, $H'=\mu(D(s')+1-s')\le H$, and $T$ is unchanged. For $s'>0$, the condition on the final rows on $C$ either already holds when $s'=s$ or follows from passing a cut or making an actual switch, as shown at the start of the proof. Thus the smaller call satisfies the hypotheses of the lemma. At the position of $g$ in the smaller second problem the cut loads are $D_-,Q_-$ when the row is fixed on $B$ and $D_+,Q_+$ when it is fixed on $C$.
+
+\emph{Row $g$ ends the first problem on $B$.} We have $R_-\le a$. Before the left cut $\mu D(t)\le rQ_-^V$ by~\eqref{menu:pay}, and in the first regime $\mu D(t)\le rQ_+^V$. The initial difference is also at most $a$.
+
+If $M_-\ge rQ_+$, fix $g$ on $C$ in the second problem and take a pointwise response of the remaining rows. By~\eqref{menu:rightstart} and~\eqref{menu:pay} at the position of $g$,
+\[
+ z\le Q_+,\quad D\ge D_+,\qquad
+ r(z-Q_-)\ge (d_--a)/\mu,\qquad \mu D,\,v\le rQ_+ .
+\]
+The assumption on $M_-$ implies $d_-\ge a$ and $r(T-Q_-)_+\le(d_--a)/\mu$. This gives~\eqref{menu:goal} and $r z\le rQ_+\le\mu(D_++a)\le\mu(D+a)$, ensuring stability of $g$. At the left cut $z\ge Q_-$ and $0\le D_--D\le a\le M_--rQ_-\le\widehat L_-$. The conditions on the right follow from the pointwise bounds for the smaller group, including~\eqref{menu:extra} after $h$, since $g$ already belongs to the corresponding prefixes to the right of $g$. We now propagate the bounds.
+
+Suppose $M_-<rQ_+$. Keep $g$ on $B$ and apply the induction hypothesis. In the smaller problem we have $R'_-\le R_-$ at the position of $g$. Indeed, if $s'>s$, we started at the left cut with zero difference, which is covered by the supremum in $R_-$. Also $M'_-\le M_-$, so $L'_-\le L_-\le a$ and $\widehat L'_-\le\widehat L_-$. This proves items 1 and 2 on the left. In particular $\mu D\le M_-<rQ_+$, which suffices for stability of $g$ on $B$ if $z\ge Q_-$.
+
+If $z<Q_-$, item 1 places $g$ to the right of $h$, with a row $j$ still farther to the right on $C$ in the first problem and $a_j>1$. Then $a_j\le a$ by the crossing bound in the first regime. If $h$ is on $B$ in the second problem, we obtain $\mu D\le z+1\le rz+a$. Otherwise there is a row $f$ to the left of $h$ on $B$ in both problems with $a_f\le a_j\le a$. By stability of $f$, $\mu D\le\rho_f z+a_f\le rz+a$.
+
+For item 3 on the right, the ordinary bound $D_--D\le\widehat L_-\le a$ together with $D_--D\ge r(z-Q_-)$ gives $D\ge D_+$ and $z\le Q_+$. Under~\eqref{menu:exception} with $e_-=1$ the same bounds hold. Under~\eqref{menu:exception} with $e_-=0$ we obtain both bounds up to an error of 1. Then $g$ is to the left of $h$, some row $j$ to the right of $h$ is on $C$ in both problems with $a_j\le a$ by the first regime, and we can take $f=g$.
+
+If $e_+=1$, we have $d^V(0)\le a$, so
+\[
+ rQ_+^V-\mu D_+^V(0)=(1+\mu)a-d^V(0)\ge\mu a .
+\]
+If $z\ge Q_-$, this suffices for~\eqref{menu:extra}. If $z<Q_-$, item 1 already gives a qualifying row on $B$. If $e_+=0$, row $g$ itself, on $B$ in both problems, qualifies for item 4 at every subsequent cut after $h$.
+
+\emph{Row $g$ ends the first problem on $C$.} Keep $g$ on $C$ and apply the induction hypothesis. Now $d_-\ge a$ by the formulas for $d_-$ and the choice of the second regime. If item 3 holds at the right cut without exception, then $rz\le rQ_+\le\mu(D_++a)\le\mu(D+a)$. Otherwise $g$ is to the left of $h$, and in the smaller problem there are rows $f$ before $g$ on $B$ in the first problem and $j$ after $h$ on $C$ in both problems with $a_j\le a_f$. In the second regime $c_f\le c$, so $a_j\le a_f\le a$. Stability of $j$ gives $rz\le\rho_jz\le\mu(D+a_j)\le\mu(D+a)$. Item 3 propagates to the right. For item 4 after $g$ and $h$ we apply the induction hypothesis directly, since including $g$ in the background load on $C$ leaves the corresponding prefix loads unchanged.
+
+If $g$ is to the left of $h$, then $z\ge T\ge Q_-$ by $Q(1)\ge Q_-^V$. Thus $D\le D_-$ by comparison with the prefix. We have $R_-\ge a$ by the initial choice of the second regime or by contact. Under the ordinary comparisons on the right $D_--D\le a\le\widehat L_-$. In the exceptional case of item 3 we have $D_--D\le a+1$, $z-Q_-\le c+1$, giving~\eqref{menu:exception} with the same row $j$.
+
+If $g$ is to the right of $h$, then by~\eqref{menu:large} $\mu D\le H<\mu D_-$ and $a>1$. We also have $z\ge T\ge Q_--1$. If~\eqref{menu:extra} holds on the right, then
+\[
+ r(Q_+-z)\le ((1+\mu)a-d^V(0))/\mu\le a ,
+\]
+so $z\ge Q_-$. Otherwise item 4 gives a qualifying row $f$ on $B$. For the exception in item 1 take $j=g$. If $f\ne h$, this row $f$ is to the left of $g$ on $B$ in the first problem, so $c_f\le c$ and $a_f\le a$. Finally, $R_-\ge d^V(0)\ge a$, hence $L_-\ge a$. The exception in item 3 is impossible on the right, so $D_--D\le a$, $z-Q_-\le c$. This gives~\eqref{menu:exception} with $e_-=1$, and $g$ itself serves as the row on $C$ in both problems. Propagation to the left completes the induction.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{menu:one}]
+It remains to treat $k\ge1$, $y\ge x$. Starting with a single pointwise response of $V$ at $AC$, continue the selection along three paths
+\[
+ AC\to CA\to AA\to BA,\qquad AC\to BC,\qquad AC\to CC .
+\]
+The first two paths run in the direction $B\to C$, since the increments to the background load on $C$ are $k,1,0,0$ on the first path and constant on the second, while the increment on $B$ is nondecreasing on both paths. The third path runs in the direction $C\to B$. Lemma~\ref{menu:start} ensures a common starting point.
+
+Suppose there is no equilibrium and set $q_*=p_{AC}+k$. If $q_*\ge Y$, then $i$ is stable on $A$ in all three positions $CA,AA,BA$ by monotonicity of $p$ and $Y>y$. Consider a best action for $h$ at $AA$. If it is $A$, we already have an equilibrium. If it is $B$, then $BA$ works by $b_{BA}\le b_{AA}$, $p_{BA}\ge p_{AA}$. If it is $C$, then $CA$ works by $p_{CA}\le p_{AA}$, $b_{CA}\ge b_{AA}$.
+
+Thus $q_*<Y$ and $i$ is stable on $C$ at $AC$. The best action for $h$ costs strictly less than $x$. If we can choose $C$, then $q_*+1<x\le y$ and $q_*+1\le b_{AC}$, so $CC$ is an equilibrium by $p_{CC}\le p_{AC}$ and $b_{CC}\ge b_{AC}$. Hence $b_{AC}<x$ and $b_{AC}\le q_*+1$. At $BC$ player $h$ is stable on $B$, so $p_{BC}+k>y$.
+
+The segment $AC\to BC$ gives the first problem of Lemma~\ref{menu:add} with $s=0$, where $H=b_{AC}$ and $Q(1)=p_{BC}+k>y\ge x>H$. In the second problem keep $i$ on $A$. By~\eqref{menu:goal}, $z+k\ge T+k>y$, ensuring stability of $i$, and $v\le H<x<X$, ruling out a profitable deviation by $h$ to $A$. This contradiction completes the proof.
+\end{proof}
+
+\subsection{Two full menus with zero background load on the third resource}
+
+\begin{theorem}\label{menu:two}
+Suppose two players have menu $ABC$ and all others have menu $AB$. For arbitrary nonnegative background loads on $A,B$ and zero background load on $C$, a pure Nash equilibrium exists.
+\end{theorem}
+
+\begin{proof}
+Denote the two distinguished players by $0,1$, their weights on $A,B,C$ by $a_i,b_i,c_i$, and the other players by $\mathcal D$. It suffices that a lone player on $C$ receive an amount $T>0$, the same for either player, and that when both choose $C$, player $i$ receive a fixed amount $p_i\in(0,T]$. In the model of the theorem $T=r_C$ and $p_i=T c_i/(c_0+c_1)$.
+
+\emph{Two paths.} Write the actions of $0,1$ as two letters in this order. Relabel the players so that $a_0\ge a_1$. For the opposite weight order $b_0\le b_1$ take the paths
+\[
+ AA,\ AC,\ AB,\ CB,\ BB
+ \qquad\text{and}\qquad
+ AA,\ AC,\ CA,\ CC,\ BC,\ CB,\ BB .
+\]
+For the aligned order $b_0\ge b_1$, interchange $A$ and $B$ if necessary so that $a_0/a_1\ge b_0/b_1$. Now take the paths
+\[
+ AA,\ AC,\ AB,\ BA,\ BC,\ BB
+ \qquad\text{and}\qquad
+ AA,\ AC,\ CA,\ CC,\ CB,\ BC,\ BB .
+\]
+In the event of ties either applicable case suffices. Along each path the increment to the background load on $A$ is nonincreasing and that on $B$ is nondecreasing. In particular, in the first case $BC\to CB$ replaces $b_0$ by $b_1$. In the second case $AB\to BA$ replaces $a_0$ by $a_1$ and $b_1$ by $b_0$.
+
+Choose responses of $\mathcal D$ by Lemma~\ref{bin:choice} in the direction $B\to A$. The two paths share the initial positions $AA,AC$. Treat all subsequent positions on different paths as distinct, even if the pair of actions coincides. This gives 10 or 11 positions. In each of them $\mathcal D$ is stable. Along each path the contribution of the group on $A$ is nondecreasing and that on $B$ is nonincreasing.
+
+\emph{Necessary comparisons.} At position $s$ let $X_j(s)$ be the sum of the background load on $j$ and the contribution of $\mathcal D$. For $j=A,B$ introduce payoff symbols
+\[
+ U_{ji}(s,0)=\frac{r_jw_{ij}}{X_j(s)+w_{ij}},\qquad
+ U_{ji}(s,1)=\frac{r_jw_{ij}}{X_j(s)+w_{0j}+w_{1j}} .
+\]
+Set $U_{Ci}(s,0)=T$, $U_{Ci}(s,1)=p_i$ for all $s$. The payoff to player $i$ from choosing $j$ at position $s$ is $U_{ji}(s,\mathbf 1_{\{s_{1-i}=j\}})$.
+
+For $j=A,B$ we have $U_{ji}(s,1)\le U_{ji}(s,0)$. For the same last argument the heavier player on $j$ receives at least as much. Along either path, for fixed $i$ and $f\in\{0,1\}$, the payoff $U_{Ai}(s,f)$ is nonincreasing and $U_{Bi}(s,f)$ is nondecreasing. For the aligned order we also have the following implications for any positions $s,t$ and $(j,k)\in\{(A,A),(B,B),(A,B)\}$
+\begin{equation}\label{menu:imp}
+ U_{k1}(s,f)\le U_{j1}(t,1)
+ \quad\Longrightarrow\quad
+ U_{k0}(s,f)\le U_{j0}(t,1).
+\end{equation}
+Indeed, $U_{k0}(s,f)/U_{k1}(s,f)\le w_{0k}/w_{1k}$ by comparing denominators, and $U_{j0}(t,1)/U_{j1}(t,1)=w_{0j}/w_{1j}\ge w_{0k}/w_{1k}$.
+
+\emph{Finite elimination.} If none of the positions is an equilibrium, at each position we can specify a player with a strict improvement and that player's best new action. Each of the two players has two candidates for the new action. Represent an option by a triple $(x,y,z)$ of the current payoff, the payoff from the new action and the payoff from the third action. The option requires $x<y$ and $z\le y$. We enumerate these options using a comparison graph.
+
+The vertices are the symbols $U_{ji}(s,f)$ for $j=A,B$ and three shared symbols $T,p_0,p_1$. Reachability $x\leadsto y$ means that $x\le y$ has been established. The initial graph contains loops, $p_i\to T$ and all weak comparisons in the previous paragraph for individual positions and consecutive pairs along each path. We store the implications~\eqref{menu:imp} separately. After each insertion $x\to y$, maintain the transitive closure by joining every predecessor of $x$ to every successor of $y$, including the endpoints themselves. This suffices because the new edge occurs at most once in a simple path.
+
+We specify the traversal order to make the counts reproducible. The list of positions starts with the entire first path, followed by the second path without the two shared positions. Enumerate options first by player $0,1$, then by action in the order $A,B,C$, skipping the current action. Order the implications by nested loops over pairs $(A,A),(B,B),(A,B)$, then over $t$, over $s$ in the order of the list of positions and over $f=0,1$. For the opposite weight order the implication list is empty. Let $G$ be the transitively closed graph, $S$ the list of remaining positions and $R$ the list of required strict pairs. Start with the initial graph, all positions and $R=\varnothing$.
+
+\begin{enumerate}
+\item If $S$ is empty, record an open branch and return.
+Otherwise choose the first position in $S$ minimizing the number of options $(x,y,z)$ for which $G$ contains no path $y\leadsto x$.
+\item For each of the four options at the chosen position, perform
+the following steps independently, starting with the same $G$. If $y\leadsto x$, count an immediate elimination and proceed to the next option.
+\item In a copy $G'$ of the graph insert $x\to y$ and $z\to y$.
+Scan the implication list once. Whenever the current $G'$ contains a path for the premise, insert the edge for the conclusion and update the closure.
+\item Set $R'=R\cup\{(x,y)\}$. If for some pair
+$(a,b)\in R'$ the graph $G'$ contains a path $b\leadsto a$, count an elimination after insertion. Otherwise call the same algorithm with $G'$, the list $S$ without the chosen position and $R'$. Then continue the enumeration in step 2.
+\end{enumerate}
+
+Every elimination contradicts a required strict comparison. A single pass through the implications suffices for correctness, since missing a consequence can only leave a branch open. The traversal results are given below. The number of complete assignments before eliminations is $4^{|S|}$ for the initial $S$. A single eliminated branch may cover an entire subtree.
+\[
+\begin{array}{lrrrrr}
+ \text{Order}&\text{Positions}&\text{Assignments}&
+ \text{Immediate}&\text{After insertion}&\text{Open}\\ \hline
+ \text{Opposite}&10&1\,048\,576&356&2&0\\
+ \text{Aligned}&11&4\,194\,304&200&11&0
+\end{array}
+\]
+Run the check from the \texttt{supplement/} directory with
+\begin{verbatim}
+python3 -B experiments/pivot1215/two_paths.py
+\end{verbatim}
+The program represents reachability sets by integers and stops with an error at the first open branch. Both traversals finished with no open branches. Thus both distinguished players are stable at some position. Together with the selected response of $\mathcal D$ this gives an equilibrium of the full game.
+\end{proof}

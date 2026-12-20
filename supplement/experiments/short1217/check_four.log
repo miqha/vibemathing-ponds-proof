@@ -1,0 +1,6 @@
+PASS 4096 profiles, 73728 moves, minimum 2/475
+Minimizers ['ABCDCD']
+ABCDCD x A->B 1 477/475 gain 2/475
+ABCBCD h B->D 1113/1025 11/10 gain 29/2050
+BCADCD h D->B 11/10 371/325 gain 27/650
+BCABCD x B->A 318/325 100/101 gain 382/32825

@@ -1,0 +1,144 @@
+\section{Two proportional columns and a third resource}\label{app:twins}
+
+\begin{theorem}\label{twin:theorem}
+Suppose every resource is available to every player, there are finitely many players, and background loads are arbitrary and nonnegative. The resources consist of a nonempty finite group with common reward $R>0$ and one additional resource $C$ with reward $0<T\le R$. If the weight columns within the group are pairwise proportional, then a pure Nash equilibrium exists for arbitrary positive weights on $C$.
+\end{theorem}
+
+In particular, for three resources it suffices that columns $A,B$ be proportional and $r_A=r_B\ge r_C$. We first choose an assignment of players within the group for fixed membership. We then find a membership for which nobody can profit by moving between the group and resource $C$.
+
+\begin{proof}
+\emph{Assignment within the group.} Multiply each column in the group, including its background load, by a suitable positive constant to make player $i$'s weight the same on all resources in the group. This preserves payoffs. Denote this weight by $a_i$ and the weight on $C$ by $c_i$. Set
+\[
+ \lambda=T/R,\qquad \rho_i=a_i/c_i .
+\]
+Write $U+i$ and $U-i$ for adding player $i$ to the set $U$ and removing that player, respectively.
+
+For a set of players $U$ let $f(U)$ be the largest minimum load attainable in the group by assigning all players in $U$ to its resources. Loads include background loads. The maximum is attained since there are finitely many assignments. The function $f$ is nonnegative and does not decrease when a player is added. Nor does it decrease when a player is replaced by another of at least the same weight $a$, since the new player can take the place of the old one.
+
+Choose an assignment of $U$ that makes the load vector, sorted in nondecreasing order, lexicographically largest. Its first coordinate is $f(U)$. For every $i\in U$ the load $L$ on the chosen resource satisfies
+\begin{equation}\label{twin:load}
+ L\le f(U-i)+a_i .
+\end{equation}
+Indeed, $L\le f(U)+a_i$, since otherwise moving player $i$ to a resource of minimum load would decrease the number of resources with load $f(U)$ without creating a smaller load. This would strictly increase the vector in lexicographic order. If $f(U-i)=f(U)$, this suffices. If $f(U-i)<f(U)$ and~\eqref{twin:load} fails, then after removing player $i$ all loads are strictly greater than $f(U-i)$, contrary to the definition of the maximum.
+
+Any move within the group would give a load of at least $f(U)+a_i$ and is therefore unprofitable. For player $i$ on resource $C$ the best entry into the group yields payoff $Ra_i/(f(U)+a_i)$. Let $Y$ be the load on $C$, including the background load and all players outside $U$. The following conditions suffice for equilibrium
+\begin{equation}\label{twin:goal}
+ \begin{aligned}
+ \lambda f(U-i)&\le \rho_i\bigl[Y+(1-\lambda)c_i\bigr] &&(i\in U),\\
+ \lambda f(U)&\ge \rho_i\bigl[Y-\lambda c_i\bigr] &&(i\notin U).
+ \end{aligned}
+\end{equation}
+The first line is equivalent to $Ra_i/(f(U-i)+a_i)\ge Tc_i/(Y+c_i)$, whose left-hand side is a lower bound on the current payoff by~\eqref{twin:load}. The second line is equivalent to $Tc_i/Y\ge Ra_i/(f(U)+a_i)$. If no players are on $C$, the second line imposes no conditions.
+
+\medskip
+\noindent\emph{Choosing the members of the group.}
+Order the players by nonincreasing $\rho_i$, breaking ties in a fixed arbitrary order. Initially all players are free. At each step some players may already be fixed in the group or on $C$. Consider cuts of the list of remaining free players. Place a prefix of the list, possibly empty or the whole list, in the group and the rest on $C$. Fixed players remain on their assigned sides. The membership set $U$ and load $Y$ account for all players. If any cut satisfies
+\begin{equation}\label{twin:cut}
+ \begin{aligned}
+ \lambda f(U)&\le\rho_iY &&\text{for each free }i\in U,\\
+ \lambda f(U)&\ge\rho_iY &&\text{for each free }i\notin U,
+ \end{aligned}
+\end{equation}
+choose it and stop. For the free players~\eqref{twin:goal} then follows from monotonicity of $f$ and $0<\lambda\le1$.
+
+If no such cut exists, move the free players from $C$ to the group in order, starting with the empty prefix. The first line of~\eqref{twin:cut} holds initially and fails at the end, since the second line is then vacuous. Let $h$ be the first player whose transfer violates the first line. Denote the membership set and load with $h$ temporarily excluded by $U,Y$. Then
+\begin{equation}\label{twin:gap}
+ \lambda f(U)<\rho_h(Y+c_h),\qquad \lambda f(U+h)>\rho_hY .
+\end{equation}
+Indeed, just before the transfer the second line of~\eqref{twin:cut} fails for $h$, who has the largest ratio $\rho$ among free players on $C$. Just after the transfer the first line fails for $h$, who now has the smallest ratio among free players in the group.
+
+Fix $h$ in the group if
+\begin{equation}\label{twin:decision}
+ \lambda f(U)\le\rho_h\bigl[Y+(1-\lambda)c_h\bigr],
+\end{equation}
+and on $C$ otherwise. The remaining free players stay free. Repeat the procedure with their list. Each time a player is fixed, the number of free players decreases, and the empty list satisfies~\eqref{twin:cut}. It remains to check~\eqref{twin:goal} for every previously fixed player in the final assignment of sides.
+
+\medskip
+\noindent\emph{How the cut changes after a player is fixed.}
+Consider any step at which we fixed $h$. Divide all weights $a_i$ and values of $f$ by $a_h$, and all weights $c_i$ and the load on $C$, including the background load, by $c_h$. Then $a_h=c_h=\rho_h=1$. The order of the players and all comparisons are preserved.
+
+Until the procedure ends, track the cut at the position of $h$ in the original order. Exclude $h$ when computing $U,Y$. Count all other fixed players on their assigned sides. Of the players still free, put those before $h$ in the group and those after $h$ on $C$. For the corresponding membership set and load including $h$ write
+\[
+ (V,Z)=
+ \begin{cases}
+ (U+h,Y),&\text{if }h\text{ is fixed in the group},\\
+ (U,Y+1),&\text{if }h\text{ is fixed on }C .
+ \end{cases}
+\]
+Only a move across this cut can change it. We show that immediately before each such move one of the following two inequalities holds
+\begin{align}
+ \lambda f(V-i)&>\rho_i\bigl[Z+(1-\lambda)c_i\bigr],
+   &\rho_i&\ge1 &&(i\text{ from the group to }C),\label{twin:out}\\
+ \lambda f(V)&\le\rho_k\bigl[Z-\lambda c_k\bigr],
+   &\rho_k&\le1 &&(k\text{ from }C\text{ to the group}).\label{twin:in}
+\end{align}
+Indeed, suppose an earlier player $i$ is fixed on $C$. At the cut used for that player's own decision, the group excluding $i$ is contained in $V-i$, and the load on $C$ excluding $i$ is at least $Z$. The negation of~\eqref{twin:decision} and monotonicity of $f$ give~\eqref{twin:out}. If a later player $k$ is fixed in the group, then at the cut used for this decision the group excluding $k$ contains $V$, and the load on $C$ excluding $k$ is at most $Z-c_k$. Thus~\eqref{twin:decision} gives~\eqref{twin:in}.
+
+At the end we still have to move from the tracked cut to the cut in~\eqref{twin:cut}. Both are given by prefixes of the same list of free players. All necessary moves are in the same direction, so we can consider them one at a time. If the next player $i$ moves to $C$, the final group is contained in $V-i$ and the final load on $C$ is at least $Z+c_i$. The second line of~\eqref{twin:cut} gives
+\[
+ \lambda f(V-i)\ge\rho_i(Z+c_i)>
+ \rho_i\bigl[Z+(1-\lambda)c_i\bigr].
+\]
+If the next player $k$ moves to the group, the final group contains $V$ and the final load on $C$ is at most $Z-c_k$. The first line of~\eqref{twin:cut} gives $\lambda f(V)\le\rho_k(Z-c_k)\le\rho_k(Z-\lambda c_k)$. Thus~\eqref{twin:out} and~\eqref{twin:in} remain valid at each of the final moves.
+
+Set
+\[
+ D=Y+1-\lambda-\lambda f(U).
+\]
+At the final cut condition~\eqref{twin:goal} for $h$ means $D\ge0$ if $h$ is in the group and $D\le0$ if $h$ is on $C$. A prime denotes the value after the next move.
+
+\medskip
+\noindent\emph{Player $h$ is fixed in the group.}
+When we fix this player, $D\ge0$ by~\eqref{twin:decision} and $G=Y-\lambda f(U+h)<0$ by~\eqref{twin:gap}. We prove that every move preserves $D\ge0$ and $G\le\lambda$.
+
+For a move of type~\eqref{twin:out} suppose $a_i\ge1$. Replacing $i$ by $h$ does not increase $f$, so
+\[
+ Y+1-\lambda\ge\lambda f(U)\ge\lambda f(U-i+h)
+ >\rho_iY+(1-\lambda)a_i\ge Y+1-\lambda .
+\]
+This contradiction shows that $c_i\le a_i<1$. When $i$ moves to $C$, the quantity $D$ does not decrease, and by~\eqref{twin:out},
+\[
+ G'=Y+c_i-\lambda f(U-i+h)\le\lambda c_i\le\lambda .
+\]
+
+For a move of type~\eqref{twin:in} we have $Y\ge c_k$, hence $\lambda f(U+h)\le\rho_k(Y-\lambda c_k)\le Y-\lambda c_k$. Thus $\lambda c_k\le G\le\lambda$ and $a_k\le c_k\le1$. Replacing $h$ by $k$ gives $f(U+k)\le f(U+h)$. Consequently,
+\[
+ \begin{aligned}
+ D'&=Y-c_k+1-\lambda-\lambda f(U+k)\\
+   &\ge Y-c_k+1-\lambda-(Y-\lambda c_k)
+    =(1-\lambda)(1-c_k)\ge0 .
+ \end{aligned}
+\]
+The quantity $G$ does not increase since $Y$ decreases and $f(U+h)$ does not decrease. Both bounds are preserved.
+
+\medskip
+\noindent\emph{Player $h$ is fixed on $C$.}
+Initially $D<0$ by the choice of side and $\lambda f(U)<Y+1$ by~\eqref{twin:gap}. We maintain $D\le0$ and the following additional condition for every still free player $i$ before $h$ with $a_i\ge1$
+\begin{equation}\label{twin:earlier}
+ \lambda f(U-i)\le Y+1+(1-\lambda).
+\end{equation}
+During the final moves regard a player as free until that player moves. Initially~\eqref{twin:earlier} holds by monotonicity of $f$. Such a player $i$ cannot make a move of type~\eqref{twin:out}, since $\rho_i(Y+1)+(1-\lambda)a_i\ge Y+1+(1-\lambda)$ and inequality~\eqref{twin:out} is strict.
+
+Thus for a move of type~\eqref{twin:out} we obtain $c_i\le a_i<1$ and
+\[
+ \begin{aligned}
+ D'&=Y+c_i+1-\lambda-\lambda f(U-i)\\
+   &\le Y+c_i+1-\lambda-\bigl[Y+1+(1-\lambda)c_i\bigr]
+    =\lambda(c_i-1)\le0 .
+ \end{aligned}
+\]
+Condition~\eqref{twin:earlier} persists since $U$ shrinks and $Y$ increases.
+
+For a move of type~\eqref{twin:in}, using $D\le0$, $Y\ge c_k$ and $\rho_k\le1$ gives
+\[
+ Y+1-\lambda\le\lambda f(U)\le Y+1-\lambda c_k .
+\]
+Hence $a_k\le c_k\le1$. The quantity $D$ does not increase. For every remaining player $i$ in~\eqref{twin:earlier}, replacing $i$ by $k$ does not increase $f$. Thus
+\[
+ \lambda f(U+k-i)\le\lambda f(U)
+ \le Y+1-\lambda c_k\le (Y-c_k)+1+(1-\lambda),
+\]
+where the last comparison follows from $(1-\lambda)(1-c_k)\ge0$. This proves~\eqref{twin:earlier} after the move. Fixing a player without a change of side leaves $U,Y$ unchanged and simply reduces the number of required inequalities.
+
+Thus every fixed player $h$ satisfies~\eqref{twin:goal} for the final membership set. For the remaining players this follows from~\eqref{twin:cut}. Assigning the members of the group according to the lexicographic rule at the start of the proof gives a pure Nash equilibrium.
+\end{proof}

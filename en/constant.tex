@@ -1,0 +1,141 @@
+\section{A resource with constant weight}\label{app:constant}
+
+Each player $i$ has action set $M_i\cup\{C\}$, where $\varnothing\ne M_i\subseteq\{A,B\}$. Resources $A,B$ have rewards $R,S>0$, and the weights of player $i$ are denoted by $a_i,b_i$, respectively. The weight on an unavailable action is unused. Loads include fixed nonnegative background loads. The payoff from joining $A$ when its current load is $x$ is $Ra_i/(x+a_i)$, and similarly for $B$.
+
+First replace proportional sharing on $C$ by a more general rule. If $k$ players are on $C$, each receives $t_k$, where
+\[
+ t_1\ge t_2\ge\cdots\ge t_n>0 .
+\]
+Call $A,B$ the primary resources. For the induction, along with an equilibrium we construct a number $v$ separating the payoffs on the primary resources from the payoffs available to players on $C$ if they join a primary resource.
+
+\begin{lemma}\label{const:price}
+There exist a pure Nash equilibrium and a number $v>0$ with the following properties. If there are $k$ players on $C$, then with the convention $t_{n+1}=t_n$ we have
+\begin{equation}\label{const:interval}
+ t_{k+1}\le v,\qquad v\le t_k\quad\text{if }k>0 .
+\end{equation}
+Every player on a primary resource receives at least $v$. For every player $i$ on $C$ and every $D\in M_i$, the payoff from moving to $D$ is at most $v$, and the weight of $i$ on $D$ is no greater than that of any player who chose $D$.
+\end{lemma}
+
+\begin{proof}
+Call the last condition on weights regularity. If $D$ is empty, regularity imposes no restriction on it. First assume that the background loads on $A,B$ are positive and that on each of these resources the weights of players with access to it are pairwise distinct. We induct on the number of players with $M_i=\{A,B\}$.
+
+\emph{Base case.} Suppose each player has exactly one primary resource. List the players with access to $A$ in decreasing order of their weights on it. If these players are $i_1,\ldots,i_m$ and the background load is $u$, form the list
+\[
+ \frac{R a_{i_j}}{u+\sum_{\ell=1}^{j}a_{i_\ell}},
+ \qquad 1\le j\le m .
+\]
+Form a similar list for $B$. The third list consists of $t_1,\ldots,t_n$. All three lists are nonincreasing. Select the $n$ largest values from their union, counting multiplicities. Break ties within each list in favor of earlier positions. The selected positions form an initial segment in each list. Assign the corresponding players to $A$ and $B$ and the remaining players to $C$. The first two lists have no players in common, so the number of players on $C$ equals the number of selected positions in the third list.
+
+Let $v$ be the smallest selected value. The third list gives~\eqref{const:interval}, including the cases $k=0$ and $k=n$. On each occupied primary resource the smallest payoff is the last selected value in its list. A player on $C$ is no heavier than any player on the primary resource available to them. Their payoff from joining is at most the first unselected value in the corresponding list, since the payoff is nondecreasing in the player's own weight for a fixed load of the others. Thus this payoff is at most $v$. Comparisons with $C$ follow from~\eqref{const:interval}, and moves between the primary resources are impossible. This proves the base case.
+
+\emph{Two menu restrictions.} Now suppose some players have both primary actions. Among them choose $h$ so that no other player in this group has both weights $a_i,b_i$ strictly larger. For example, maximize $a_i$ within this group. Divide columns $A,B$, including their background loads, by the respective weights of $h$ to obtain $a_h=b_h=1$. This preserves payoffs and the order of weights within each column.
+
+In the first game restrict $h$ to actions $A,C$ and in the second to $B,C$. Leave all other menus unchanged. By induction obtain profiles $p,q$, respectively, and numbers $v_p,v_q$ as in the lemma. Let $k_p,k_q$ denote the numbers of players on $C$, counting $h$ if present. By interchanging the labels $A,B$ and hence $p,q$ if necessary, we may assume that
+\begin{equation}\label{const:order}
+ v_p\le v_q,\qquad k_p\ge k_q .
+\end{equation}
+Indeed, if $v_p<v_q$, then $k_p<k_q$ is impossible, since it would imply $v_p\ge t_{k_p+1}\ge t_{k_q}\ge v_q$. For equal prices choose the order by the player counts.
+
+For $s\in\{p,q\}$ denote the sets of players on the respective resources \emph{excluding} $h$ by $A_s,B_s,C_s$, and the loads on $A,B$ including background loads but again excluding $h$ by $x_s,y_s$. We show that at least one profile retains all the properties of the lemma at the same price when the full menu of $h$ is restored.
+
+If $h$ is on a primary resource, it suffices to rule out a strictly profitable deviation to the restored resource. If $h$ is on $C$, we need to check the price bound on the payoff from such a deviation and regularity on the restored resource. The deviation is then unprofitable by~\eqref{const:interval}. All checks for the other players remain valid. Suppose both profiles fail the indicated checks. In particular,
+\begin{align}
+ p_h=A&\quad\Longrightarrow\quad
+       \frac{S}{y_p+1}>\frac{R}{x_p+1}\ge v_p ,
+       \label{const:p}\\
+ q_h=B&\quad\Longrightarrow\quad
+       \frac{R}{x_q+1}>\frac{S}{y_q+1}\ge v_q .
+       \label{const:q}
+\end{align}
+Every $i\in C_p$ with access to $B$ has $b_i<1$. Indeed, if $S/(y_p+1)>v_p$, this follows from $Sb_i/(y_p+b_i)\le v_p$. Otherwise by~\eqref{const:p} player $h$ is on $C$ and restoring $B$ violates regularity. Then some player on $B$ has weight less than one, and regularity for $i$ in profile $p$ suffices. Symmetrically, $a_i<1$ for every $i\in C_q$ with access to $A$.
+
+\emph{Comparing sets of players.} We first show that $A_p\cap B_q=\varnothing$. A player $i$ in this intersection has both primary actions available. If $p_h=A$, then by stability of $i$ and~\eqref{const:p},
+\[
+ \frac{R a_i}{x_p+1}\ge\frac{S b_i}{y_p+b_i},
+ \qquad (a_i-b_i)y_p>b_i(1-a_i).
+\]
+For $a_i\le b_i$ this implies $a_i>1$. If $p_h=C$, regularity for $h$ on $A$ and distinctness of the weights give the same conclusion. If $b_i\le a_i$, a symmetric argument in $q$ yields $b_i>1$. In either case $a_i>1$ and $b_i>1$, contrary to the choice of $h$.
+
+Set
+\[
+ H=B_q\cap C_p,\qquad G=A_p\cap C_q,\qquad
+ L=A_q\cap C_p,\qquad J=B_p\cap C_q .
+\]
+The sets $G,L$ cannot both be nonempty. For $i\in G$, $j\in L$, regularity in $p$ would give $a_j<a_i$ and regularity in $q$ would give $a_i<a_j$. Counting players who switch from $C$ to a primary resource or vice versa gives
+\begin{equation}\label{const:count}
+ k_p-k_q=|H|+|L|-|G|-|J|
+            +\mathbf{1}_{\{p_h=C\}}-\mathbf{1}_{\{q_h=C\}} .
+\end{equation}
+
+If $i\in H$, then $b_i<1$. Thus $q_h=B$, since otherwise regularity for $h$ in $q$ would require $b_i\ge1$. Comparing the payoff to $i$ on $B$ in $q$ with the payoff from joining it in $p$ gives
+\begin{equation}\label{const:H}
+ v_q(y_q+1)\le S b_i\le v_p(y_p+b_i)<v_p(y_p+1).
+\end{equation}
+In this case $y_p>y_q$ by~\eqref{const:order}. If $H$ is empty, then $B_q\subseteq B_p$ since $A_p\cap B_q=\varnothing$. Thus $y_p\ge y_q$ always holds. Similarly $i\in G$ implies $a_i<1$, $p_h=A$ and
+\begin{equation}\label{const:G}
+ v_p(x_p+1)\le R a_i\le v_q(x_q+a_i)<v_q(x_q+1).
+\end{equation}
+
+\emph{Four possible positions of player $h$.} First suppose $p_h=A$, $q_h=B$. By~\eqref{const:p} and~\eqref{const:q},
+\[
+ \frac{x_p+1}{x_q+1}>\frac{y_p+1}{y_q+1}\ge1 .
+\]
+Since $x_p>x_q$ and $A_p\cap B_q=\varnothing$, the set $G$ is nonempty. Thus $L$ is empty, and by~\eqref{const:order} and~\eqref{const:count} the set $H$ is nonempty. But~\eqref{const:G} and~\eqref{const:H} give
+\[
+ \frac{x_p+1}{x_q+1}<\frac{v_q}{v_p}<\frac{y_p+1}{y_q+1},
+\]
+a contradiction.
+
+Suppose $p_h=C$, $q_h=B$. The price condition in $p$ and~\eqref{const:q} give
+\[
+ \frac{R}{x_p+1}\le v_p\le v_q<\frac{R}{x_q+1}.
+\]
+Again $x_p>x_q$ and $G$ is nonempty, which requires $p_h=A$.
+
+Suppose $p_h=A$, $q_h=C$. Then $H$ is empty and~\eqref{const:count} gives $|L|\ge |G|+|J|+1$. Thus $L$ is nonempty, $G$ is empty and $A_p\subseteq A_q$. From the price condition in $q$, the comparison $y_p\ge y_q$ and~\eqref{const:p}, we obtain
+\[
+ v_q\ge\frac{S}{y_q+1}\ge\frac{S}{y_p+1}>\frac{R}{x_p+1}.
+\]
+Every $i\in A_q$ has weight $a_i\ge v_qx_q/R$. In particular, taking one $i\in L$ gives
+\[
+ x_q(1-v_q/R)\ge x_p>R/v_q-1 .
+\]
+Since $x_p>0$, we have $v_q<R$. Dividing by $1-v_q/R$ gives $x_q>R/v_q$. Now every player on $A$ in $q$ has weight greater than one and $R/(x_q+1)<v_q$. In this profile we can restore action $A$.
+
+Finally suppose $p_h=q_h=C$. The sets $H,G$ are empty, hence $A_p\subseteq A_q$ and
+\[
+ \frac{R}{x_q+1}\le\frac{R}{x_p+1}\le v_p\le v_q .
+\]
+Players in $A_p$ have weight greater than one on $A$ by regularity in $p$. For every $i\in A_q\setminus A_p$ we have $x_q\ge x_p+a_i$ and
+\[
+ \frac{R a_i}{x_p+a_i}\ge\frac{R a_i}{x_q}
+        \ge v_q\ge v_p\ge\frac{R}{x_p+1}.
+\]
+Hence $x_p(a_i-1)\ge0$, so $a_i\ge1$ since $x_p>0$. Again $q$ passes both checks for restoring action $A$. The contradictions in all four cases complete the induction.
+
+\emph{Passing to the limit.} Arbitrary original parameters are limits of those considered above with menus, rewards and $t_1,\ldots,t_n$ fixed. It suffices to perturb the background loads and the weights on available actions on $A,B$. Since the set of profiles is finite, take a subsequence with the same equilibrium throughout. The prices lie in the interval $[t_n,\max\{R,S,t_1\}]$, so by passing to a further subsequence we can also ensure their convergence. All required comparisons are weak, and every payoff denominator includes the player's own positive weight. By continuity all properties persist in the limit.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:constant}]
+Let the common weight on $C$ be $c>0$, the background load $z\ge0$ and the reward $T>0$. With $k$ players on $C$ each receives $t_k=Tc/(z+kc)$. The sequence is decreasing, so Lemma~\ref{const:price} suffices.
+\end{proof}
+
+\begin{corollary}\label{const:opposite}
+Let the weights $c_i=w_{iC}$ be arbitrary and suppose that for each pair $i,j$ we have
+\[
+ c_i>c_j\quad\Longrightarrow\quad
+ M_i\subseteq M_j,\qquad w_{iD}\le w_{jD}\quad(D\in M_i).
+\]
+Then a pure Nash equilibrium exists. With full menus it suffices that $c_i>c_j$ imply $a_i\le a_j$ and $b_i\le b_j$.
+\end{corollary}
+\begin{proof}
+First suppose that the primary weight comparisons for $c_i>c_j$ are strict. Relabel the players so that $c_1\ge\cdots\ge c_n$, and apply Lemma~\ref{const:price} to the decreasing sequence
+\[
+ t_k=\frac{T c_k}{z+\sum_{\ell=1}^k c_\ell},\qquad 1\le k\le n ,
+\]
+where $z$ is the background load on $C$. If $i$ chose a primary resource $D$ and $j$ chose $C$, then $c_i\le c_j$. Otherwise player $j$ would have access to $D$ and their weight on $D$ would exceed that of $i$, violating regularity. Thus when there are $k$ players on $C$, their weights there are the $k$ largest values, counting multiplicities.
+
+Restore proportional sharing on $C$. For $k>0$ the smallest payoff on $C$ is $t_k$. For $k<n$ the largest payoff from joining $C$ is $t_{k+1}$ by monotonicity in the entering player's weight. Thus no deviation to $C$ or from $C$ has become strictly profitable, and comparisons between primary resources have not changed.
+
+For weak comparisons replace each available primary weight $w_{iD}$ by $w_{iD}+\varepsilon/c_i$ for $\varepsilon>0$. All required comparisons for $c_i>c_j$ become strict. As $\varepsilon\downarrow0$, take a subsequence with the same profile throughout. It remains an equilibrium in the limit by continuity.
+\end{proof}

@@ -1,0 +1,116 @@
+\section{One full menu and two groups of players}\label{app:menuplus}
+
+Retain the notation of Appendix~\ref{app:menus}. Player $h$ has menu $ABC$, and two finite groups $U,V$ have menus $AC,BC$, respectively. Weights on allowed actions and rewards are positive, and background loads are nonnegative. Divide each column, including its background load, by the corresponding weight of $h$. Write the weights of players in $U$ on $A,C$ as $a_i,c_i$, where $1\le i\le m=|U|$. Let $q$ be the background load on $A$. Set
+\[
+ \lambda=r_C/r_A,\qquad \mu=r_C/r_B,\qquad \rho_i=c_i/a_i,\qquad
+ D_j=q+\sum_{v\le j}a_v,\qquad s_j=\sum_{v>j}c_v .
+\]
+In state $j$ the first $j$ players of $U$ are on $A$ and the rest are on $C$. Let $e=1$ when $h$ is on $A$ and $e=0$ otherwise. As in~\eqref{menu:cost}, player $h$ minimizes $r_C/u_h$, and player $i$ of $U$ minimizes $c_i r_C/u_i$. On $C$ both costs equal the total load after the choice. Introduce thresholds
+\[
+ X_j=\lambda(D_j+1),\qquad Y_i^e=\lambda\rho_i(D_i+e).
+\]
+The first is the cost to $h$ of choosing $A$. The second is the cost of $A$ to player $i$ in state $i$.
+
+Suppose the players in $U$ are ordered so that for $e=0,1$ and $0\le j\le m$ we have
+\begin{equation}\label{mp:order}
+\begin{aligned}
+ \lambda\rho_i(D_j+e+a_i)&\ge Y_{j+1}^e &&(i>j),\\
+ \lambda\rho_i(D_j+e)-c_i&\le Y_j^e-c_j &&(i\le j).
+\end{aligned}
+\end{equation}
+Omit empty sets of comparisons. For a total load $Z$ on $C$, stability of the prefix of $U$ on $A$ is equivalent to $Z+c_j\ge Y_j^e$, and stability of the tail on $C$ is equivalent to $Z\le Y_{j+1}^e$, whenever the corresponding part is nonempty. In both comparisons the boundary player attains equality in~\eqref{mp:order}. Both sequences $Y_i^e$ are strictly increasing by the first line of~\eqref{mp:order} with $j=i-1$ and the comparison for player $i+1$.
+
+\begin{theorem}\label{mp:main}
+Suppose~\eqref{mp:order} holds. For each $i$ with $c_i>1$ require
+\begin{equation}\label{mp:heavy}
+                  Y_i^0\ge X_{i-1}+c_i-1 .
+\end{equation}
+When $\lambda<1$, for each $i$ with $c_i<1$ and $Y_i^0<X_{i-1}$ choose the largest $k\ge i$ with $\Delta=\sum_{t=i}^k c_t\le1$ and, if $k<m$, require
+\begin{equation}\label{mp:block}
+             Y_{k+1}^0\ge\min(X_{i-1},Y_i^0+1)-\Delta .
+\end{equation}
+Then a pure Nash equilibrium exists for every group $V$.
+\end{theorem}
+
+In particular, under $c_i\le1$ and~\eqref{mp:order}, any one of the following conditions suffices
+\[
+       r_C\ge r_A,\qquad \sum_{i=1}^m c_i\le1,\qquad
+       c_i=1\ \text{for all }i .
+\]
+Under the sum bound we always have $k=m$. For common weights $c_i=c$, ordering the $a_i$ nonincreasingly suffices for~\eqref{mp:order}. Thus for $c=1$ all weights on $A$, all data of group $V$ and all rewards are arbitrary. In the original units $c=1$ means $w_{iC}=w_{hC}$ for all $i\in U$.
+
+\begin{proof}
+We first verify~\eqref{mp:block} for $\lambda\ge1$. By~\eqref{mp:order} with $j=i-1,i+1$, respectively,
+\[
+ Y_{i+1}^0-Y_i^0\ge
+ \max\{\lambda\rho_{i+1}a_i,\ \lambda\rho_i a_{i+1}+c_{i+1}-c_i\}
+ \ge c_{i+1}.
+\]
+If the first term in the maximum is less than $c_{i+1}$, then $\lambda a_i<a_{i+1}$ and the second term exceeds $c_{i+1}$. For $k<m$ this gives $Y_{k+1}^0\ge Y_i^0+c_{k+1}>Y_i^0+1-\Delta$, as required.
+
+\emph{Starting on $B$.} While $h$ is on $B$, choose responses of $V$ by Lemma~\ref{bin:choice} with one unit added to the background load on $B$ and $s_j$ added to that on $C$. Start at $j=m$. If $j>0$ and $Z+c_j<Y_j^0$, decrease the index by one. The new load on $C$ is then at most $Z+c_j<Y_j^0$, ensuring stability of the entire tail. At the first stopping point $j_0$ all players in $U,V$ are stable. Denote the cost to $h$ by $b_B$ and the load on $C$ by $Z_B$. If $h$ is stable, the proof is complete. Otherwise
+\begin{equation}\label{mp:b}
+ b_B>\min(X_{j_0},Z_B+1),\qquad
+ b_B\ge\min(X_{i-1},Y_i^0)\quad(1\le i\le j_0).
+\end{equation}
+Indeed, if $j_0>0$, then $Z_B+1\ge Y_{j_0}^0+1-c_{j_0}$. The right-hand side is at least $Y_{j_0}^0$ if $c_{j_0}\le1$ and at least $X_{j_0-1}$ if $c_{j_0}>1$ by~\eqref{mp:heavy}. Now use the fact that $X,Y^0$ are increasing.
+
+Continue the same selection for $V$. First remove the extra unit from the background load on $B$, then increase the increment $s$ on $C$ from $s_{j_0}$ to $s_0+1$. Retain the responses at all required points. Write $W(s)$ for the total load on $C$ and $b(s)$ for the cost to $h$ of joining $B$. By Lemma~\ref{bin:choice}, for $s'\ge s$ we have
+\begin{equation}\label{mp:mono}
+ W(s')\le W(s)+s'-s,\qquad b(s')\ge b(s)\ge b_B .
+\end{equation}
+In state $j$ with $h$ on $A$ and on $C$ we obtain $F_j=W(s_j)$ and $G_j=W(s_j+1)$, respectively, whenever the argument is available. Both responses are available for $j\le j_0$, and $F_{j_0}\le Z_B$. If $F_{j_0}+1\ge X_{j_0}$, put $h$ on $A$. This player is stable by~\eqref{mp:b}, and the tail is stable because $F_{j_0}\le Z_B$ and the threshold has increased. Otherwise move to $C$ by the following rule.
+
+\emph{Exchanging a block when moving to $C$.} Suppose that in state $r\le j_0$ we have
+\begin{equation}\label{mp:leave}
+                   F_r+1<\min(X_r,b(s_r)).
+\end{equation}
+When leaving $B$ we have already checked this for $r=j_0$ by~\eqref{mp:b} and $F_{j_0}\le Z_B$. The other occasion for a move will arise when leaving $A$. If $r=m$ or $F_r+1\le Y_{r+1}^0$, then $G_r\le F_r+1$ ensures stability of both $h$ on $C$ and the tail. Otherwise put $i=r+1$. Since $Y_i^0<X_r$, we have $c_i\le1$ by~\eqref{mp:heavy}. Take the largest $k\ge i$ with $\Delta=\sum_{t=i}^k c_t\le1$. For $r\le t\le k$ the argument $s_t+1\ge s_r$ is available and
+\begin{equation}\label{mp:swap}
+ G_t\le F_r+1-(s_r-s_t)<\min(X_t,b(s_t+1)).
+\end{equation}
+Thus $h$ is stable on $C$ throughout the block.
+
+For $k<m$ we check $G_k\le Y_{k+1}^0$. If we leave $B$, then $F_r\le Z_B\le Y_i^0$. For $c_i=1$ we have $k=i$ and $G_k=F_r$. For $c_i<1$ it suffices to use~\eqref{mp:block} and~\eqref{mp:swap}. In the second case, before moving to $r=i-1$, player $h$ was stable on $A$ in state $i$ and the prefix violated its condition, so
+\begin{equation}\label{mp:froma}
+                    Y_i^1-c_i>F_i\ge X_i-1 .
+\end{equation}
+We show that $Y_{k+1}^0\ge X_{i-1}-\Delta$. Otherwise, for $i\le t\le k+1$, by~\eqref{mp:order},
+\[
+ \lambda\rho_t D_{k+1}\le Y_{k+1}^0-c_{k+1}+c_t
+          <X_{i-1}-\Delta-c_{k+1}+c_t\le X_{i-1}.
+\]
+Hence $a_t>c_tD_{k+1}/(D_{i-1}+1)$. Summing and using $\Delta+c_{k+1}>1$ gives $D_{k+1}-D_{i-1}>D_{k+1}/(D_{i-1}+1)$. This is impossible for $D_{i-1}=0$. Otherwise $D_{k+1}>D_{i-1}+1$ and $a_i>c_i$. Now by~\eqref{mp:order} and~\eqref{mp:froma},
+\[
+ Y_{k+1}^0-c_{k+1}
+ \ge Y_i^1-c_i+\lambda\rho_i(D_{k+1}-D_i-1)
+ > X_i-1-\lambda c_i>X_{i-1}-1 .
+\]
+This contradicts $Y_{k+1}^0<X_{i-1}-\Delta$. By~\eqref{mp:swap} the tail at $k$ is stable in this case as well.
+
+Start at $t=k$ with $h$ on $C$ and decrease the index whenever $G_t+c_t<Y_t^0$ and $t>r$. Then $G_{t-1}\le G_t+c_t<Y_t^0$ and $h$ remains stable by~\eqref{mp:swap}. Thus we either obtain an equilibrium or reach $r$ with both $h$ and the tail stable.
+
+\emph{Continuing on $C$.} Starting at $r$ with~\eqref{mp:leave}, whenever the current state $i$ has a prefix violation $G_i+c_i<Y_i^0$, try to move to $i-1$. We have $G_{i-1}\le G_i+c_i<Y_i^0$. If $G_{i-1}\le X_{i-1}$, then $h$ on $C$ is also stable against moving to $B$ by~\eqref{mp:b}, \eqref{mp:mono}, so we continue. At the first failure we have
+\begin{equation}\label{mp:up}
+ X_{i-1}<G_{i-1}\le G_i+c_i<Y_i^0,\qquad
+ G_t+c_t<Y_t^0\quad(i\le t\le r).
+\end{equation}
+At $i-1$ player $h$ is stable on $A$ by $F_{i-1}+1\ge G_{i-1}$ and $b(s_{i-1})\ge X_{i-1}$ from~\eqref{mp:b}. If $F_{i-1}\le Y_i^1$, the tail is stable and we can continue on $A$.
+
+If instead $F_{i-1}>Y_i^1$, we obtain an equilibrium with $h$ on $A$ by increasing the index. Consider successive $i\le t\le r$ while $F_{t-1}>Y_t^1$. Then $c_t<1$, since otherwise $s_{t-1}\ge s_t+1$ and $F_{t-1}\le G_t+c_t-1<Y_t^0-1$ by~\eqref{mp:up}. By~\eqref{mp:order} and~\eqref{mp:up}, $\lambda(\rho_t D_{i-1}+c_t)\ge Y_i^0>X_{i-1}$. Hence $\rho_t>1$ and
+\begin{equation}\label{mp:ascend}
+                  F_t+1\ge F_t+c_t\ge F_{t-1}>Y_t^1>X_t .
+\end{equation}
+The prefix is stable and $h$ cannot profit by moving to $C$. The index $t=r$ is impossible by~\eqref{mp:leave}.
+
+For $t<r$ we verify $b(s_t)\ge b(s_r)\ge X_t$. Suppose to the contrary that $\beta=b(s_r)<X_t$. Then $b_B\le\beta<X_t\le X_{r-1}$, so $Y_r^0\le b_B$ by~\eqref{mp:b}. If $\sum_{v=t}^r c_v\le1$, we have $F_{t-1}\le F_r+1<\beta$. Otherwise take the smallest $k$ from $t$ to $r$ with $\sum_{v=t}^k c_v\ge1$. Then $s_{t-1}\ge s_k+1$ and by~\eqref{mp:up},
+\[
+ F_{t-1}\le G_k+\sum_{v=t}^k c_v-1
+          <Y_k^0+\sum_{v=t}^{k-1}c_v-1\le Y_r^0\le b_B\le\beta .
+\]
+In both cases $F_{t-1}<X_t$, contradicting~\eqref{mp:ascend}. Now if $F_t\le Y_{t+1}^1$, we have an equilibrium. Otherwise apply the same argument to $t+1$. We cannot reach $r$ with a violation.
+
+\emph{Continuing on $A$ and concluding the proof.} In state $j$ with $h$ stable on $A$ and the tail stable, a prefix violation gives $F_j+c_j<Y_j^1$. Move to $r=j-1$. Then $F_r\le F_j+c_j<Y_j^1$ and $b(s_r)\ge b(s_j)\ge X_j>X_r$. If $X_r\le F_r+1$, keep $h$ on $A$. Otherwise~\eqref{mp:leave} and~\eqref{mp:froma} hold with $i=j$, so we can exchange a block when leaving $A$.
+
+In every state the responses of $V$ are equilibria for the corresponding background loads. If the prefix is stable when $h$ and the tail are already stable, we have found an equilibrium. A block exchange either yields an equilibrium or returns us to the intended index. The ascent after~\eqref{mp:up} always ends in an equilibrium. Every other continuation decreases the index, and at zero the prefix is empty. This proves the theorem.
+\end{proof}

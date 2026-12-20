@@ -1,0 +1,325 @@
+\section{Five players}\label{app:five}
+
+We prove the case $n=5$ of Theorem~\ref{th:small}. To match the electronic supplement we number the players from $0$ to $4$ and denote the resources by $A,B,C$. The word $AABBC$ means that players $0,1$ chose $A$, players $2,3$ chose $B$ and player $4$ chose $C$.
+
+In intermediate results we allow player $i$ an arbitrary nonempty menu $M_i\subseteq\{A,B,C\}$ and resource $j$ a constant background load $d_j\ge0$. Add $d_j$ to the load $L_j$ in the denominator of the payoff. For the other players, fixing player $i$ at $j$ amounts to increasing $d_j$ by $w_{ij}$. A player is stable in a profile if no available move yields a strictly higher payoff.
+
+\subsection{Necessary conditions for nonexistence}\label{five:method}
+
+If there is no equilibrium, choose a strictly profitable move in each profile. All these strict comparisons persist in a neighborhood of the parameters. For results allowing arbitrary background loads we may first make them positive. For results with no background loads we retain $d_j=0$.
+
+Assume that rewards are distinct and that each player strictly ranks any two actions when the other players' actions are fixed. In each column require distinct nonempty subsets of weights to have distinct sums, counting a positive background load, if present, among the summands. Finally, exclude equality across two resources of the ratios of a player's weight to a positive sum of opponents' weights. We call these conditions \emph{general position}. Each excluded equality defines a closed set with empty interior. To break a tie in payoffs, vary one reward. For a tie in sums vary a summand in the symmetric difference of the sets, and for a tie in ratios vary the player's own weight on one of the two resources. Since there are only finitely many equalities, we can perturb any counterexample into general position.
+
+\paragraph{Logarithms.}
+Set $\ell(t)=\gamma\log_2 t$ for $\gamma>0$, keeping the scale $\gamma$ fixed within each formula. Divide rewards by $r_C$ and write $p_j=\ell(r_j/r_C)$. In a column with a positive background load, divide all weights and the background load by $d_j$, introduce an index $*$ of weight $1$ and put $F_j=\{*\}$. With zero background load put $F_j=\varnothing$ and divide the column by the weight of player $0$, whose initial menu is full. Retain this normalization when restricting that menu. Henceforth $w$ denotes the normalized weights. For each nonempty set $T$ introduce a variable
+\[
+ Y_j(T)=\ell\left(\sum_{h\in T}w_{hj}\right).
+\]
+In particular, the logarithm of the normalizing summand is zero. The log of player $i$'s normalized payoff from choosing $k$ against the other players' profile $s_{-i}$ and the change in this log payoff upon moving to $k$ are
+\begin{align*}
+ H_i(k;s)&=p_k+Y_k(\{i\})
+    -Y_k\bigl(F_k\cup\{i\}\cup\{h\ne i:s_h=k\}\bigr),\\
+ g_{ik}(s)&=H_i(k;s)-H_i(s_i;s).
+\end{align*}
+For every profile under consideration we must have
+\begin{equation}
+ \bigvee_i\ \bigvee_{k\in M_i\setminus\{s_i\}}
+       \bigl(g_{ik}(s)>0\bigr).
+ \label{five:move}
+\end{equation}
+In general position we can express the reverse comparison as the negation of the forward one. We can also use transitivity of comparisons against the same opponents. A strictly profitable move remains profitable if the opponents' total weight does not decrease at the source and does not increase at the destination. This yields implications between comparisons in different profiles, in particular when one opponent changes resources.
+
+\paragraph{Subgame equilibria.}
+For menus $M'_i\subseteq M_i$ for which existence has already been proved, add the condition
+\begin{equation}
+ \bigvee_{s\in\prod_i M'_i}
+ \left[
+   \left(\bigwedge_i\ \bigwedge_{k\in M'_i\setminus\{s_i\}}
+                          (g_{ik}(s)<0)\right)
+   \ \land\
+   \left(\bigvee_i\ \bigvee_{k\in M_i\setminus M'_i}
+                          (g_{ik}(s)>0)\right)
+ \right].
+ \label{five:subgame}
+\end{equation}
+Indeed, at a subgame equilibrium any profitable deviation in the larger game must use a deleted action. If we fix one player, only that player can make such a move. If we delete one action each from two players, either or both deleted actions may be profitable. Later we restrict the profiles in~\eqref{five:subgame}, each time checking that the list still contains a subgame equilibrium. In~\eqref{five:move} we may retain any subset of profiles.
+
+\paragraph{Constraints on sums.}
+Suppress the column index temporarily and write $T+i$ for the set obtained by adding a new index $i$ to $T$. For nonempty $T$ and distinct $i,k$ outside $T$ we have
+\[
+ Y(T+i)>Y(T),\qquad
+ Y(T+i)+Y(T+k)>Y(T)+Y(T+i+k).
+\]
+The second inequality follows from $(t+u)(t+v)-t(t+u+v)=uv>0$, where $t$ is the total weight of $T$ and $u,v$ are the added weights.
+
+For distinct $u,v>0$ and $t>0$ put $x=\ell(u)-\ell(v)$ and $z=\ell(t+u)-\ell(t+v)$. If $u>v$, then $1<(t+u)/(t+v)<u/v$. For $u<v$ interchange $u,v$. Thus $z$ has the same sign as $x$ and $|z|<|x|$. In linear form these are four conditions
+\begin{equation}
+ \begin{aligned}
+ &(x<0\ \lor\ z>0), &&(x>0\ \lor\ z<0),\\
+ &(x<0\ \lor\ x>z), &&(x>0\ \lor\ x<z).
+ \end{aligned}
+ \label{five:contract}
+\end{equation}
+We use these conditions when adding a common set to two individual weights and when adding a common player to two sets incomparable by inclusion. For two distinct individual weights we also use
+\[
+ 2\ell(u+v)>\ell(u)+\ell(v)+2\gamma,\qquad
+ \ell(u+v)<\max\{\ell(u),\ell(v)\}+\gamma,
+\]
+since $(u+v)^2>4uv$ and $u+v<2\max\{u,v\}$.
+
+We also apply~\eqref{five:contract} across columns. Let $U,V>0$ be the total weights of opponents on $j,k$, respectively, and put
+\[
+ x_j=\ell(w_{ij}/U),\quad x_k=\ell(w_{ik}/V),\qquad
+ f(t)=\gamma\log_2(1+2^{t/\gamma}).
+\]
+If $U$ is the total weight of $T$, then $f(x_j)=Y_j(T+i)-Y_j(T)$. Since $0<f'(t)<1$, the pair $x=x_j-x_k$, $z=f(x_j)-f(x_k)$ satisfies~\eqref{five:contract}. In our comparisons the denominators come from one or two opponents, possibly the same opponent on different resources.
+
+The formulas treat $p_j,Y_j(T)$ as real variables. Different series use different subsets of the conditions above, sometimes weakening strict inequalities to weak ones. Once the scale is chosen, all coefficients and constants used are rational. No numerical evaluation of logarithms is needed. It suffices that a putative counterexample would yield a solution to one of the formulas checked. Ruling out even a larger set of variable assignments therefore proves the required impossibility.
+
+\subsection{Two existence results for subgames}\label{five:base}
+
+\begin{lemma}\label{five:three}
+With three resources and at most three free players, a pure equilibrium exists for arbitrary menus and nonnegative background loads.
+\end{lemma}
+
+\begin{proof}
+Start with three full menus. Use general position and normalize the positive background loads. Order the rewards from largest to smallest from $A$ to $C$, and the players by decreasing weight on $A$. The series \texttt{three} uses two comparisons of consecutive rewards, three pairwise weight comparisons and all $27$ conditions~\eqref{five:move}.
+
+In each column there are $3\cdot 2^2=12$ ways to add one player to a set containing the background index and $\binom32 2=6$ ways to add a pair of players. This gives $12$ monotonicity and $6$ strict submodularity conditions. For the same six choices of a pair and a common set containing the background index, we apply~\eqref{five:contract} to the two weights upon adding the set. In three further cases we add a common player to two incomparable sets containing the background index. Once that player is chosen, each set contains one of the two remaining players. This gives a total of
+\[
+ 5+27+3(12+6+6\cdot4+3\cdot4)=194
+\]
+conditions. The first certificate proves their inconsistency, as verified in Section~\ref{five:replay}. We do not use~\eqref{five:subgame} here.
+
+For fewer players with full menus, bring the number up to three by adding players of weight $\varepsilon$ on every resource. As $\varepsilon\downarrow0$, take a subsequence of equilibria on which the original players' actions are constant. Their weak payoff comparisons persist in the limit.
+
+Finally, suppose some menus admit no equilibrium. Make the background loads positive while preserving nonexistence. Complete the menus by giving each previously forbidden action weight $\varepsilon$. The payoff from such an action on $j$ is at most $r_j\varepsilon/d_j$, whereas payoffs from allowed actions are uniformly bounded away from zero for $0<\varepsilon\le1$. For sufficiently small $\varepsilon$ an equilibrium with full menus uses only allowed actions and gives an equilibrium for the original menus with positive background loads. This is a contradiction.
+\end{proof}
+
+\begin{lemma}\label{five:guarantees}
+With three resources, a pure equilibrium exists in each of the following two cases.
+\begin{enumerate}
+ \item Four free players, arbitrary menus and nonnegative background loads.
+ \item Five players, zero background loads and at most three full menus.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We prove the two claims in order. If a player has a single action, add that player's weight to the background load. For the remaining players apply Lemma~\ref{five:three} in the first case and the first claim in the second case. If all menus have size two, apply Theorem~\ref{th:binary} from Appendix~\ref{app:binary}.
+
+In the remaining cases we induct on the number $h$ of full menus. Each remaining menu is a pair. Any permutation of the three pairs $AB,AC,BC$ is induced by a permutation of the resources, since a pair is determined by the omitted letter. Up to permutation, the multiplicities of the pairs give partitions of $n-h$ into at most three parts. For $n-h=0,1,2,3,4$ the numbers of partitions are $1,1,2,3,4$, respectively, counting the empty partition. We can order players with identical menus by their weight on the first resource in the menu. Resource permutations preserving multiplicities also allow us to order the corresponding rewards.
+
+With four players, for $h=1,2,3,4$ we obtain $3,2,1,1$ cases, respectively. In each case impose~\eqref{five:move} for every feasible profile. When we fix one player, \eqref{five:subgame} follows from Lemma~\ref{five:three}. When we delete one letter from a full menu, it follows from the induction hypothesis. Use the constraints on sums with a background index from Section~\ref{five:method}. Seven certificates in the series \texttt{four} rule out all cases.
+
+With five players and zero background loads, for $h=1,2,3$ there are $4,3,2$ cases, respectively. Fixing one player reduces the problem to the first part of the lemma. Deleting a letter from one full menu, or simultaneously deleting one letter each from the full menus of two distinct players, decreases $h$. Thus existence is already established for every use of~\eqref{five:subgame}. Here we use nonempty sets without a background index and take one opponent in each denominator when comparing ratios across columns. Nine certificates in the series \texttt{five} complete the induction.
+\end{proof}
+
+With five full menus and no background loads, we now have $5\cdot3=15$ conditions from fixing a player and $\binom52 3^2=90$ from simultaneous deletions for two players. We refer to these as the two families of subgame conditions. Removing just one action from one player's menu leaves four full menus. This case for the designated player requires a separate proof.
+
+\subsection{Equilibria of the remaining players when one player is fixed}\label{five:full}
+
+From now on assume that there is no equilibrium with five full menus and zero background loads. Work in general position. Let $A$ have the largest reward $R$, and let player $0$ have the largest weight on $A$. Write $a_i,b_i,c_i$ for the normalized weights on $A,B,C$, respectively. Then $a_0=b_0=c_0=1$ and $a_i<1$ for $i\ne0$.
+
+A \emph{response to $j$} is a profile in which $0$ is on $j$ and players $1,\ldots,4$ are stable. A response to every resource exists by Lemma~\ref{five:guarantees}. A \emph{partner} of player $0$ is a player sharing the same resource. A \emph{target} of player $0$ is a resource to which this player can profitably move.
+
+\begin{lemma}\label{five:shape}
+In every response to $A$, player $0$ has exactly one partner and every resource is occupied.
+\end{lemma}
+
+\begin{proof}
+Consider any response to $A$. Only player $0$ can improve. Alone on $A$, this player would receive $R$, so there must be a partner. Each partner receives at most as much as player $0$ and could collect the full reward of an empty resource. By stability of the partner, an empty resource cannot be a target of player $0$. Call the best target $B$ and the remaining resource $C$, without imposing an order on their rewards.
+
+Suppose player $0$ has three partners and player $k$ is alone on $B$. Write $U$ for player $0$'s payoff and move this player to $B$. If $b_k\ge1$, player $k$ now receives at least as much as player $0$, hence more than $U$. Moving to $A$ would yield at most $U$ since $a_k\le1$, and moving to $C$ would yield at most $U$ by stability of the original partners. If $b_k<1$, let $k$ choose a best response to the new actions of the others. In either case the load on $B$ exceeds its initial value and the load on $A$ is at most its initial value. The original partners on $A$ remain stable. Player $0$ earns at least as much on $B$ as immediately after the move. Returning to $A$ yields at most $U$ since the original partners remain there, and moving to $C$ also yields at most $U$. This gives an equilibrium.
+
+Thus there are one or two partners on $A$, and $B$ is occupied. Sort players $1,\ldots,4$ by letter and, within each letter, by decreasing weight on $A$. The remaining words are
+\[
+ AAABC,\quad AAABB,\quad AABBC,\quad AABCC,\quad AABBB .
+\]
+For the first, second and fifth words take all $243$ conditions~\eqref{five:move}, both families of subgame conditions and the comparisons in the chosen response. All eight deviations by players $1,\ldots,4$ are unprofitable, and player $0$ prefers $B$ to both $A$ and $C$.
+
+In this series $\ell=5\log_2$. With two partners $L_A<3$, so $\ell(L_A)<8$ since $3^5<2^8$. With one partner $L_A<2$, so $\ell(L_A)<5$. In the latter case player $0$ earns more than $R/2$, so $L_B<1$ before the profitable move to $B$. In comparisons of ratios across columns use either disjoint sets of one or two opponents or the same single opponent. Three certificates in the series \texttt{full} exclude the three words above. The remaining words $AABBC$ and $AABCC$ establish the lemma, whose conclusion is invariant under interchanging $B,C$.
+\end{proof}
+
+\paragraph{Bounds for the partner and the target.}
+In an arbitrary response to $A$ with partner $i$, consider any target $j$ of player $0$. Put $a=a_i$, $b=w_{ij}$, $Y=L_j$ and $\lambda=r_j/R<1$. Comparing player $0$'s payoffs and using the partner's stability gives
+\[
+ 1+Y<\lambda(1+a),\qquad
+ \frac{Ra}{1+a}>\frac{r_j b}{Y+b},\qquad
+ a>b\,\frac{1+Y}{Y+b}.
+\]
+Thus
+\begin{equation}
+ \begin{aligned}
+ Y&<\lambda(1+a)-1<\lambda^2 a<\lambda a,\\
+ b&<\frac{aY}{Y+1-a}<a^2 .
+ \end{aligned}
+ \label{five:bounds}
+\end{equation}
+Indeed, $\lambda^2 a-\lambda(1+a)+1=(1-\lambda)(1-\lambda a)>0$, and for $a<1$ the last inequality in the second line is equivalent to $Y<a$. The bounds $Y<\lambda^2 a$, $Y<\lambda a$ and $b<a^2$ are linear in logarithms. When player $0$ has one partner on $A$ and can profitably move to $j$, the bound $Y<1$ holds even without stability of the other players. In all subsequent series $\ell=\log_2$.
+
+\subsection{A reward at most half the largest reward}\label{five:small}
+
+First we justify shortening the lists of profiles. If at least three free players retain full menus in a subgame, each resource with reward greater than $R/2$ is occupied in every subgame equilibrium. Otherwise two of these players share one of the other two resources. At least one earns at most $R/2$ and could earn more on the empty resource. This applies to both families of subgame conditions and to all responses to any resource.
+
+Suppose $2\min_j r_j\le R$. By slightly increasing $R$ before perturbing into general position, we can make this inequality strict while preserving nonexistence. By Lemma~\ref{five:shape} player $0$ earns more than $R/2$ in every response to $A$. Hence there is only one target. Calling it $B$, we obtain
+\[
+ r_C<R/2<S=r_B<R.
+\]
+Choose a response $P$ to $A$ minimizing the partner's weight on $A$. Call the partner $1$. Sort players $2,3,4$ by their actions in $P$, breaking ties by decreasing weight on $A$.
+
+In the series \texttt{remaining} retain the $3^5-2\cdot2^5+1=180$ profiles in which $A,B$ are occupied. Use~\eqref{five:move}, both families of subgame conditions, Lemma~\ref{five:shape} and the minimality of $a_1$ over all responses to $A$. In $P$ use stability of players $1,\ldots,4$, player $0$'s preference for $B$ over both other actions and the bounds $L_B(P)<(S/R)a_1$, $b_1<a_1^2$ from~\eqref{five:bounds}.
+
+The first certificate rules out $P=AABCC$. In treating $P=AABBC$ we can therefore exclude every response to $A$ with the same partner $1$, one player on $B$ and two on $C$. After relabeling players $2,3,4$ such a response would fall under the first case.
+
+The second certificate also uses the following comparison. For $j\ne A$ and positive total weights $U,V$ of opponents on $A,j$, respectively, we have
+\[
+ \frac{r_j}{1+V/w_{ij}}>\frac{R}{1+U/a_i}
+ \quad\Longrightarrow\quad
+ \frac{U}{a_i}>\frac{R}{r_j}\frac{V}{w_{ij}}
+ \quad\Longrightarrow\quad
+ \frac{w_{ij}}{V}>\frac{R}{r_j}\frac{a_i}{U}.
+\]
+The first implication drops a positive term $R/r_j-1$. Moreover, a player alone on $A$ has no profitable move. A player alone on $B$ can profitably enter an occupied resource only if the player's weight there exceeds the previous load, since $S>R/2$. The second certificate rules out $P=AABBC$.
+
+Thus, from now on,
+\begin{equation}
+ R/2<r_B,r_C<R .
+ \label{five:large}
+\end{equation}
+All three resources are occupied in all subsequent subgame equilibria under consideration. The full game has $3^5-3\cdot2^5+3=150$ such profiles. By symmetry of the letters in this count, player $0$ is on $A$ or $B$ in $100$ of them.
+
+\subsection{Enumerating pairs of profiles}\label{five:pairs}
+
+In each of the three remaining steps we choose a response $P$ to $A$ and label the partner $1$. We choose $P$ and the labels $B,C$ anew at each step. Write $Q$ for the second profile. Sort players $2,3,4$ lexicographically by the pairs $(P_i,Q_i)$ with $A<B<C$. Break ties in both letters by decreasing $a_i$. We obtain two possible words
+\[
+ P^{(1)}=AABBC,\qquad P^{(2)}=AABCC.
+\]
+Fix $P$ and $Q_0$. Enumerate all $3^4$ quadruples $(Q_1,Q_2,Q_3,Q_4)$. Retain words containing all three letters and impose
+\begin{equation}
+ Q_2\le Q_3\quad\text{for }P^{(1)},\qquad
+ Q_3\le Q_4\quad\text{for }P^{(2)} .
+ \label{five:sort}
+\end{equation}
+We specify further restrictions on the letters case by case. Write $n_j(Q)$ for the number of occurrences of $j$ in $Q$. A transition $j\to k$ between profiles means that some player $i$ has $P_i=j$ and $Q_i=k$, regardless of whether the move is profitable.
+
+\subsection{Two restrictions on player 0's menu}\label{five:duel}
+
+\begin{lemma}\label{five:two}
+In the putative counterexample, both subgames in which player $0$ has menu $AB$ or $AC$ and all other players have full menus admit equilibria.
+\end{lemma}
+
+\begin{proof}
+After interchanging $B,C$ if necessary, suppose there is no equilibrium with menu $AB$. Then player $0$ can profitably move to $B$ in every response to $A$ and to $A$ in every response to $B$. Choose $P$ minimizing the partner's weight on $A$ among all responses to $A$. Put $S=r_B$, $\lambda=S/R$ and $Y_P=L_B(P)$. By~\eqref{five:bounds} and profitability of $B$ we have $b_1<a_1$ and $a_1>R/S-1$.
+
+For any response $Q$ to $B$, put $X=L_A(Q)$, $Z=L_B(Q)-1$. Profitability of $A$ for player $0$ and stability of each partner $i$ on $B$ imply
+\[
+ 1+X<(R/S)(1+Z),\qquad
+ \frac{Sb_i}{1+Z}>\frac{Ra_i}{a_i+X},\qquad
+ b_i>a_i\frac{1+X}{a_i+X}>a_i.
+\]
+Thus $Q_1\ne B$.
+
+Suppose player $0$ is alone on $B$ in every response to $B$. Then $X<R/S-1<a_1$, so $Q_1=C$. Player $1$ earns more than $Ra_1/(X+a_1)>R/2$. Every other player $i$ on $C$ satisfies $a_i<X$, since otherwise this player too could earn at least $R/2$ on $A$ and the sum of their payoffs on $C$ would exceed $R$. For players on $A$ we have $a_i\le X$. Hence $a_i<a_1$ for $i=2,3,4$. In this branch we require the existence of a response to $B$ without specifying its letters. Among players $2,3,4$ order those with the same letter in $P$ by decreasing $a_i$. This gives one case for each $P$.
+
+Otherwise choose a response $Q$ with a partner on $B$. If $Q_1=A$, then
+\[
+ 1+Z>\lambda(1+X)\ge\lambda(1+a_1)>1+Y_P .
+\]
+Hence some player $i$ moved from $C$ to $B$. There must also be a transition from $B$ to $C$. Otherwise returning to $C$ in profile $Q$ would give player $i$ at least the payoff earned in $P$. The payoff on $B$ in $Q$ is smaller than the payoff from entering $B$ in $P$, since $1+Z\ge1+b_i>Y_P+b_i$. This contradicts the stability of $i$ in both profiles.
+
+Thus for $Q_0=B$ we supplement~\eqref{five:sort} with $Q_1\ne B$, $n_B(Q)\ge2$ and, if $Q_1=A$, both transitions $C\to B$, $B\to C$. Each $P$ gives ten words $Q$.
+
+In the series \texttt{duel} we use the $100$ profiles with all three resources occupied and menu $AB$ for player $0$. For this player compare only $A,B$. Impose~\eqref{five:move} in this subgame, stability of the other players in the chosen responses, minimality of $a_1$ in responses to $A$, bounds~\eqref{five:bounds} for target $B$ and the conditions derived for responses to $B$. Deleting one letter from the menu of any player among $1,\ldots,4$ gives another $4\cdot3=12$ conditions~\eqref{five:subgame}. Player $0$ has already lost $C$, so the second part of Lemma~\ref{five:guarantees} applies. Three free players retain full menus. Certificates exclude all $2+2\cdot10=22$ cases. Interchanging $B,C$ gives the second restriction.
+\end{proof}
+
+\subsection{A common profitable target}\label{five:target}
+
+\begin{lemma}\label{five:common}
+There is a resource to which player $0$ can profitably move in every response to $A$.
+\end{lemma}
+
+\begin{proof}
+Each response gives a nonempty set of targets contained in $\{B,C\}$. If the intersection is empty, both singleton sets occur. Among responses to $A$ with a unique target choose $P$ minimizing the partner's weight on $A$. Call this target $B$. Choose a response $Q$ to $A$ with unique target $C$.
+
+In $Q$ the partner's weight on $A$ is at least $a_1$, so player $0$ earns at most as much as in $P$. Entering $B$ was profitable in $P$ and is unprofitable in $Q$. Therefore $L_B(Q)>L_B(P)$, so there is a new player on $B$.
+
+If $Q_1=A$, there must also be a transition $B\to C$. Otherwise all changes from $P$ to $Q$ are from $C$ to $B$. In $Q$ each player who moved earns at most what entering $B$ would have paid in $P$. Returning to $C$ would yield at least the original payoff on $C$. This contradicts stability in both responses and strictness of the comparisons.
+
+For $Q_0=A$ we supplement~\eqref{five:sort} with $n_A(Q)=2$, a new player on $B$ and, if $Q_1=A$, a transition $B\to C$. With the same partner there are two words for each $P$. With a different partner there are seven for $P^{(1)}$ and nine for $P^{(2)}$.
+
+The series \texttt{dualtarget} consists of $2+2+7+9=20$ certificates. Use~\eqref{five:move} for $150$ profiles. In $P,Q$ impose stability of players $1,\ldots,4$ and the specified unique targets for player $0$. In all responses to $A$ use Lemma~\ref{five:shape} and bounds~\eqref{five:bounds} for each profitable target. Minimality of $a_1$ applies only to responses with a unique target. Some cases also use both families of subgame conditions. All the listed cases are impossible.
+\end{proof}
+
+\subsection{The final pair of profiles}\label{five:finish}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:small} for five players]
+Choose a common target from Lemma~\ref{five:common} that is also best in at least one response to $A$, and call it $B$. If some response has a unique target, that target works. If both targets are profitable in every response, take the best one in any response. Among responses to $A$ in which player $0$ prefers $B$ to $C$, choose $P$ minimizing the partner's weight on $A$. In particular, in every response with unique target $B$ the partner's weight is at least $a_1$. Moving to~$C$ may also be profitable in $P$.
+
+By Lemma~\ref{five:two}, take an equilibrium $Q$ of the subgame in which player $0$ has menu $AB$. If $Q_0=A$, this would be a response to $A$, so player $0$ could profitably move to $B$. Hence $Q_0=B$. In the full game the only profitable move from $Q$ takes player $0$ to $C$.
+
+Suppose $Q_1=B$. Write $S=r_B$, $X=L_A(Q)$. The presence of player $0$ on $B$ gives an upper bound on player $1$'s payoff. Stability of player $1$ in $Q$ and the bound $b_1<a_1^2$ in $P$ give
+\[
+ \frac{Ra_1}{X+a_1}<\frac{Sb_1}{1+b_1},\qquad
+ X>\frac{Ra_1}{Sb_1}+\left(\frac RS-1\right)a_1
+    >\frac{a_1}{b_1}>1 .
+\]
+Each player on $A$ has weight less than $1$ there, so $n_A(Q)\ge2$.
+
+Suppose $Q_1\ne B$. If all players on $C$ in $P$ stayed there in $Q$, then player $0$ would share $B$ in $Q$ only with a subset of its original occupants. Player $0$ would earn at least as much in $Q$ as by entering $B$ in $P$, and moving to $C$ would pay no more than before. Since player $0$ preferred $B$ to $C$ in $P$, the move to $C$ could not be profitable in $Q$.
+
+For $Q_0=B$ we supplement~\eqref{five:sort} with $n_A(Q)\ge2$ if $Q_1=B$, and require at least one player to leave $C$ if $Q_1\ne B$. This leaves $17$ words for $P^{(1)}$ and $22$ for $P^{(2)}$.
+
+The series \texttt{combined} uses $150$ conditions~\eqref{five:move}, both families of subgame conditions, Lemma~\ref{five:shape} and bounds~\eqref{five:bounds}. Require profitability of $B$ in all responses to $A$ and the lower bound $a_1$ on the partner's weight in responses with a unique target. In $P$ player $0$ prefers $B$ to both other actions. In $Q$ this player prefers $C$ to $B$ and $B$ to $A$. In both profiles the other players are stable. Certificates rule out all $17+22=39$ cases.
+
+This contradiction rules out a counterexample in general position. Any counterexample, including one with ties, could be perturbed into general position while preserving a strictly profitable deviation in each profile.
+\end{proof}
+
+\subsection{Verifying the certificates}\label{five:replay}
+
+The table lists the series in the electronic supplement, the number of formulas and the number of clauses verified by reverse unit propagation (RUP) for each series. Each formula has its own proof trace deriving the empty clause.
+
+\begin{center}
+\begin{tabular}{llrr}
+\hline
+Series & Scope & Formulas & RUP steps\\
+\hline
+\texttt{three} & Three free players & 1 & $8\,157$\\
+\texttt{four} & Four free players & 7 & $369\,015$\\
+\texttt{five} & Five players with restricted menus & 9 & $1\,312\,980$\\
+\texttt{full} & Form of a response to $A$ & 3 & $608\,095$\\
+\texttt{remaining} & Small reward & 2 & $491\,463$\\
+\texttt{duel} & Two menu restrictions & 22 & $595\,606$\\
+\texttt{dualtarget} & Common target & 20 & $3\,374\,545$\\
+\texttt{combined} & Final pair of profiles & 39 & $6\,585\,997$\\
+\hline
+ & Total & 103 & $13\,345\,858$\\
+\hline
+\end{tabular}
+\end{center}
+
+The program \texttt{all\_five.py} regenerates the formulas by series, checks the number of cases and verifies that the names are unique. In the two \texttt{combined} cases marked \texttt{rev}, the same list of $92$ real variable names is reversed in both the formula and the trace. This bijection preserves satisfiability. The SHA-256 checksums of each formula and trace are compared with those in the verification report.
+
+\paragraph{Propositional part.}
+The program \texttt{proof-replay.py} translates the original assertions into clauses. A literal's sign encodes negation. For a new variable $z$ representing $\bigwedge_{\nu=1}^t l_\nu$, it adds the clauses
+\[
+  \neg z\lor l_\nu\quad(1\le\nu\le t),\qquad
+  z\lor\neg l_1\lor\cdots\lor\neg l_t .
+\]
+They are equivalent to $z\leftrightarrow\bigwedge_\nu l_\nu$. Disjunction is expressed through negation and conjunction. Linear atoms are put into a common form preserving the direction of the inequality. The program checks that the names of the real variables in the formula and trace agree. It also checks that the premises recorded in the trace are logical consequences of the assertions.
+
+\paragraph{Arithmetic clauses.}
+To justify a clause it suffices to show that the negations of its literals are jointly inconsistent. The program \texttt{proof-theory.py} uses exact rational arithmetic. It replaces an equality by two weak inequalities and considers two strict alternatives for its negation. Fourier--Motzkin elimination removes a variable by multiplying inequalities in which its coefficients have opposite signs by positive numbers and adding them so that the resulting coefficient is zero. The result is strict if at least one summand is strict. A false constant inequality such as $0>0$ yields a contradiction in each branch. For the \texttt{euf} rule, \texttt{proof-euf.py} checks inconsistency of linear equalities and disequalities by exact Gaussian elimination.
+
+\paragraph{Deriving the empty clause.}
+In a RUP step \texttt{proof-rup.cpp} temporarily sets every literal of the proposed clause to false. If all but one literal of a justified clause are false, the last must be true. A contradiction obtained by propagating these assignments proves that the proposed clause follows. Instructions to delete clauses may be ignored, retaining proven consequences. The last step requires the empty clause, so the contradiction follows without temporary assumptions. This verifies the inconsistency of the original formula. The reduction from the game to the formulas and the completeness of the case splits were justified above.
+
+\paragraph{Reproduction.}
+The checks require Python 3.10 or later with \texttt{assert} enabled and a \texttt{c++} compiler supporting C++17. From the \texttt{supplement/} directory of the repository, run
+\begin{verbatim}
+python3 -B experiments/negative1215/all_five.py --jobs 3
+\end{verbatim}
+On success the final line reads
+\begin{verbatim}
+PASS 103 certificates, 13345858 RUP clauses
+\end{verbatim}
+Using \texttt{--list} in place of \texttt{--jobs 3} lists the formulas and proof traces without replaying the derivations. The Z3 solver was used to find the certificates. The programs listed above suffice to replay them.

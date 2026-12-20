@@ -1,0 +1,92 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{Libertinus Serif}}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=23mm]{geometry}
+\usepackage[unicode,hidelinks,bookmarksdepth=2]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\hypersetup{pdflang={en-US},pdftitle={A Pure Equilibrium for Five Players on Three Resources with Three Identical Weight Vectors},pdfauthor={Vibemathing}}
+\newtheorem*{theorem}{Proposition}
+\title{A Pure Equilibrium for Five Players on Three Resources\\with Three Identical Weight Vectors}
+\author{Vibemathing}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+
+\begin{theorem}
+Five players independently choose one resource each from $\{A,B,C\}$. Resource $j$ has reward $r_j>0$, and player $i$ has weight $w_{ij}>0$ on it. If $i$ chooses $j$, the payoff is $r_jw_{ij}/L_j$, where $L_j$ is the sum of the weights of all players choosing $j$. If any three players have identical vectors of all three weights, then a pure Nash equilibrium exists for any two remaining rows and any positive rewards. Ties are allowed at equilibrium.
+\end{theorem}
+
+The proof uses a finite certificate of inconsistency for a system of linear comparisons over the reals with Boolean connectives. We first show why every counterexample would satisfy the exact system being checked.
+
+\section*{Profiles and deviations covered by the system}
+
+Dividing each column of weights by the common weight of the three identical players in that column preserves all payoffs in every profile. Write the local weights of the three types as $z_j=(1,P_j,Q_j)^T$, numbering the types $0,1,2$, respectively. Order the resources by nonincreasing reward and divide all rewards by the largest one. The reciprocal normalized rewards satisfy $1=t_A\le t_B\le t_C$. For each resource put
+\[
+ X^j_{dh}=t_j\frac{z_{jh}}{z_{jd}},\qquad d,h\in\{0,1,2\}.
+\]
+The six off-diagonal entries are positive and the three diagonal entries all equal $t_j$. The linear system has seven real variables per resource.
+
+Up to permutations of players of type~0, a profile is specified by three integers $n_A+n_B+n_C=3$, $n_j\ge0$, and the resources $p,q$ chosen by the other two players. This gives $\binom{5}{2}3^2=90$ configurations. Put $c_j=(n_j,\mathbf1_{p=j},\mathbf1_{q=j})^T$ and let $e_d$ denote the coordinate vector of type $d$. For $c_{jd}>0$, a move $j\to k$, $k\ne j$, is strictly profitable exactly when
+\begin{equation}\label{move}
+ e_d^T X^j c_j > e_d^T X^k(c_k+e_d).
+\end{equation}
+The two sides are reciprocal payoffs. If $k$ is empty the right-hand side is $t_k$. The term $e_d$ accounts for the full weight of the entrant. For each of the 90 configurations the system includes the disjunction of all its comparisons~\eqref{move}. For matrices arising from a game, the conjunction of these disjunctions is equivalent to the absence of a pure equilibrium allowing ties. Every profile then has a strictly profitable deviation, and permuting identical players preserves all the comparisons.
+
+\section*{Validity of the relaxation for matrices arising from a game}
+
+Omit the resource index and put $z^{-1}=(1,1/P,1/Q)^T$ and $B(a,b)=a^TXb$. For actual weights we have
+\begin{equation}\label{factor}
+ B(a,b)=t(a^Tz^{-1})(z^Tb),\qquad
+ t B(a,b)=B(a,e_0)B(e_0,b).
+\end{equation}
+In the system each $B(a,b)$ is a linear form with integer coefficients. We list the families of constraints in the verified input.
+\begin{enumerate}
+\item Take the three differences $a=e_h-e_d$ with $d<h$. The quantities $B(a,e_0)$ and $B(e_0,a)$ have opposite weak signs, since reciprocation reverses the order of positive numbers. For all nine pairs of differences use the product rule from~\eqref{factor}. If $B(a,e_0)\ge0$ and $B(e_0,b)\ge0$ have the same truth value, impose $B(a,b)\ge0$, and otherwise impose $B(a,b)\le0$. When a factor is zero, both weak bounds hold.
+
+\item Let $F$ consist of the vectors in $\{-1,0,1\}^3$ containing both signs whose first nonzero coordinate is negative. There are six such vectors. For all $a,b\in F$ use the same product rule and the equivalence
+\[
+ B(a,b)=0\ \Longleftrightarrow\
+ B(a,e_0)=0\ \text{or}\ B(e_0,b)=0.
+\]
+For $a\in F$ and every $h$, the sign of $B(a,e_h)$ agrees with that of $B(a,e_0)$, and the sign of $B(e_h,a)$ agrees with that of $B(e_0,a)$, including zero. This follows by multiplication by $z_h>0$ and $1/z_h>0$, respectively. The input also includes the resulting implications for weak inequalities.
+
+\item For $d<h$ put $y=z_h/z_d$. Then $X_{dh}=ty$ and $X_{hd}=t/y$. For all positive integers $a,b$ we have
+\[
+ b^2X_{dh}+a^2X_{hd}-2ab\,t=t(by-a)^2/y\ge0.
+\]
+This bound is applied to thresholds $a/b$ in $\{2^s:-4\le s\le4,\ s\in\mathbb Z\}$ and $\{3,1/3,3/2,2/3\}$, with some bounds repeated. For each dyadic threshold the three forms $bX_{ih}-aX_{id}$, $i=0,1,2$, have the same weak sign because their numerators all equal $t(bz_h-az_d)$ and their denominators are positive. For adjacent dyadic thresholds $a/b<c/d'$ with $a/b<y<c/d'$, the system requires
+\[
+ bd' X_{dh}+ac X_{hd}-(ad'+bc)t
+ =t(by-a)(d'y-c)/y\le0 .
+\]
+Otherwise the linear alternative $bX_{dh}\le at$ or $d'X_{dh}\ge ct$ suffices. Thus the grid of thresholds preserves all positive real ratios, including endpoints.
+\end{enumerate}
+
+Any game without an equilibrium would therefore satisfy all $1023$ input assertions, comprising $24$ positivity and normalization conditions, $303$ algebraic conditions per resource and $90$ disjunctions of deviations. This implication suffices, since inconsistency of the system excludes every such counterexample.
+
+\section*{Certificate and reproduction}
+
+From these $1023$ assertions the stored trace derives the empty clause. The checker translates the input assertions into Boolean definitions, verifies the arithmetic lemmas by exact Fourier--Motzkin elimination and rational Gaussian elimination, and then checks the inferences by reverse unit propagation (RUP). In a RUP check, negating the proposed clause must lead to a conflict by successive application of unit clauses. The checker verified $24\,021$ distinct theory lemmas. The $85\,993$ RUP steps include the final step with the empty clause. The proposition thus follows from~\eqref{move} and~\eqref{factor} together with the finite arithmetic check.
+
+Reproduction requires Python~3.10 or later and a C++17 compiler. From the \texttt{supplement/} directory of the repository, run the commands below. The first Python command replays the proof. The second checks that five deliberately corrupted variants are rejected.
+\begin{verbatim}
+cd problems/three-resource-sharing/experiments/rank-extension
+python3 -B proof-replay.py
+python3 -B proof-controls.py
+\end{verbatim}
+The expected output of the first check includes \texttt{PASS} and \texttt{certified empty clause}.
+
+The file \texttt{anon-graph-smt/secant-all.smt2} contains the input system and \texttt{proof-trace.smt2.gz} the compressed trace. Their SHA-256 checksums, in the same order, are
+{\small\begin{verbatim}
+b4883edd9d1da1921faf2d808ac1ea23e09cfa061db1bebd3bca9eb0d2ce6c3e
+1e76baef367b271fd12b42e9bae25a5feec338a641a9f2cd9e33156610af15b4
+\end{verbatim}}
+The checks need no solver or network access. Compare the output with \texttt{proof-result.json}. Equality of the three rows is used to reduce the game to 90 configurations and three local types. The case of five arbitrary rows and the question for an arbitrary number of players lie outside this proposition.
+
+\end{document}

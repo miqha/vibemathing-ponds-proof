@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.aux
+*.out
+*.toc
+*.xdv
+*.synctex.gz
+/en/*.log
+/ru/*.log
+/*/details/*.log
+/supplement/cases.txt
+/supplement/output/section22/backgrounds/semantic_audit.json
+/supplement/output/section22/backgrounds/root_proof_audit.json
+/supplement/output/section21/audit_general/core_proof_audit.json
