@@ -2,6 +2,14 @@
 
 # Replaying the computational proofs
 
+## Five-player threshold with four or more resources
+
+[New paper](../en/Sukhorukov-threshold.pdf) · [Separate guide](threshold/README.md) · [Expected output](threshold/expected.txt)
+
+From `supplement/`, run `python3 -B threshold/run.py` with Python 3.10+ and its standard library. The runner checks the 38,913 leaves of the tree and three five-player examples. The full suite below also runs this check.
+
+## Earlier paper on three resources
+
 The [short paper](../en/Sukhorukov-short.pdf) explains why a counterexample for five players would satisfy one of the tested systems of inequalities. Each certificate records a derivation of a contradiction. The verifiers reconstruct the inputs and replay those derivations with exact arithmetic. Z3 was used during the search. No solver, network access or third-party Python packages are needed for replay.
 
 ## Quick start

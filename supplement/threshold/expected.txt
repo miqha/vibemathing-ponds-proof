@@ -1,0 +1,19 @@
+>>> check.py
+profiles 75 moves 536 values 91
+PASS Counter({'split': 38912, 'forced': 34428, 'stable': 24155, 'triangles': 8569, 'order': 4711, 'ratios': 1478})
+used 13 [18, 22, 23, 82, 87, 128, 143, 155, 158, 173, 175, 182, 191]
+>>> replay.py
+profile counts {1: 1, 2: 14, 3: 36, 4: 24} move counts {1: 4, 2: 100, 3: 288, 4: 144}
+initial 158 implications {'complement': 975, 'weight': 5832}
+product tests 192 ratio tests 3
+independent verified nodes {'split': 38912, 'forced': 34428, 'stable': 24155, 'ratios': 1478, 'order': 4711, 'triangles': 8569}
+leaves 38913 all events consumed
+>>> examples.py
+square profiles 1024 moves 15360 minimum 100/101 at ACBDA
+I profiles 1024 moves 15360 minimum 5/1826 at ACBDA
+II profiles 1024 moves 15360 minimum 1/4 at CBDAB
+0 < e <= 1/200 profiles 1024 certified moves 7668 minimum per profile 1
+>>> extract.py
+Trace length 224505 counters {'split': 38912, 'forced': 34428, 'stable': 24155, 'ratios': 1478, 'order': 4711, 'triangles': 8569}
+Recorded and reconstructed trees match byte for byte.
+PASS threshold

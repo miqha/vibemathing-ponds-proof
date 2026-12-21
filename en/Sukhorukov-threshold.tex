@@ -1,0 +1,282 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{Libertinus Serif}}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=23mm]{geometry}
+\usepackage[unicode,hidelinks,bookmarksdepth=2]{hyperref}
+\hypersetup{pdflang={en-US},pdftitle={The Five-Player Threshold in the Discrete Ponds Dilemma with Four or More Resources},pdfauthor={Mikhail Sukhorukov}}
+\setcounter{tocdepth}{1}
+\setlength{\parskip}{0pt}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{\vspace{-1.3em}\Large The Five-Player Threshold in the Discrete Ponds Dilemma\\with Four or More Resources}
+\author{Mikhail Sukhorukov}
+\date{December 21, 2026}
+\newcommand{\prof}[1]{\mathrm{#1}}
+\newcommand{\supp}{\href{https://github.com/miqha/vibemathing-ponds-proof/tree/main/supplement/threshold}{\texttt{supplement/threshold}}}
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+Each player chooses one of the resources available to everyone and receives a share of its reward proportional to that player's weight on it. With at most four players, a pure Nash equilibrium exists for any number of resources. We prove the four-player case by a finite computer-assisted argument. For five players we give a family of games with no equilibrium and verify it by hand. The construction extends to every number of players from five onward and every number of resources from four onward.
+\end{abstract}
+\begingroup
+\makeatletter
+\renewcommand*\l@subsection[2]{\@dottedtocline{2}{1.8em}{2.4em}{#1}{#2}}
+\renewcommand*\l@section[2]{\addvspace{.16em}\@dottedtocline{1}{0em}{1.8em}{#1}{#2}}
+\makeatother
+\small\tableofcontents
+\endgroup
+\section{Model and sharp threshold}\label{model}
+Each of $n\ge1$ players chooses one of $m\ge1$ resources. Choices are simultaneous. The reward $r_j$ of resource $j$ and the weight $w_{ij}$ of player $i$ on it are arbitrary positive real numbers. Every resource is available to every player. There are no background loads. The load of resource $j$ and the payoff to player $i$ on it at profile $s$ are
+\[
+ L_j(s)=\sum_{h:s_h=j}w_{hj},\qquad u_i(s)=\frac{r_jw_{ij}}{L_j(s)}\quad (j=s_i).
+\]
+A profile $s$ is a \emph{pure Nash equilibrium} if no player gains by switching resources alone. Ties are allowed. For every $i$ and every $k\ne s_i$ we require
+\begin{equation}\label{nash}
+ u_i(s)\ \ge\ u_i(s^{i\to k})=\frac{r_kw_{ik}}{L_k(s)+w_{ik}}.
+\end{equation}
+The denominator includes the entrant's own weight. An entrant to an empty resource takes the full reward.
+\begin{theorem}\label{lower}
+If $1\le n\le4$ and $m\ge1$, every such game has a pure Nash equilibrium.
+\end{theorem}
+\begin{theorem}\label{upper}
+For every $n\ge5$ and $m\ge4$ there is such a game with positive integer rewards and weights and no pure Nash equilibrium.
+\end{theorem}
+Thus for each fixed $m\ge4$ the smallest possible counterexample has five players. For $m=3$ our earlier paper~\cite[Sections 2 and 3]{prior} proves existence for $n=4,5$. The case $m=3$, $n\ge6$ remains open in this work.
+
+\newpage
+\section{Why four players and four resources suffice}\label{red}
+\subsection{Changing the size of the game}
+Suppose for now that Theorem~\ref{lower} holds for $n=m=4$. Keep four players and vary the number of resources.
+
+If $m>4$, keep four resources with the largest rewards and take an equilibrium of the reduced game. If one of the four is empty, every player already earns at least its reward. If all four are occupied, each player is alone and gets the entire reward. In either case no discarded resource offers more.
+
+If $m<4$, choose an original resource $A$. Add $4-m$ resources, giving them unit weights and rewards strictly below
+\[
+ d=\min_i\frac{r_A w_{iA}}{\sum_h w_{hA}}>0 .
+\]
+Every player can secure at least $d$ by choosing $A$. The new resources are empty at any equilibrium of the enlarged game, so that profile works in the original game.
+
+Finally, for $n<4$ add $4-n$ players, each with weight $1/\ell$ on every resource, for $\ell=1,2,\ldots$. Choose an equilibrium for each $\ell$. Since there are finitely many profiles, the original players make the same choices along an infinite subsequence. Their own weights bound the denominators in~\eqref{nash} away from zero. As $\ell\to\infty$ the added loads vanish and the weak inequalities persist.
+
+\subsection{Which moves matter in the four-by-four game}
+Suppose there is no equilibrium for $n=m=4$. Choose one strictly profitable move at each of the $4^4=256$ profiles. By continuity they all remain profitable in a common open neighborhood of the parameters. Within it make the weights distinct in each column. Then adjust the rewards slightly to make them distinct and to exclude ties for all unilateral moves. With the weights fixed, each excluded equality defines a proper hyperplane in reward space. Finitely many such hyperplanes cannot cover an open ball.
+
+Relabel resources and players so that $r_A>r_B>r_C>r_D$ and $w_{0A}>w_{1A}>w_{2A}>w_{3A}$. If an empty resource pays more than the reward of an occupied one, anyone on the latter can gain. This leaves profiles occupying the first $q$ resources. Among empty destinations only the best matters. A player alone on a resource cannot gain by moving to one with a lower reward.
+\begin{center}
+\begin{tabular}{lrrrr|r}
+Occupied & $A$ & $AB$ & $ABC$ & $ABCD$ & Total\\ \hline
+Profiles & 1 & 14 & 36 & 24 & 75\\
+Retained moves & 4 & 100 & 288 & 144 & 536
+\end{tabular}
+\end{center}
+
+At $q=2$, six profiles with two pairs give eight moves each. In the eight profiles with a triple, each member of the triple has two destinations and the singleton has one in just four profiles. This gives $6\cdot8+8\cdot6+4=100$. At $q=3$ one pair and two singletons give $3\binom42\,2!=36$ profiles. The pair has six moves. Together the singletons have three, two or one according as the pair occupies $A$, $B$ or $C$. This gives $36(6+2)=288$.
+
+\emph{Why the reward of $D$ suffices.} When $D$ is occupied, every player is alone. No one gains by moving to an occupied $D$. Entering an empty $D$ pays $r_D$ regardless of weight.
+
+\newpage
+\section{Four players. Comparing payoffs}\label{rules}
+For $j\in\{A,B,C\}$ write the payoff of player $i$ facing a set $T$ of opponents as
+\[
+ f_j(i,T)=\frac{r_j w_{ij}}{w_{ij}+\sum_{h\in T}w_{hj}},\qquad i\notin T,
+ \qquad p^j_{ih}=f_j(i,\{h\}) .
+\]
+We need just 91 expressions. They are the four rewards, the three half-rewards for $A,B,C$, and \mbox{$3\cdot4\cdot(2^3-1)=84$} payoffs against nonempty sets. Each of the 536 possible improvements is a strict comparison of two expressions. We first derive implications between comparisons.
+
+\subsection{Weight order and complementary shares}
+Each additional opponent strictly reduces a player's payoff. Take $i\ne h$ and let $T$ exclude $i,h$. Under the conditions shown, each inequality below is individually equivalent to $w_{ij}>w_{hj}$.
+\begin{align*}
+ p^j_{ih}&>r_j/2,\qquad r_j/2>p^j_{hi},\\
+ f_j(i,T\cup\{h\})&>f_j(h,T\cup\{i\}),\\
+ f_j(i,T)&>f_j(h,T) && (T\ne\varnothing),\\
+ f_j(k,(T\setminus\{k\})\cup\{h\})&>f_j(k,(T\setminus\{k\})\cup\{i\}) && (k\in T).
+\end{align*}
+In a pair the heavier player earns more than half. The second line has a common denominator. The third uses strict increase of $x/(x+t)$ in $x$ for $t>0$. The last compares denominators at a fixed numerator.
+
+Also, let $a+x=r_j$, $b+y=r_k$ and $r_k\ge r_j$. If $a>b$, then $y>x$ since $y-x=(r_k-r_j)+(a-b)$. We split rewards into the two payoffs of a pair or two equal halves.
+
+\subsection{Two tests for impossible orders}
+\paragraph{Products.} For three distinct players $i,h,k$ we have
+\[
+ p^j_{ih}p^j_{hk}p^j_{ki}=p^j_{hi}p^j_{kh}p^j_{ik}.
+\]
+Pairwise payoff ratios equal weight ratios, whose product around the cycle is one. Multiply two identities on distinct resources from $A,B,C$. A bijection matching each of the six left factors to a strictly smaller right factor contradicts equality. Allowing both orientations gives $\binom32\bigl(2\binom43\bigr)^2=192$ tests.
+
+\paragraph{Ratios.} Set $x_j=p^j_{01}$, $y_j=p^j_{10}$, $X_j(T)=f_j(0,T)$, $Y_j(T)=f_j(1,T)$ for $\varnothing\ne T\subseteq\{2,3\}$. Facing the same opponents reduces the heavier player's relative advantage compared with a head-to-head pair. If $w_{0j}>w_{1j}$ and $t=\sum_{h\in T}w_{hj}$, then
+\[
+ 1<\frac{X_j(T)}{Y_j(T)}
+ =\frac{w_{0j}}{w_{1j}}\frac{w_{1j}+t}{w_{0j}+t}<\frac{x_j}{y_j}.
+\]
+With $V=\{2,3\}$ and any nonempty $U\subseteq V$, the following four inequalities are incompatible
+\[
+ X_B(U)>x_A,\quad y_A>Y_B(U),\quad X_A(V)>x_B,\quad y_B>Y_A(V).
+\]
+The first two give $X_B(U)/Y_B(U)>x_A/y_A>1$, hence $w_{0B}>w_{1B}$. Together the four comparisons yield the contradiction
+\[
+ \frac{x_A}{y_A}<\frac{X_B(U)}{Y_B(U)}<\frac{x_B}{y_B}<
+ \frac{X_A(V)}{Y_A(V)}<\frac{x_A}{y_A}.
+\]
+
+\newpage
+\section{Exhaustion of cases and proof of Theorem~\ref{lower}}\label{tree}
+\subsection{What a branch asserts}
+Make one list of potential strict improvements for each of the 75 profiles. In a game without equilibrium \emph{every} list must contain at least one true comparison. For example, the profile $A A A A$ requires
+\[
+ \bigvee_{i=0}^3 \bigl(r_B>f_A(i,\{0,1,2,3\}\setminus\{i\})\bigr).
+\]
+Player 3 earns the least here. If $r_B$ falls below even that payoff, all four players are stable. In other profiles comparisons can involve different columns, so the improvements selected across lists must be mutually consistent.
+
+Each node stores strict comparisons necessary for any counterexample on that branch. Start with the orders of rewards, their halves and weights on $A$, the inequalities $r_j>r_j/2$ and the decrease of payoff on adding an opponent. Close under transitivity and the rules of Section~\ref{rules}.1. On adding $a>b$, every expression in $\{a\}\cup\{u:u>a\}$ exceeds every expression in $\{b\}\cup\{v:b>v\}$. Process the new consequences in the same way.
+
+\begin{enumerate}
+\item A cycle in the strict order closes the branch. Set aside any list with a known true comparison. In the remaining lists strike out comparisons whose reverses have been proved.
+\item An empty list means the corresponding profile is an equilibrium. Close this branch. If a list has just one option left, add that comparison as forced and repeat.
+\item If lists remain, choose one undecided comparison $a>b$ in them and explore both $a>b$ and $b>a$. These are payoffs before and after a genuine move. The perturbation in Section~\ref{red}.2 excludes a tie here. Arbitrary expressions need not be distinct.
+\item Once all lists are set aside, require a contradiction from Section~\ref{rules}.2. If both tests fail, the program reports an open branch and the proof is incomplete.
+\end{enumerate}
+
+\subsection{Result of the exact check}
+Every step to a child settles at least one new comparison, so the tree is finite. Appendix~\ref{audit} gives the code and data. There are $38\,912$ binary splits and $34\,428$ forced steps. The table accounts for all $38\,913$ leaves.
+\begin{center}
+\begin{tabular}{lrrrr}
+Reason for closure & Equilibrium & Cycle & Products & Ratios\\\hline
+Number of leaves & $24\,155$ & $4\,711$ & $8\,569$ & $1\,478$
+\end{tabular}
+\end{center}
+The program \texttt{check.py} builds the tree. A second program, \texttt{replay.py}, reads the recorded tree without importing the first program. It reconstructs the move lists, checks initial comparisons and implications by clearing positive denominators, and verifies the products and the three ratio tests. It requires both children of every split, checks a supporting list for every forced move and checks the reason for closing each leaf.
+
+A perturbed game without equilibrium would reach a leaf. It would satisfy every forced comparison and survive on one side of each split. All four types of leaves exclude such a game. This proves the case $n=m=4$ and, by Section~\ref{red}.1, all of Theorem~\ref{lower}.\hfill$\square$
+
+\newpage
+\section{Five players. A square with a diagonal}\label{square}
+The labels $A,B,C,D$ now carry no ordering of rewards. Take $0<e\le1/200$. Each player has two weights larger than $e$, called primary weights. An edge joins the two corresponding resources. Every other action is still available.
+\begin{center}
+\begin{minipage}{.48\linewidth}\centering
+$\begin{array}{c|rrrr}
+   & A & B & C & D\\ \hline
+r   &1000&1200&809&1020\\ \hline
+x   &40&e&100&e\\
+y   &e&11&1&e\\
+z   &e&60&e&300\\
+v   &9&e&e&1\\
+h   &10&10&e&e
+\end{array}$
+\end{minipage}\hspace{.03\linewidth}
+\begin{minipage}{.34\linewidth}\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(122,103)
+\linethickness{0.6pt}
+\put(23,16){\line(1,0){72}}\put(23,88){\line(1,0){72}}
+\put(23,16){\line(0,1){72}}\put(95,16){\line(0,1){72}}
+\put(23,88){\line(1,-1){72}}
+\put(23,88){\circle*{3}}\put(95,88){\circle*{3}}
+\put(23,16){\circle*{3}}\put(95,16){\circle*{3}}
+\put(13,93){\makebox(0,0){$A$}}\put(105,93){\makebox(0,0){$C$}}
+\put(13,10){\makebox(0,0){$D$}}\put(105,10){\makebox(0,0){$B$}}
+\put(59,97){\makebox(0,0){$x$}}\put(104,52){\makebox(0,0){$y$}}
+\put(59,7){\makebox(0,0){$z$}}\put(14,52){\makebox(0,0){$v$}}
+\put(65,59){\makebox(0,0){$h$}}
+\end{picture}
+\end{minipage}
+\end{center}
+In a putative equilibrium, fix the choice of $h$ and trace the forced choices of the other four players. With $h$ on $A$ there is just one candidate and it makes $B$ better for $h$. With $h$ on $B$ all four choices change, making $A$ better for $h$. We will also check the actions with small weights.
+
+\begin{lemma}\label{family}For every $0<e\le1/200$ this game has no pure equilibrium.\end{lemma}
+\begin{proof}
+Suppose there is an equilibrium. Someone on $B$ has primary weight, or $h$ could earn at least $12000/(10+2e)>1020$ there, more than any other reward. A weight of $e$ on $B$ now pays at most $1200e\le6$. Either $z$ or $v$ is on $D$, or $v$ could earn at least $1020/(1+3e)>1000$ there and at most 6 on $B$. Thus a weight of $e$ on $D$ also pays at most 6. At least one of $x,v,h$ is on $A$, or $x$ could earn at least $40000/(40+2e)>809$ there, beating every alternative. Thus a weight of $e$ on $A$ pays at most $1000e/9<1$.
+
+By choosing $C,B,D,A,B$, respectively, players $x,y,z,v,h$ can guarantee at least the following payoffs even against all others
+\[
+ \frac{80900}{101+3e},\qquad \frac{13200}{81+2e},\qquad
+ \frac{306000}{301+3e},\qquad \frac{9000}{59+2e},\qquad \frac{12000}{81+2e}.
+\]
+All five bounds exceed 100. Hence nobody chooses weight $e$ outside $C$. Player $z$ also rules out $C$, since $D$ guarantees more than 809. Write profiles in the order $x,y,z,v,h$.
+
+\emph{Suppose $h$ is on $A$.} Player $x$ chooses $C$, which pays at least $80900/(101+3e)>800$, while $A$ pays at most 800. Then $y$ chooses $B$ since $13200/71>809/101$. Now $z$ chooses $D$ since $306000/301>72000/71$. Player $v$ chooses $A$, where $9000/19$ exceeds the upper bounds $809e/100$ and $1020/301$ on the alternatives. This gives $\prof{CBDAA}$. Player $h$ gains by moving to $B$ since $12000/21>10000/19$.
+
+\emph{Suppose $h$ is on $B$.} Player $x$ chooses $A$ since $40000/49>809$. Only $v$ with weight $e$ can compete with $y$ on $C$, so $y$ chooses $C$ since $809/(1+e)>13200/21$. Then $z$ chooses $B$, where $72000/70>1020$, and $v$ takes the full reward 1020 on $D$. At $\prof{ACBDB}$ player $h$ gains by moving to $A$ since $10000/50>12000/70$.
+
+\emph{Suppose $h$ is on $C$.} Again $x$ chooses $A$. Sharing $C$ with $y$ would give $h$ at most $809e<100$. Hence $y$ is on $B$ and $z$ again on $D$. Player $v$ prefers $A$ to $D$ since $9000/49>1020/301$. But from $A$ player $v$ would move to split $C$ equally with $h$ since $809/2>9000/49$. If $v$ is on $C$, then $h$ would switch to $B$ since $12000/21>809/2$. We already ruled out $D$ for $h$.
+\end{proof}
+
+\newpage
+\section{Building counterexamples of all larger sizes}\label{extension}
+\subsection{An explicit construction and proof of Theorem~\ref{upper}}
+Take $e=1/1000$ in Lemma~\ref{family} and multiply all weights by 1000. Shares stay the same and all parameters become integers. The largest reward is $R=1200$ and the largest column sum of weights is $Q=301\,003$. Each payoff has an integer numerator and an integer denominator between 1 and $Q$. Hence any positive gain is at least $g=1/Q^2$. Indeed, on subtracting two such fractions over the product of their denominators, a positive numerator is at least one.
+
+\paragraph{Adding players.} If $k=n-5>0$, give each of the $k$ new players weight $g/(2Rk)$ on each of the four resources. Fix any profile and temporarily remove the new players. By Lemma~\ref{family} one of the original five has a profitable move with gain at least $g$. Restore the new players to their places. The mover's current payoff cannot increase. Let $w$ be the mover's weight at the destination, $L\ge w\ge1$ its load after entry without new players, and $\delta\le g/(2R)$ the added load there. The loss in the payoff after entry is at most $g/2$ since
+\[
+ \frac{r_jw}{L}-\frac{r_jw}{L+\delta}
+ =\frac{r_jw}{L}\,\frac{\delta}{L+\delta}
+ \le R\delta\le g/2 .
+\]
+The move remains strictly profitable whatever the new players do. For $n=5$ we go straight to the next step.
+
+\paragraph{Adding resources.} Using all $n$ rows, compute $d=\min_i r_A w_{iA}/\sum_{h=1}^n w_{hA}$. Give each of the $m-4$ new resources reward $d/2$ and unit weights. Anyone on a new resource gains by switching to $A$. If all new resources are empty, we already have a profitable move among the first four. Finally clear denominators in the rewards with one common multiplier and in the weights separately for each column. All payoffs scale by the same positive factor. This proves Theorem~\ref{upper}.\hfill$\square$
+
+\subsection{Two small integer examples}
+Here are two more games, with rows $r,x,y,z,v,h$ and columns $A,B,C,D$. Their verification is independent of the proof of Theorem~\ref{upper}.
+\[
+\mathrm{I}\quad
+\begin{array}{rrrr}
+47&58&35&43\\ \hline
+15&1&76&1\\ 1&10&7&1\\ 1&26&1&76\\ 5&1&1&2\\ 7&9&1&1
+\end{array}
+\qquad\qquad
+\mathrm{II}\quad
+\begin{array}{rrrr}
+63&80&47&60\\ \hline
+33&1&99&1\\ 1&18&10&1\\ 1&49&1&99\\ 11&1&1&2\\ 16&16&1&1
+\end{array}
+\]
+Compute all five payoffs for each of the $4^5$ profiles. Changing one letter gives exactly $5\cdot3=15$ possible moves. Take the largest difference between the mover's new and old payoffs, then minimize over profiles. Exact enumeration in Appendix~\ref{audit} gives
+\[
+ \min_s\ \max_{i,\,j\ne s_i}\bigl(u_i(s^{i\to j})-u_i(s)\bigr)
+ =
+ \begin{cases}
+ 5/1826 & (\mathrm{I},\ \prof{ACBDA}),\\
+ 1/4 & (\mathrm{II},\ \prof{CBDAB}).
+ \end{cases}
+\]
+The displayed profiles attain the minima. In the first, $x$ moves from $A$ to $C$ and gains $35\cdot76/83-47\cdot15/22=5/1826$. In the second, $x$ moves from $C$ to $A$ and gains $63\cdot33/44-47=1/4$. Both minima are positive, ruling out equilibrium in either game.
+
+\newpage
+\section{Relation to earlier work}\label{history}
+In project games Bilò, Gourvès and Monnot~\cite[Propositions 1 and 2]{bgm} established existence for two and three players even with individual menus. A single player need only choose a largest reward. Gusev et al.~\cite[Theorem 3 and Section 4]{gnrs} proved existence for two resources and conjectured existence and the finite improvement property in general. Lemma~\ref{family} refutes both conjectures. In a finite game without equilibrium a strict improvement is possible from every profile, so improvements can continue indefinitely.
+
+The HSE seminar program for September 1, 2026 lists a talk by Yakov Zhukov~\cite{zhukov} announcing nonexistence with four resources. It gives neither the number of players nor the parameters, so the announcement alone does not permit a comparison. Our earlier paper~\cite[Section 4]{prior} gives a six-player example. Here we establish the sharp threshold. We make no priority claim.
+
+\appendix
+\section{Reproducing the checks and attribution}\label{audit}
+In the paper's repository run the following commands in \supp{} with Python 3.10 or later. Only the standard library is needed.
+\begin{verbatim}
+python3 -B check.py
+python3 -B replay.py
+python3 -B examples.py
+\end{verbatim}
+The program \texttt{examples.py} checks $15\,360$ moves for each of three matrices. At $e=1/1000$ in Lemma~\ref{family} the minimum best gain is $100/101$. A further check covers the whole interval. Multiply the weights by 200 and put $t=200e$. The gain when $i$ moves from $j$ to $k$ has the sign of a polynomial of degree at most two
+\[
+ P(t)=r_kw_{ik}L_j-r_jw_{ij}(L_k+w_{ik})
+ =a(1-t)^2+\tfrac12(a+4b-c)t(1-t)+bt^2,
+\]
+where $a=P(0)$, $b=P(1)$, $c=P(2)$. At 0 and 2 only the polynomial is evaluated. Every profile has a move with $a\ge0$, $a+4b\ge c$, $b>0$, hence profitable for all $0<t\le1$.
+
+\paragraph{Contributions and status.} Mikhail Sukhorukov set the research question and priorities and directed the work. OpenAI language models in Codex searched for examples, developed the proofs, wrote the programs and prepared both language versions. Separate AI sessions reviewed the arguments and computations. \textbf{No human expert has reviewed this work.} There is no end-to-end Lean formalization.
+
+\small
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{9}\raggedright
+\bibitem{bgm} Bilò V., Gourvès L., Monnot J. Project games. \emph{Theoretical Computer Science}. 2023. Vol.~940, Part~A. P.~97--111. \href{https://doi.org/10.1016/j.tcs.2022.10.043}{doi:10.1016/j.tcs.2022.10.043}.
+\bibitem{gnrs} Gusev V., Nesterov A., Reshetov M., Suzdaltsev A. The existence of a pure-strategy Nash equilibrium in a discrete ponds dilemma. \emph{Games and Economic Behavior}. 2024. Vol.~147. P.~38--51. \href{https://doi.org/10.1016/j.geb.2024.06.001}{doi:10.1016/j.geb.2024.06.001}.
+\bibitem{zhukov} Zhukov Y. Four Schools Are Enough: Non-Existence of Pure Nash Equilibrium in the Discrete Ponds Dilemma. Seminar announcement, International Laboratory of Game Theory and Decision Making, HSE University, September~1, 2026. \href{https://game.hse.ru/en/internal_seminar/}{Seminar program}.
+\bibitem{prior} Sukhorukov M. Pure Nash Equilibria under Proportional Sharing of Three and Four Resources. Preprint, December 20, 2026. \href{https://github.com/miqha/vibemathing-ponds-proof/blob/56d8983e8a7dc4a5aa3255279c3cd07eb9ab93ce/en/Sukhorukov-short.pdf}{PDF}.
+\end{thebibliography}
+\end{document}

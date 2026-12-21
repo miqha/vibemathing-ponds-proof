@@ -38,6 +38,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="ponds-") as work:
         root = Path(work) / "supplement"
         shutil.copytree(ROOT, root, ignore=shutil.ignore_patterns("__pycache__",".DS_Store"))
+        run(root, "threshold/run.py")
         run(root, "experiments/short1217/check_four.py", reference="experiments/short1217/check_four.log")
         run(root, "experiments/pivot1216/check_figures.py")
         run(root, "-m", "unittest", "discover", "-s", "experiments", "-v")

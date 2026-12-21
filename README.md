@@ -2,9 +2,11 @@
 
 # Pure Nash equilibria under proportional resource sharing
 
-**Mikhail Sukhorukov** · Research preprints and computational proofs · 20 December 2026
+**Mikhail Sukhorukov** · Research preprints and computational proofs · 21 December 2026
 
-Does every game with three shared resources have a pure Nash equilibrium? **For up to five players, yes.** The short paper treats the four- and five-player cases and gives an explicit six-player counterexample with four resources. For **three resources and six players** the general question remains open in this work.
+**With four or more resources, the smallest counterexample has exactly five players.** Up to four players, a pure Nash equilibrium exists for any number of shared resources. For every number of players from five onward and every number of resources from four onward, some game has no equilibrium. The case of three resources and six or more players remains open in this work.
+
+[New paper (PDF)](en/Sukhorukov-threshold.pdf) · [Explore the moves](en/Sukhorukov-threshold.html) · [Download paper and data](https://raw.githubusercontent.com/miqha/vibemathing-ponds-proof/main/threshold.zip) · [Reproduce the checks](supplement/threshold/README.md)
 
 [Short paper (PDF)](en/Sukhorukov-short.pdf) · [Full paper (PDF)](en/Sukhorukov-Preprint.pdf) · [Companion paper (PDF)](en/Sukhorukov-Notes.pdf) · [Check the proofs](supplement/README.md)
 
@@ -14,6 +16,7 @@ Does every game with three shared resources have a pure Nash equilibrium? **For 
 
 | Material | English | Русский |
 |---|---|---|
+| Five-player threshold, 7 pages | [PDF](en/Sukhorukov-threshold.pdf) · [TeX](en/Sukhorukov-threshold.tex) · [HTML](en/Sukhorukov-threshold.html) | [PDF](ru/Sukhorukov-threshold.pdf) · [TeX](ru/Sukhorukov-threshold.tex) · [HTML](ru/Sukhorukov-threshold.html) |
 | Illustrated introduction, playable example and research timeline | [Overview](en/index.html) | [Обзор](ru/index.html) |
 | Proof dependencies, key ideas and page links | [Proof map](en/Sukhorukov-short.html) | [Схема доказательств](ru/Sukhorukov-short.html) |
 | Short paper, 15 pages | [PDF](en/Sukhorukov-short.pdf) · [TeX](en/Sukhorukov-short.tex) | [PDF](ru/Sukhorukov-short.pdf) · [TeX](ru/Sukhorukov-short.tex) |
@@ -38,6 +41,8 @@ The entering player's own weight appears in the new denominator. In the main que
 
 | Resources | Players | Result and proof |
 |---|---|---|
+| Any | 1–4 | Equilibrium always exists. The four-player proof checks 38,913 leaves of a comparison tree. |
+| 4 or more | 5 or more | Counterexamples exist at every such size. The family and its extension have a proof by hand. |
 | 3 | 1–3 | Existence follows from earlier work on project games. |
 | 3 | 4 | An analytic proof covers arbitrary positive weights and rewards. The full paper also treats individual menus and nonnegative background loads. |
 | 3 | 5 | Existence for full menus and zero background loads. The argument reduces a putative counterexample to finitely many systems of necessary inequalities. The verifier replays 103 certificates of infeasibility. |
@@ -46,15 +51,23 @@ The entering player's own weight appears in the new denominator. In the main que
 
 The full paper also gives bounds on weight dispersion and a neighborhood of each positive rank-one weight matrix for arbitrary resource counts. The companion paper studies repeated rows, the boundary of existence, limiting regimes, and the relation between individual menus and unrestricted access. The supporting proofs include [two populations](en/details/two_populations.md), [one scarce type](en/details/one-scarce-type.md), [a separate five-player certificate](en/details/five-certificate.pdf) and [a quadratic volume bound](en/details/explicit-quadratic-volume.md).
 
-## The four-resource counterexample and priority
+## The earlier six-player example and priority
 
 > I found the four-resource counterexample independently of Yakov Zhukov. At the time I had seen only the announcement that such a counterexample exists. I had not seen Zhukov's construction. I make no claim to scientific priority for this counterexample.
 >
 > — Mikhail Sukhorukov
 
-The [HSE seminar program](https://game.hse.ru/en/internal_seminar/) lists Yakov Zhukov's talk *Four Schools Are Enough: Non-Existence of Pure Nash Equilibrium in the Discrete Ponds Dilemma* on 1 September 2026. We make no assertion about whether the two constructions coincide.
+The [HSE seminar program](https://game.hse.ru/en/internal_seminar/) lists Yakov Zhukov's talk *Four Schools Are Enough: Non-Existence of Pure Nash Equilibrium in the Discrete Ponds Dilemma* on 1 September 2026. We make no assertion about whether the two constructions coincide. The program gives no player count. The new preprint makes no priority claim.
 
 ## Reproducing the results
+
+For the new paper only Python 3.10+ and its standard library are needed. From the repository root run
+
+```sh
+python3 -B supplement/threshold/run.py
+```
+
+The [guide](supplement/threshold/README.md) explains the independent tree replay, three deviation tables and generator. The commands below cover the earlier paper and the complete suite.
 
 The standalone [counterexample checker](supplement/experiments/short1217/check_four.py) needs only Python 3.10+ and its standard library. The complete suite also needs a C++17 compiler available as `c++`. From the repository root, with assertions enabled, run
 
@@ -68,6 +81,7 @@ The first command checks 4,096 profiles and 73,728 deviations. The smallest, ove
 To rebuild the PDFs, run the following in `en/` or `ru/` with Tectonic. Keep the chapter files in the same directory. XeLaTeX with repeated passes also works. The supplied PDFs use Times New Roman. Libertinus Serif is the fallback and may change pagination.
 
 ```sh
+tectonic Sukhorukov-threshold.tex
 tectonic Sukhorukov-short.tex
 tectonic Sukhorukov-Preprint.tex
 tectonic Sukhorukov-Notes.tex
@@ -87,3 +101,5 @@ These are unrefereed preprints. Independent human expert review and end-to-end f
 - V. Gusev, A. Nesterov, M. Reshetov and A. Suzdaltsev, [*The existence of a pure-strategy Nash equilibrium in a discrete ponds dilemma*](https://doi.org/10.1016/j.geb.2024.06.001), Games and Economic Behavior 147 (2024), 38–51.
 
 Suggested citation for the full paper — Mikhail Sukhorukov. *Pure Nash Equilibria under Proportional Resource Sharing*. Preprint, 20 December 2026. [Repository](https://github.com/miqha/vibemathing-ponds-proof). For a specific computation, include the Git commit identifier.
+
+Suggested citation for the new paper — Mikhail Sukhorukov. [*The Five-Player Threshold in the Discrete Ponds Dilemma with Four or More Resources*](en/Sukhorukov-threshold.pdf). Preprint, 21 December 2026.
