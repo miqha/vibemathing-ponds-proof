@@ -9,10 +9,16 @@ product tests 192 ratio tests 3
 independent verified nodes {'split': 38912, 'forced': 34428, 'stable': 24155, 'ratios': 1478, 'order': 4711, 'triangles': 8569}
 leaves 38913 all events consumed
 >>> examples.py
+main profiles 1024 moves 15360 minimum 25/1919 at CBBDA
 square profiles 1024 moves 15360 minimum 100/101 at ACBDA
 I profiles 1024 moves 15360 minimum 5/1826 at ACBDA
 II profiles 1024 moves 15360 minimum 1/4 at CBDAB
 0 < e <= 1/200 profiles 1024 certified moves 7668 minimum per profile 1
+>>> check_moves.py
+main: 1024 profiles, 15360 moves, 0 pure equilibria
+gains: 7501 positive, 358 zero, 7501 negative
+minimum best gain 25/1919 only at CBBDA (z: B -> D)
+PASS main-all.csv and main.csv
 >>> extract.py
 Trace length 224505 counters {'split': 38912, 'forced': 34428, 'stable': 24155, 'ratios': 1478, 'order': 4711, 'triangles': 8569}
 Recorded and reconstructed trees match byte for byte.

@@ -6,12 +6,12 @@ import json
 def construct(n, m):
     if n < 5 or m < 4:
         raise ValueError("Expected n >= 5 players and m >= 4 resources.")
-    rewards = [1000,1200,809,1020]
-    rows = [[40000,1,100000,1], [1,11000,1000,1], [1,60000,1,300000],
-            [9000,1,1,1000], [10000,10000,1,1]]
+    rewards = [4,5,3,4]
+    rows = [[10,1,200,1], [1,8,9,1], [1,30,1,300],
+            [3,1,1,3], [4,7,1,1]]
     R = max(rewards)
     Q = max(map(sum,zip(*rows)))
-    assert (R,Q) == (1200,301003)
+    assert (R,Q) == (5,306)
     k = n-5
     # Multiply all four columns by 2 R k Q^2 to clear the new denominator.
     if k:

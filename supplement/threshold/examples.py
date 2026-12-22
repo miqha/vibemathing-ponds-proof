@@ -23,6 +23,8 @@ def family(t, scale=200):
 
 rewards = (1000,1200,809,1020)
 games = [
+    ("main", (4,5,3,4), ((10,1,200,1), (1,8,9,1), (1,30,1,300),
+                          (3,1,1,3), (4,7,1,1)), Fraction(25,1919), "CBBDA"),
     ("square", rewards, family(1,1000), Fraction(100,101), "ACBDA"),
     ("I", (47,58,35,43), ((15,1,76,1), (1,10,7,1), (1,26,1,76),
                            (5,1,1,2), (7,9,1,1)), Fraction(5,1826), "ACBDA"),
@@ -36,6 +38,14 @@ def profiles():
 def word(s):
     return "".join(sites[j] for j in s)
 
+def compare_csv(name, records):
+    output = base/(name+".csv")
+    data = ("\n".join(records)+"\n").encode("ascii")
+    if sys.argv[1:]:
+        output.write_bytes(data)
+    if output.read_bytes()!=data:
+        raise ValueError(f"{output.name} differs from the exact enumeration")
+
 def table(name, r, w, expected, argmin):
     assert len(w)==5 and all(len(row)==4 for row in (r,*w))
     assert all(type(v) is int and v>0 for row in (r,*w) for v in row)
@@ -45,6 +55,7 @@ def table(name, r, w, expected, argmin):
         return Fraction(r[j]*w[i][j],load)
     u = {s: [payoff(s,i) for i in N] for s in profiles()}
     records = ["profile,player,target,before,after,best_gain"]
+    moves = ["profile,player,source,target,before,after,gain"]
     best = {}
     count = 0
     for s,now in u.items():
@@ -55,6 +66,9 @@ def table(name, r, w, expected, argmin):
                     continue
                 new = u[s[:i]+(k,)+s[i+1:]][i]
                 gains.append((new-now[i],i,k,new))
+                if name=="main":
+                    moves.append(f"{word(s)},{players[i]},{sites[j]},{sites[k]},"
+                                 f"{now[i]},{new},{new-now[i]}")
                 count += 1
         g,i,k,new = max(gains)
         best[word(s)] = g
@@ -62,11 +76,10 @@ def table(name, r, w, expected, argmin):
     assert len(best)==1024 and count==15360
     assert min(best.values())==expected>0
     assert [s for s,g in best.items() if g==expected]==[argmin]
-    output = base/(name+".csv")
-    data = ("\n".join(records)+"\n").encode("ascii")
-    if sys.argv[1:]:
-        output.write_bytes(data)
-    assert output.read_bytes()==data
+    compare_csv(name, records)
+    if name=="main":
+        assert len(moves)==count+1
+        compare_csv("main-all", moves)
     print(name, "profiles", len(best), "moves", count, "minimum", expected, "at", argmin)
 
 def numerator(s,i,k,t):

@@ -2,7 +2,36 @@
 
 # The five-player threshold
 
-These files support the preprint of 21 December 2026 by Mikhail Sukhorukov. Each player chooses one resource from the same finite set. All rewards and all player-resource weights are strictly positive. There are no background loads. The threshold is for **each fixed number of resources at least four**. The case of three resources and six or more players is outside the result.
+These files accompany Mikhail Sukhorukov’s preprint, revised on 22 December 2026. Each player chooses one resource from the same finite set. All rewards and all player-resource weights are strictly positive. There are no background loads. The threshold is for **each fixed number of resources at least four**. The case of three resources and six or more players is outside the result.
+
+## Main counterexample and exhaustive proof
+
+[Section 5.1, proof by hand](../../en/Sukhorukov-threshold.pdf#page=5) · [All 15,360 moves](witnesses/main-all.csv) · [One best move per profile](witnesses/main.csv)
+
+| Player | A | B | C | D |
+|---|---:|---:|---:|---:|
+| **Reward** | **4** | **5** | **3** | **4** |
+| x | 10 | 1 | 200 | 1 |
+| y | 1 | 8 | 9 | 1 |
+| z | 1 | 30 | 1 | 300 |
+| v | 3 | 1 | 1 | 3 |
+| h | 4 | 7 | 1 | 1 |
+
+Section 5.1 proves nonexistence by hand. For a separate computational proof, run this command from the root of the repository or the extracted archive with Python 3.10 or later.
+
+```sh
+python3 -B supplement/threshold/check_moves.py
+```
+
+Each word of length five over A, B, C, D records the choices of x, y, z, v, h in order. The 1,024 words cover all profiles. Replacing one letter by one of the three others gives exactly 15 unilateral moves per word. For a move by player $i$ from $j$ to $k$, [check_moves.py](check_moves.py) compares the old and new payoffs by the sign of
+
+$$
+r_k w_{ik} L_j - r_j w_{ij}(L_k+w_{ik}).
+$$
+
+The omitted denominator $L_j(L_k+w_{ik})$ is positive, including when $k$ is empty. The program checks every row of the full table and verifies that the shorter table gives a maximizing move at each profile. Missing or duplicate moves fail the check. Of all moves, 7,501 increase the payoff, 358 leave it unchanged and 7,501 decrease it. Crucially, **each** profile has a positive maximum. The smallest maximum is $25/1919$, attained only at CBBDA. Player z moves from B to D and gains $400/101-75/19$.
+
+[examples.py](examples.py) independently evaluates the two profiles of each move with rational arithmetic and compares the resulting tables byte for byte with the supplied files. To regenerate the CSV files, run it with `--write`.
 
 ## Run the checks
 
@@ -18,6 +47,7 @@ python3 -B supplement/threshold/run.py
 python3 -B supplement/threshold/check.py
 python3 -B supplement/threshold/replay.py
 python3 -B supplement/threshold/examples.py
+python3 -B supplement/threshold/check_moves.py
 ```
 
 ## Four players, Sections 2–4
@@ -31,7 +61,7 @@ python3 -B supplement/threshold/examples.py
 
 ## Five players and beyond, Sections 5–6
 
-The family in Section 5 has a proof by hand for every real parameter in the stated interval. Section 6.1 extends it to every larger size using a rational lower bound on strict gains. To produce JSON for seven players and six resources, for example, run
+Section 6.1 extends the main example to all $n\ge5$ and $m\ge4$. It uses the largest reward $R=5$ and the largest column sum of weights $Q=306$. Section 5.2 retains the earlier family and its proof by hand for every real parameter in the stated interval. To produce JSON for seven players and six resources, run
 
 ```sh
 python3 -B supplement/threshold/construct.py 7 6
@@ -43,7 +73,8 @@ python3 -B supplement/threshold/construct.py 7 6
 
 | Game | Minimum best gain | Profile | Witnesses |
 |---|---:|---|---|
-| Section 5 at e = 1/1000 | 100/101 | ACBDA | [CSV](witnesses/square.csv) |
+| Section 5.1, main example | 25/1919 | CBBDA | [CSV](witnesses/main.csv) |
+| Section 5.2 at e = 1/1000 | 100/101 | ACBDA | [CSV](witnesses/square.csv) |
 | Section 6.2, I | 5/1826 | ACBDA | [CSV](witnesses/I.csv) |
 | Section 6.2, II | 1/4 | CBDAB | [CSV](witnesses/II.csv) |
 

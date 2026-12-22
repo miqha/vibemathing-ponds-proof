@@ -2,11 +2,15 @@
 
 # Pure Nash equilibria under proportional resource sharing
 
-**Mikhail Sukhorukov** · Research preprints and computational proofs · 21 December 2026
+**Mikhail Sukhorukov** · Research preprints and computational proofs · 22 December 2026
 
 **With four or more resources, the smallest counterexample has exactly five players.** Up to four players, a pure Nash equilibrium exists for any number of shared resources. For every number of players from five onward and every number of resources from four onward, some game has no equilibrium. The case of three resources and six or more players remains open in this work.
 
 [New paper (PDF)](en/Sukhorukov-threshold.pdf) · [Explore the moves](en/Sukhorukov-threshold.html) · [Download paper and data](https://raw.githubusercontent.com/miqha/vibemathing-ponds-proof/main/threshold.zip) · [Reproduce the checks](supplement/threshold/README.md)
+
+**Main counterexample.** In this game with five players and four resources, every weight and reward has one significant digit. [The table and proof by hand](en/Sukhorukov-threshold.pdf#page=5) fit on one page (Section 5.1).
+
+[Appendix A](en/Sukhorukov-threshold.pdf#page=8) gives a separate exhaustive proof. It checks all 15 unilateral moves at each of the 1,024 profiles. [All 15,360 moves](supplement/threshold/witnesses/main-all.csv) · [One best move per profile](supplement/threshold/witnesses/main.csv) · [Verification script](supplement/threshold/check_moves.py)
 
 [Short paper (PDF)](en/Sukhorukov-short.pdf) · [Full paper (PDF)](en/Sukhorukov-Preprint.pdf) · [Companion paper (PDF)](en/Sukhorukov-Notes.pdf) · [Check the proofs](supplement/README.md)
 
@@ -16,7 +20,7 @@
 
 | Material | English | Русский |
 |---|---|---|
-| Five-player threshold, 7 pages | [PDF](en/Sukhorukov-threshold.pdf) · [TeX](en/Sukhorukov-threshold.tex) · [HTML](en/Sukhorukov-threshold.html) | [PDF](ru/Sukhorukov-threshold.pdf) · [TeX](ru/Sukhorukov-threshold.tex) · [HTML](ru/Sukhorukov-threshold.html) |
+| Five-player threshold, 8 pages | [PDF](en/Sukhorukov-threshold.pdf) · [TeX](en/Sukhorukov-threshold.tex) · [HTML](en/Sukhorukov-threshold.html) | [PDF](ru/Sukhorukov-threshold.pdf) · [TeX](ru/Sukhorukov-threshold.tex) · [HTML](ru/Sukhorukov-threshold.html) |
 | Illustrated introduction, playable example and research timeline | [Overview](en/index.html) | [Обзор](ru/index.html) |
 | Proof dependencies, key ideas and page links | [Proof map](en/Sukhorukov-short.html) | [Схема доказательств](ru/Sukhorukov-short.html) |
 | Short paper, 15 pages | [PDF](en/Sukhorukov-short.pdf) · [TeX](en/Sukhorukov-short.tex) | [PDF](ru/Sukhorukov-short.pdf) · [TeX](ru/Sukhorukov-short.tex) |
@@ -42,7 +46,7 @@ The entering player's own weight appears in the new denominator. In the main que
 | Resources | Players | Result and proof |
 |---|---|---|
 | Any | 1–4 | Equilibrium always exists. The four-player proof checks 38,913 leaves of a comparison tree. |
-| 4 or more | 5 or more | Counterexamples exist at every such size. The family and its extension have a proof by hand. |
+| 4 or more | 5 or more | Counterexamples exist at every such size. A proof by hand covers the main example and its extension to all these sizes. |
 | 3 | 1–3 | Existence follows from earlier work on project games. |
 | 3 | 4 | An analytic proof covers arbitrary positive weights and rewards. The full paper also treats individual menus and nonnegative background loads. |
 | 3 | 5 | Existence for full menus and zero background loads. The argument reduces a putative counterexample to finitely many systems of necessary inequalities. The verifier replays 103 certificates of infeasibility. |
@@ -67,7 +71,7 @@ For the new paper only Python 3.10+ and its standard library are needed. From th
 python3 -B supplement/threshold/run.py
 ```
 
-The [guide](supplement/threshold/README.md) explains the independent tree replay, three deviation tables and generator. The commands below cover the earlier paper and the complete suite.
+The [guide](supplement/threshold/README.md) explains the independent tree replay, the four best-move tables, the full list of moves for the main example and the game generator. The commands below cover the earlier paper and the complete suite.
 
 The standalone [counterexample checker](supplement/experiments/short1217/check_four.py) needs only Python 3.10+ and its standard library. The complete suite also needs a C++17 compiler available as `c++`. From the repository root, with assertions enabled, run
 
@@ -102,4 +106,4 @@ These are unrefereed preprints. Independent human expert review and end-to-end f
 
 Suggested citation for the full paper — Mikhail Sukhorukov. *Pure Nash Equilibria under Proportional Resource Sharing*. Preprint, 20 December 2026. [Repository](https://github.com/miqha/vibemathing-ponds-proof). For a specific computation, include the Git commit identifier.
 
-Suggested citation for the new paper — Mikhail Sukhorukov. [*The Five-Player Threshold in the Discrete Ponds Dilemma with Four or More Resources*](en/Sukhorukov-threshold.pdf). Preprint, 21 December 2026.
+Suggested citation for the new paper — Mikhail Sukhorukov. [*The Five-Player Threshold in the Discrete Ponds Dilemma with Four or More Resources*](en/Sukhorukov-threshold.pdf). Preprint, 21 December 2026, revised 22 December 2026.

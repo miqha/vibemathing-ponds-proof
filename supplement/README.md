@@ -6,7 +6,7 @@
 
 [New paper](../en/Sukhorukov-threshold.pdf) · [Separate guide](threshold/README.md) · [Expected output](threshold/expected.txt)
 
-From `supplement/`, run `python3 -B threshold/run.py` with Python 3.10+ and its standard library. The runner checks the 38,913 leaves of the tree and three five-player examples. The full suite below also runs this check.
+From `supplement/`, run `python3 -B threshold/run.py` with Python 3.10+ and its standard library. The runner checks the 38,913 leaves of the tree and four five-player examples. For the main example it verifies [all 15,360 moves](threshold/witnesses/main-all.csv) and confirms that every profile admits a profitable move. The full suite below also runs this check.
 
 ## Earlier paper on three resources
 

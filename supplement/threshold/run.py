@@ -16,6 +16,7 @@ if __name__=="__main__":
     run("check.py")
     run("replay.py")
     run("examples.py")
+    run("check_moves.py")
     with tempfile.TemporaryDirectory() as d:
         run("extract.py",d)
         for file in ("trace.json","objects.json"):

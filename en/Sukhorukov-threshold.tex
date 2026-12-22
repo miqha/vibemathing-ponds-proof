@@ -17,14 +17,14 @@
 \newtheorem{lemma}{Lemma}
 \title{\vspace{-1.3em}\Large The Five-Player Threshold in the Discrete Ponds Dilemma\\with Four or More Resources}
 \author{Mikhail Sukhorukov}
-\date{December 21, 2026}
+\date{December 21, 2026. Revised December 22, 2026}
 \newcommand{\prof}[1]{\mathrm{#1}}
 \newcommand{\supp}{\href{https://github.com/miqha/vibemathing-ponds-proof/tree/main/supplement/threshold}{\texttt{supplement/threshold}}}
 \begin{document}
 \maketitle
 \vspace{-1em}
 \begin{abstract}
-Each player chooses one of the resources available to everyone and receives a share of its reward proportional to that player's weight on it. With at most four players, a pure Nash equilibrium exists for any number of resources. We prove the four-player case by a finite computer-assisted argument. For five players we give a family of games with no equilibrium and verify it by hand. The construction extends to every number of players from five onward and every number of resources from four onward.
+Each player chooses one of the resources available to everyone and receives a share of its reward proportional to that player's weight on it. With at most four players, a pure Nash equilibrium exists for any number of resources. We prove the four-player case by a finite computer-assisted argument. For five players we give a counterexample in which every weight and reward has one significant digit. We prove nonexistence by hand. The construction extends to every number of players from five onward and every number of resources from four onward.
 \end{abstract}
 \begingroup
 \makeatletter
@@ -157,17 +157,18 @@ A perturbed game without equilibrium would reach a leaf. It would satisfy every 
 
 \newpage
 \section{Five players. A square with a diagonal}\label{square}
-The labels $A,B,C,D$ now carry no ordering of rewards. Take $0<e\le1/200$. Each player has two weights larger than $e$, called primary weights. An edge joins the two corresponding resources. Every other action is still available.
+\subsection{The main counterexample. One significant digit}\label{simple}
+The first row gives the rewards $r$, now in no particular order. The next five rows give the weights of players $x,y,z,v,h$. Each edge joins the two resources on which the indicated player has weight greater than one. All four resources remain available to everyone.
 \begin{center}
 \begin{minipage}{.48\linewidth}\centering
 $\begin{array}{c|rrrr}
    & A & B & C & D\\ \hline
-r   &1000&1200&809&1020\\ \hline
-x   &40&e&100&e\\
-y   &e&11&1&e\\
-z   &e&60&e&300\\
-v   &9&e&e&1\\
-h   &10&10&e&e
+r &4&5&3&4\\ \hline
+x &10&1&200&1\\
+y &1&8&9&1\\
+z &1&30&1&300\\
+v &3&1&1&3\\
+h &4&7&1&1
 \end{array}$
 \end{minipage}\hspace{.03\linewidth}
 \begin{minipage}{.34\linewidth}\centering
@@ -187,6 +188,51 @@ h   &10&10&e&e
 \end{picture}
 \end{minipage}
 \end{center}
+\begin{lemma}\label{main}This game has no pure Nash equilibrium.\end{lemma}
+\begin{proof}
+Suppose there is an equilibrium. There are more players than resources, so at least two players share a resource. Someone sharing a resource earns at most $5/2$ and could earn at least 3 on an empty resource. Thus all four resources are occupied. Exactly one holds a pair and each of the others has a single player.
+
+Even against all four opponents, $x$ can earn at least $600/212>2$ on $C$, $z$ at least $1200/306>3$ on $D$, and $v$ at least $12/19>5/8$ on $A$. In equilibrium each earns at least the corresponding bound. In particular, $z$ is not on $C$.
+
+At least one of $y,z,h$ is on $B$, or $z$ could earn at least $150/32>4$ there, more than any other reward. Thus neither $x$ nor $v$ is on $B$, where sharing with any of the three pays at most $5/8$.
+
+\emph{Case 1. Player $z$ is off $B$.} Then $y$ is on $B$, or $z$ could earn $150/37>4$ there. Thus $h$ can secure $35/15=7/3$ on $B$.
+
+If $h$ is also on $B$, the other three players are singletons. Player $x$ is either alone on $A$ or can join $z$ or $v$ there. Either way $A$ offers at least $40/13>3$, so $x$ is not on $C$. This leaves $v$ on $C$, and $y$ gains by switching from $B$ to $C$ since $27/10>40/15$.
+
+Hence $y$ is alone on $B$. Each of $x,z,h$ needs more than 2, while $A,C,D$ each pay at most 4 in total. Hence $v$ belongs to the pair. Consider the possible partners.
+
+If $v$ shares with $z$ on $A$, then $z$ earns 1. On $D$ the same pair gives $v$ only $12/303<5/8$. Sharing with $v$ on $A,C,D$ gives $h$ respectively $16/7$, $3/2$ or 1, all below $7/3$. If $v$ shares with $x$ on $C$, then $v$ earns $3/201$. On $D$ the same pair gives $x$ only 1.
+
+Thus $x,v$ are on $A$, $z$ on $D$ and $h$ on $C$. But $v$ gains by joining $h$, since $3/2>12/13$.
+
+\emph{Case 2. Player $z$ is on $B$.} Now $v$ can secure at least $12/6=2$ on $D$. Hence $x,v$ cannot share $A$, where $v$ would earn $12/13$. If $h$ chooses $A$, the load there is at most $4+10+1=15$. This gives $h$ at least $16/15>1$, whereas sharing $B$ with $z$ pays $35/37$.
+
+If $y,z$ share $B$, then $D$ has one player of weight at most 3. Player $z$ would move to $D$ since $1200/303>150/38$.
+
+Thus $z$ is alone on $B$, where $y$ can earn $40/38>1$. We locate the pair.
+
+On $A$, player $y$ with any remaining partner earns at most 1, and $v$ with $x$ or $h$ earns less than 2. If $x,h$ share $A$, then $x$ earns $20/7$, but $C$ has just one player of weight at most 9. Switching to $C$ gives $x$ at least $600/209>20/7$.
+
+In any pair on $C$ involving $x$ or $y$, the lighter player earns less than 1. Sharing $C$ with $h$ gives $v$ only $3/2<2$. On $D$ any partner leaves $x$ at most 2, and any remaining player sharing with $v$ earns just 1.
+
+The only possible pair is $y,h$ on $D$, leaving $x$ and $v$ alone on $A$ and $C$ in some order. If $v$ is on $C$, then $y$ can join $v$ for $27/10>2$. If $x$ is on $C$, then $x$ can join $v$ on $A$ for $40/13>3$. Both cases yield a contradiction.
+\end{proof}
+
+\newpage
+\subsection{A second construction on the same square}\label{param}
+Keep the pairs of resources in the diagram in Section~\ref{simple} and change the rewards and weights. Take $0<e\le1/200$. Each player has two weights larger than $e$, called primary weights. The other two weights equal $e$.
+\[
+\begin{array}{c|rrrr}
+   & A & B & C & D\\ \hline
+r   &1000&1200&809&1020\\ \hline
+x   &40&e&100&e\\
+y   &e&11&1&e\\
+z   &e&60&e&300\\
+v   &9&e&e&1\\
+h   &10&10&e&e
+\end{array}
+\]
 In a putative equilibrium, fix the choice of $h$ and trace the forced choices of the other four players. With $h$ on $A$ there is just one candidate and it makes $B$ better for $h$. With $h$ on $B$ all four choices change, making $A$ better for $h$. We will also check the actions with small weights.
 
 \begin{lemma}\label{family}For every $0<e\le1/200$ this game has no pure equilibrium.\end{lemma}
@@ -210,9 +256,9 @@ All five bounds exceed 100. Hence nobody chooses weight $e$ outside $C$. Player 
 \newpage
 \section{Building counterexamples of all larger sizes}\label{extension}
 \subsection{An explicit construction and proof of Theorem~\ref{upper}}
-Take $e=1/1000$ in Lemma~\ref{family} and multiply all weights by 1000. Shares stay the same and all parameters become integers. The largest reward is $R=1200$ and the largest column sum of weights is $Q=301\,003$. Each payoff has an integer numerator and an integer denominator between 1 and $Q$. Hence any positive gain is at least $g=1/Q^2$. Indeed, on subtracting two such fractions over the product of their denominators, a positive numerator is at least one.
+Start with the integer table of Lemma~\ref{main}. The largest reward is $R=5$. The column sums of weights are $19,47,212,306$, with maximum $Q=306$. Each payoff has an integer numerator and an integer denominator between 1 and $Q$. Hence any positive gain is at least $g=1/Q^2$. Indeed, on subtracting two such fractions over the product of their denominators, a positive numerator is at least one.
 
-\paragraph{Adding players.} If $k=n-5>0$, give each of the $k$ new players weight $g/(2Rk)$ on each of the four resources. Fix any profile and temporarily remove the new players. By Lemma~\ref{family} one of the original five has a profitable move with gain at least $g$. Restore the new players to their places. The mover's current payoff cannot increase. Let $w$ be the mover's weight at the destination, $L\ge w\ge1$ its load after entry without new players, and $\delta\le g/(2R)$ the added load there. The loss in the payoff after entry is at most $g/2$ since
+\paragraph{Adding players.} If $k=n-5>0$, give each of the $k$ new players weight $g/(2Rk)$ on each of the four resources. Fix any profile and temporarily remove the new players. By Lemma~\ref{main} one of the original five has a profitable move with gain at least $g$. Restore the new players to their places. The mover's current payoff cannot increase. Let $w$ be the mover's weight at the destination, $L\ge w\ge1$ its load after entry without new players, and $\delta\le g/(2R)$ the added load there. The loss in the payoff after entry is at most $g/2$ since
 \[
  \frac{r_jw}{L}-\frac{r_jw}{L+\delta}
  =\frac{r_jw}{L}\,\frac{\delta}{L+\delta}
@@ -250,19 +296,21 @@ The displayed profiles attain the minima. In the first, $x$ moves from $A$ to $C
 
 \newpage
 \section{Relation to earlier work}\label{history}
-In project games Bilò, Gourvès and Monnot~\cite[Propositions 1 and 2]{bgm} established existence for two and three players even with individual menus. A single player need only choose a largest reward. Gusev et al.~\cite[Theorem 3 and Section 4]{gnrs} proved existence for two resources and conjectured existence and the finite improvement property in general. Lemma~\ref{family} refutes both conjectures. In a finite game without equilibrium a strict improvement is possible from every profile, so improvements can continue indefinitely.
+In project games Bilò, Gourvès and Monnot~\cite[Propositions 1 and 2]{bgm} established existence for two and three players even with individual menus. A single player need only choose a largest reward. Gusev et al.~\cite[Theorem 3 and Section 4]{gnrs} proved existence for two resources and conjectured existence and the finite improvement property in general. Lemma~\ref{main} refutes both conjectures. In a finite game without equilibrium a strict improvement is possible from every profile, so improvements can continue indefinitely.
 
 The HSE seminar program for September 1, 2026 lists a talk by Yakov Zhukov~\cite{zhukov} announcing nonexistence with four resources. It gives neither the number of players nor the parameters, so the announcement alone does not permit a comparison. Our earlier paper~\cite[Section 4]{prior} gives a six-player example. Here we establish the sharp threshold. We make no priority claim.
 
 \appendix
 \section{Reproducing the checks and attribution}\label{audit}
-In the paper's repository run the following commands in \supp{} with Python 3.10 or later. Only the standard library is needed.
+\small
+In the paper's repository run the following command in \supp{} with Python 3.10 or later. Only the standard library is needed.
 \begin{verbatim}
-python3 -B check.py
-python3 -B replay.py
-python3 -B examples.py
+python3 -B run.py
 \end{verbatim}
-The program \texttt{examples.py} checks $15\,360$ moves for each of three matrices. At $e=1/1000$ in Lemma~\ref{family} the minimum best gain is $100/101$. A further check covers the whole interval. Multiply the weights by 200 and put $t=200e$. The gain when $i$ moves from $j$ to $k$ has the sign of a polynomial of degree at most two
+\paragraph{Supplementary check of Lemma~\ref{main}.}
+For each of the $4^5$ profiles in player order $x,y,z,v,h$, \texttt{examples.py} computes the gains from all $5\cdot3$ moves using exact fractions. It checks all $15\,360$ entries in \href{https://github.com/miqha/vibemathing-ponds-proof/blob/main/supplement/threshold/witnesses/main-all.csv}{\nolinkurl{witnesses/main-all.csv}}. Independently, \texttt{check\_moves.py} checks these rows by integer cross multiplication and verifies one best move per profile in \href{https://github.com/miqha/vibemathing-ponds-proof/blob/main/supplement/threshold/witnesses/main.csv}{\nolinkurl{witnesses/main.csv}}. The smallest of these $1\,024$ maxima occurs only at $\prof{CBBDA}$. Here $z$ gains $1200/303-150/38=25/1919>0$ by moving from $B$ to $D$. Thus every profile admits a profitable move.
+
+\paragraph{The family in Section~\ref{param}.} At $e=1/1000$ in Lemma~\ref{family} the minimum best gain is $100/101$. A further check covers the whole interval. Multiply the weights by 200 and put $t=200e$. The gain when $i$ moves from $j$ to $k$ has the sign of a polynomial of degree at most two
 \[
  P(t)=r_kw_{ik}L_j-r_jw_{ij}(L_k+w_{ik})
  =a(1-t)^2+\tfrac12(a+4b-c)t(1-t)+bt^2,
