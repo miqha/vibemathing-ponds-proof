@@ -1,0 +1,3 @@
+Ponds.fourPlayersThreeResources : Ponds.FourPlayersThreeResources
+'Ponds.fourPlayersThreeResources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ponds.FourPlayersThree.certificateChecked' depends on axioms: [propext, Classical.choice, Quot.sound]

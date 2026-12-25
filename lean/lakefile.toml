@@ -1,0 +1,262 @@
+name = "vibemathing"
+version = "0.1.0"
+defaultTargets = ["PondsProofs"]
+# Resource flags must not invalidate previously checked module traces.
+# Lean 4.19 rejects -M (lean4#9879). lean_safe.py enforces the RSS thresholds.
+weakLeanArgs = ["-j1"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.19.0"
+
+[[lean_lib]]
+name = "PondsProofs"
+roots = [
+  "PondsProofs", "Model", "Certificates", "AffineCertificates", "BitReplay", "FivePlayers",
+  "FivePlayersSubgames", "FivePlayersBackgroundLimits", "FivePlayersEmpty",
+  "FivePlayersGeneric", "FivePlayersResponses", "FivePlayersPosition", "FivePlayersMenus",
+  "FivePlayersPairs", "PairCuts", "PairBounds", "PairModes",
+  "FourPlayersThree", "FourPlayersThreeAtoms", "FourPlayersThreeCatalogData",
+  "FourPlayersThreeCatalog", "FourPlayersThreeInputs", "FourPlayersThreeTrace",
+  "FourPlayersThreeTraceData",
+  "FourPlayersMany", "FourPlayersManyLog", "FourPlayersManyGeneric",
+  "FourPlayersManySystem", "FourPlayersManyAtoms"
+]
+
+[[lean_lib]]
+name = "FourPlayersThreeVerified"
+roots = [
+  "FourPlayersThreeVerified", "FourPlayersThreeInputData", "FourPlayersThreeReplay",
+  "FourPlayersThreeBits"
+]
+
+[[lean_lib]]
+name = "FourPlayersManyVerified"
+roots = [
+  "FourPlayersManyVerified", "FourPlayersManyInput", "FourPlayersManyCatalogData",
+  "FourPlayersManyInputData", "FourPlayersManyInputsVerified", "FourPlayersManyTraceData",
+  "FourPlayersManyTrace", "FourPlayersManyReplay", "FourPlayersManyBits"
+]
+
+[[lean_lib]]
+name = "ThreePlayersBackgroundsVerified"
+roots = [
+  "ThreePlayersBackgroundsVerified", "FivePlayersThreeRows", "FivePlayersThreeCertData",
+  "FivePlayersThreeCheck", "FivePlayersThreeReplay", "FivePlayersThreeBits"
+]
+
+[[lean_lib]]
+name = "FivePlayersReduction"
+
+[[lean_lib]]
+name = "PairSelectionVerified"
+roots = ["PairSelectionVerified", "PairPrivate"]
+
+[[lean_lib]]
+name = "FivePlayersFinite"
+roots = ["MenuSymmetry", "MenuTemplates", "FivePlayersFinite"]
+
+[[lean_lib]]
+name = "MenuCertificates"
+roots = ["MenuRows", "MenuRestrictions", "MenuCheck"]
+
+[[lean_lib]]
+name = "FourOneFull"
+roots = [
+  "FourOneFull", "Menu0123Data", "Menu0123Bits", "Menu0123Replay",
+  "Menu0113Data", "Menu0113Bits", "Menu0113Replay"
+]
+
+[[lean_lib]]
+name = "FourTwoFull"
+roots = [
+  "FourTwoFull", "Menu0013Data", "Menu0013Bits", "Menu0013Replay",
+  "Menu0011Data", "Menu0011Bits", "Menu0011Replay"
+]
+
+[[lean_lib]]
+name = "WideReplay"
+roots = ["WideReplay", "ReplayTables"]
+
+[[lean_lib]]
+name = "FourThreeFull"
+roots = ["FourThreeFull", "Menu0001Data", "Menu0001Bits", "Menu0001Replay"]
+
+[[lean_lib]]
+name = "FourPlayersBackgroundsVerified"
+roots = ["FourPlayersBackgroundsVerified", "Menu0000Data", "Menu0000Bits", "Menu0000Replay"]
+
+[[lean_lib]]
+name = "FivePlayersPartner"
+
+[[lean_lib]]
+name = "FivePlayersRivals"
+
+[[lean_lib]]
+name = "FiveMenuCertificates"
+roots = ["PackedRows", "FiveMenuRows", "FiveMenuShapes", "FiveMenuRestrictions", "FiveMenuCheck"]
+
+[[lean_lib]]
+name = "FiveMenu01113"
+roots = ["FiveMenu01113", "Menu01113Data", "Menu01113Bits", "Menu01113Replay"]
+
+[[lean_lib]]
+name = "FivePlayersTransfers"
+
+[[lean_lib]]
+name = "FiveOneFull"
+roots = [
+  "FiveOneFull",
+  "FiveMenu01123", "Menu01123Data", "Menu01123Bits", "Menu01123Replay",
+  "FiveMenu01133", "Menu01133Data", "Menu01133Bits", "Menu01133Replay"
+]
+
+[[lean_lib]]
+name = "FiveTwoFull"
+roots = [
+  "FiveTwoFull",
+  "FiveMenu00123", "Menu00123Data", "Menu00123Bits", "Menu00123Replay",
+  "FiveMenu00113", "Menu00113Data", "Menu00113Bits", "Menu00113Replay",
+  "FiveMenu00111", "Menu00111Data", "Menu00111Bits", "Menu00111Replay"
+]
+
+[[lean_lib]]
+name = "FiveThreeFull"
+roots = [
+  "FiveThreeFull",
+  "FiveMenu00011", "Menu00011Data", "Menu00011Bits", "Menu00011Replay",
+  "FiveMenu00013", "Menu00013Data", "Menu00013Bits", "Menu00013Replay"
+]
+
+[[lean_lib]]
+name = "FiveFinalCheck"
+roots = ["FiveFinalFrame", "FiveFinalRows", "FiveFinalWitnesses", "FiveFinalCheck", "FiveFinalTriple"]
+
+[[lean_lib]]
+name = "FiveTripleVerified"
+roots = ["FiveTripleVerified", "FinalAAABCData", "FinalAAABCBits", "FinalAAABCReplay"]
+
+[[lean_lib]]
+name = "FiveFinalRules"
+roots = [
+  "FiveFinalPairs", "FiveFinalPayoffs", "FiveFinalMoves", "FiveFinalDuel",
+  "FiveFinalFacts", "FiveFinalRules"
+]
+
+[[lean_lib]]
+name = "FiveFinalTables"
+
+[[lean_lib]]
+name = "FiveFinalCoverage"
+roots = [
+  "FiveFinalEnumeration", "FiveFinalSelection", "FiveFinalLowCoverage",
+  "FiveFinalOppositeCoverage", "FiveFinalReturnCoverage", "FiveFinalChangeCoverage",
+  "FiveFinalCoverage"
+]
+
+[[lean_lib]]
+name = "FivePlayersThreeVerified"
+
+[[lean_lib]]
+name = "FiveFinalLow"
+roots = [
+  "FiveFinalLow",
+  "FinalLow4", "FinalLow4Data", "FinalLow4Bits", "FinalLow4Replay",
+  "FinalLow3", "FinalLow3Data", "FinalLow3Bits", "FinalLow3Replay",
+]
+
+[[lean_lib]]
+name = "FiveFinalReturn"
+roots = [
+  "FiveFinalReturn",
+  "FinalSolo3", "FinalSolo3Data", "FinalSolo3Bits", "FinalSolo3Replay",
+  "FinalDuel3BAACB", "FinalDuel3BAACBData", "FinalDuel3BAACBBits", "FinalDuel3BAACBReplay",
+  "FinalDuel3BABCB", "FinalDuel3BABCBData", "FinalDuel3BABCBBits", "FinalDuel3BABCBReplay",
+  "FinalDuel3BACCB", "FinalDuel3BACCBData", "FinalDuel3BACCBBits", "FinalDuel3BACCBReplay",
+  "FinalDuel3BCAAB", "FinalDuel3BCAABData", "FinalDuel3BCAABBits", "FinalDuel3BCAABReplay",
+  "FinalDuel3BCABA", "FinalDuel3BCABAData", "FinalDuel3BCABABits", "FinalDuel3BCABAReplay",
+  "FinalDuel3BCABB", "FinalDuel3BCABBData", "FinalDuel3BCABBBits", "FinalDuel3BCABBReplay",
+  "FinalDuel3BCACB", "FinalDuel3BCACBData", "FinalDuel3BCACBBits", "FinalDuel3BCACBReplay",
+  "FinalDuel3BCBBA", "FinalDuel3BCBBAData", "FinalDuel3BCBBABits", "FinalDuel3BCBBAReplay",
+  "FinalDuel3BCBCA", "FinalDuel3BCBCAData", "FinalDuel3BCBCABits", "FinalDuel3BCBCAReplay",
+  "FinalSolo4", "FinalSolo4Data", "FinalSolo4Bits", "FinalSolo4Replay",
+  "FinalDuel4BACAB", "FinalDuel4BACABData", "FinalDuel4BACABBits", "FinalDuel4BACABReplay",
+  "FinalDuel4BACBB", "FinalDuel4BACBBData", "FinalDuel4BACBBBits", "FinalDuel4BACBBReplay",
+  "FinalDuel4BACBC", "FinalDuel4BACBCData", "FinalDuel4BACBCBits", "FinalDuel4BACBCReplay",
+  "FinalDuel4BCAAB", "FinalDuel4BCAABData", "FinalDuel4BCAABBits", "FinalDuel4BCAABReplay",
+  "FinalDuel4BCABB", "FinalDuel4BCABBData", "FinalDuel4BCABBBits", "FinalDuel4BCABBReplay",
+  "FinalDuel4BCABC", "FinalDuel4BCABCData", "FinalDuel4BCABCBits", "FinalDuel4BCABCReplay",
+  "FinalDuel4BCBAA", "FinalDuel4BCBAAData", "FinalDuel4BCBAABits", "FinalDuel4BCBAAReplay",
+  "FinalDuel4BCBAB", "FinalDuel4BCBABData", "FinalDuel4BCBABBits", "FinalDuel4BCBABReplay",
+  "FinalDuel4BCBAC", "FinalDuel4BCBACData", "FinalDuel4BCBACBits", "FinalDuel4BCBACReplay",
+  "FinalDuel4BCCAB", "FinalDuel4BCCABData", "FinalDuel4BCCABBits", "FinalDuel4BCCABReplay",
+]
+
+[[lean_lib]]
+name = "FiveFinalOpposite"
+roots = [
+  "FiveFinalOpposite",
+  "FinalOpposite3AACCB", "FinalOpposite3AACCBData", "FinalOpposite3AACCBBits", "FinalOpposite3AACCBReplay",
+  "FinalOpposite3ABABC", "FinalOpposite3ABABCData", "FinalOpposite3ABABCBits", "FinalOpposite3ABABCReplay",
+  "FinalOpposite3ABACB", "FinalOpposite3ABACBData", "FinalOpposite3ABACBBits", "FinalOpposite3ABACBReplay",
+  "FinalOpposite3ABACC", "FinalOpposite3ABACCData", "FinalOpposite3ABACCBits", "FinalOpposite3ABACCReplay",
+  "FinalOpposite3ABBCA", "FinalOpposite3ABBCAData", "FinalOpposite3ABBCABits", "FinalOpposite3ABBCAReplay",
+  "FinalOpposite3ABCCA", "FinalOpposite3ABCCAData", "FinalOpposite3ABCCABits", "FinalOpposite3ABCCAReplay",
+  "FinalOpposite3ACABB", "FinalOpposite3ACABBData", "FinalOpposite3ACABBBits", "FinalOpposite3ACABBReplay",
+  "FinalOpposite3ACACB", "FinalOpposite3ACACBData", "FinalOpposite3ACACBBits", "FinalOpposite3ACACBReplay",
+  "FinalOpposite4AACBB", "FinalOpposite4AACBBData", "FinalOpposite4AACBBBits", "FinalOpposite4AACBBReplay",
+  "FinalOpposite4AACBC", "FinalOpposite4AACBCData", "FinalOpposite4AACBCBits", "FinalOpposite4AACBCReplay",
+  "FinalOpposite4ABABC", "FinalOpposite4ABABCData", "FinalOpposite4ABABCBits", "FinalOpposite4ABABCReplay",
+  "FinalOpposite4ABACC", "FinalOpposite4ABACCData", "FinalOpposite4ABACCBits", "FinalOpposite4ABACCReplay",
+  "FinalOpposite4ABBAC", "FinalOpposite4ABBACData", "FinalOpposite4ABBACBits", "FinalOpposite4ABBACReplay",
+  "FinalOpposite4ABCAB", "FinalOpposite4ABCABData", "FinalOpposite4ABCABBits", "FinalOpposite4ABCABReplay",
+  "FinalOpposite4ABCAC", "FinalOpposite4ABCACData", "FinalOpposite4ABCACBits", "FinalOpposite4ABCACReplay",
+  "FinalOpposite4ACABB", "FinalOpposite4ACABBData", "FinalOpposite4ACABBBits", "FinalOpposite4ACABBReplay",
+  "FinalOpposite4ACABC", "FinalOpposite4ACABCData", "FinalOpposite4ACABCBits", "FinalOpposite4ACABCReplay",
+  "FinalOpposite4ACBAB", "FinalOpposite4ACBABData", "FinalOpposite4ACBABBits", "FinalOpposite4ACBABReplay",
+  "FinalOpposite4ACCAB", "FinalOpposite4ACCABData", "FinalOpposite4ACCABBits", "FinalOpposite4ACCABReplay",
+]
+
+[[lean_lib]]
+name = "FiveFinalChange"
+roots = [
+  "FiveFinalChange",
+  "FinalChange3BAACA", "FinalChange3BAACAData", "FinalChange3BAACABits", "FinalChange3BAACAReplay",
+  "FinalChange3BAACB", "FinalChange3BAACBData", "FinalChange3BAACBBits", "FinalChange3BAACBReplay",
+  "FinalChange3BABCA", "FinalChange3BABCAData", "FinalChange3BABCABits", "FinalChange3BABCAReplay",
+  "FinalChange3BABCB", "FinalChange3BABCBData", "FinalChange3BABCBBits", "FinalChange3BABCBReplay",
+  "FinalChange3BACCA", "FinalChange3BACCAData", "FinalChange3BACCABits", "FinalChange3BACCAReplay",
+  "FinalChange3BACCB", "FinalChange3BACCBData", "FinalChange3BACCBBits", "FinalChange3BACCBReplay",
+  "FinalChange3BBAAC", "FinalChange3BBAACData", "FinalChange3BBAACBits", "FinalChange3BBAACReplay",
+  "FinalChange3BBACA", "FinalChange3BBACAData", "FinalChange3BBACABits", "FinalChange3BBACAReplay",
+  "FinalChange3BCAAA", "FinalChange3BCAAAData", "FinalChange3BCAAABits", "FinalChange3BCAAAReplay",
+  "FinalChange3BCAAB", "FinalChange3BCAABData", "FinalChange3BCAABBits", "FinalChange3BCAABReplay",
+  "FinalChange3BCABA", "FinalChange3BCABAData", "FinalChange3BCABABits", "FinalChange3BCABAReplay",
+  "FinalChange3BCABB", "FinalChange3BCABBData", "FinalChange3BCABBBits", "FinalChange3BCABBReplay",
+  "FinalChange3BCACA", "FinalChange3BCACAData", "FinalChange3BCACABits", "FinalChange3BCACAReplay",
+  "FinalChange3BCACB", "FinalChange3BCACBData", "FinalChange3BCACBBits", "FinalChange3BCACBReplay",
+  "FinalChange3BCBBA", "FinalChange3BCBBAData", "FinalChange3BCBBABits", "FinalChange3BCBBAReplay",
+  "FinalChange3BCBCA", "FinalChange3BCBCAData", "FinalChange3BCBCABits", "FinalChange3BCBCAReplay",
+  "FinalChange3BCCCA", "FinalChange3BCCCAData", "FinalChange3BCCCABits", "FinalChange3BCCCAReplay",
+  "FinalChange4BAAAC", "FinalChange4BAAACData", "FinalChange4BAAACBits", "FinalChange4BAAACReplay",
+  "FinalChange4BABAC", "FinalChange4BABACData", "FinalChange4BABACBits", "FinalChange4BABACReplay",
+  "FinalChange4BACAA", "FinalChange4BACAAData", "FinalChange4BACAABits", "FinalChange4BACAAReplay",
+  "FinalChange4BACAB", "FinalChange4BACABData", "FinalChange4BACABBits", "FinalChange4BACABReplay",
+  "FinalChange4BACAC", "FinalChange4BACACData", "FinalChange4BACACBits", "FinalChange4BACACReplay",
+  "FinalChange4BACBB", "FinalChange4BACBBData", "FinalChange4BACBBBits", "FinalChange4BACBBReplay",
+  "FinalChange4BACBC", "FinalChange4BACBCData", "FinalChange4BACBCBits", "FinalChange4BACBCReplay",
+  "FinalChange4BBAAC", "FinalChange4BBAACData", "FinalChange4BBAACBits", "FinalChange4BBAACReplay",
+  "FinalChange4BBCAA", "FinalChange4BBCAAData", "FinalChange4BBCAABits", "FinalChange4BBCAAReplay",
+  "FinalChange4BCAAA", "FinalChange4BCAAAData", "FinalChange4BCAAABits", "FinalChange4BCAAAReplay",
+  "FinalChange4BCAAB", "FinalChange4BCAABData", "FinalChange4BCAABBits", "FinalChange4BCAABReplay",
+  "FinalChange4BCAAC", "FinalChange4BCAACData", "FinalChange4BCAACBits", "FinalChange4BCAACReplay",
+  "FinalChange4BCABB", "FinalChange4BCABBData", "FinalChange4BCABBBits", "FinalChange4BCABBReplay",
+  "FinalChange4BCABC", "FinalChange4BCABCData", "FinalChange4BCABCBits", "FinalChange4BCABCReplay",
+  "FinalChange4BCBAA", "FinalChange4BCBAAData", "FinalChange4BCBAABits", "FinalChange4BCBAAReplay",
+  "FinalChange4BCBAB", "FinalChange4BCBABData", "FinalChange4BCBABBits", "FinalChange4BCBABReplay",
+  "FinalChange4BCBAC", "FinalChange4BCBACData", "FinalChange4BCBACBits", "FinalChange4BCBACReplay",
+  "FinalChange4BCCAA", "FinalChange4BCCAAData", "FinalChange4BCCAABits", "FinalChange4BCCAAReplay",
+  "FinalChange4BCCAB", "FinalChange4BCCABData", "FinalChange4BCCABBits", "FinalChange4BCCABReplay",
+  "FinalChange4BCCAC", "FinalChange4BCCACData", "FinalChange4BCCACBits", "FinalChange4BCCACReplay",
+]

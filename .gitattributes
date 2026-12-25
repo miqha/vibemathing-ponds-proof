@@ -6,3 +6,7 @@
 *.smt2 linguist-generated=true
 *.log linguist-generated=true
 *.html linguist-documentation
+lean/*Replay/Part*.lean linguist-generated=true
+lean/*Bits/*.lean linguist-generated=true
+lean/*Bits.lean linguist-generated=true
+lean/*Data.lean linguist-generated=true

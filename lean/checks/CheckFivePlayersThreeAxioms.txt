@@ -1,0 +1,4 @@
+def Ponds.FivePlayersThreeResources : Prop :=
+∀ (g : Ponds.Game 5 3), g.HasNash
+Ponds.fivePlayersThreeResources : Ponds.FivePlayersThreeResources
+'Ponds.fivePlayersThreeResources' depends on axioms: [propext, Classical.choice, Quot.sound]

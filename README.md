@@ -2,9 +2,11 @@
 
 # Pure Nash equilibria under proportional resource sharing
 
-**Mikhail Sukhorukov** · Research preprints and computational proofs · 22 December 2026
+**Mikhail Sukhorukov** · Research preprints and computational proofs · 25 December 2026
 
 **With four or more resources, the smallest counterexample has exactly five players.** Up to four players, a pure Nash equilibrium exists for any number of shared resources. For every number of players from five onward and every number of resources from four onward, some game has no equilibrium. The case of three resources and six or more players remains open in this work.
+
+**[Lean 4 proofs](lean/README.md).** With three shared resources, equilibrium exists for [four](lean/FourPlayersThreeVerified.lean) and [five](lean/FivePlayersThreeVerified.lean) players. The [four-player theorem](lean/FourPlayersManyVerified.lean) also covers every finite number of resources greater than three. [Axiom reports](lean/checks/).
 
 [New paper (PDF)](en/Sukhorukov-threshold.pdf) · [Explore the moves](en/Sukhorukov-threshold.html) · [Download paper and data](https://raw.githubusercontent.com/miqha/vibemathing-ponds-proof/main/threshold.zip) · [Reproduce the checks](supplement/threshold/README.md)
 
@@ -97,7 +99,7 @@ tectonic Sukhorukov-Notes.tex
 
 Mikhail Sukhorukov formulated the research question, set priorities, directed the work, wrote prompts and revised the research plan. Language models, including those used through Codex, ChatGPT and Claude Code, proposed conjectures, searched for counterexamples, developed proofs, implemented the checks, and helped write and translate the texts. Separate AI sessions reviewed arguments and replayed the certificates. The illustrated introduction records the history and the scope of the activity estimates.
 
-These are unrefereed preprints. Independent human expert review and end-to-end formalization in Lean remain outstanding. Replay checks the recorded deductions. The correspondence between the game and the inequalities, and the completeness of the mathematical case splits, also rely on the written arguments. The Russian texts are the source for the English translations.
+Independent human expert review of the preprints is pending. For the [three existence results](lean/README.md), Lean checks the reduction from the game, coverage of the cases and the certificates. The papers and [supplement](supplement/threshold/README.md) give separate arguments for the counterexamples and their extension to larger games. The Russian texts are the source for the English translations.
 
 ## Background and citation
 

@@ -1,0 +1,5 @@
+Ponds.fourPlayersManyResources : Ponds.FourPlayersManyResources
+'Ponds.fourPlayersManyResources' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ponds.FourPlayersSystem.fourFourNecessaryClausesUnsatisfiable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

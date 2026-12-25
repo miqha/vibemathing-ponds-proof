@@ -1,0 +1,5 @@
+import FourPlayersManyVerified
+
+#check Ponds.fourPlayersManyResources
+#print axioms Ponds.fourPlayersManyResources
+#print axioms Ponds.FourPlayersSystem.fourFourNecessaryClausesUnsatisfiable

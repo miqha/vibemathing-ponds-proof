@@ -1,0 +1,28 @@
+'Ponds.Game.payoff_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ponds.Game.isNash_iff_updates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ponds.Game.deviationPayoff_of_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ponds.Game.isNash_iff_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ponds.Certificates.indexed_trace_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ponds.Certificates.BitReplay.Proof.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ponds.FourPlayersThree.fourPlayersThreeResources_of_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ponds.FourPlayersThree.InputGroup.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ponds.FivePlayers.exists_nash_of_last_exclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ponds.FivePlayers.exists_pinnedAnswer_of_four_with_backgrounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Ponds.Game.hasRestrictedNash_pin_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ponds.Game.hasRestrictedNash_of_positive_fullMenus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ponds.Game.improves_deleted_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ponds.FivePlayers.nash_of_empty_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ponds.FivePlayers.pinned_occupied_at_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ponds.FivePlayers.ordered_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ponds.FivePlayers.response_shapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ponds.FivePlayers.above_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ponds.FivePlayers.remaining_of_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ponds.FivePlayers.five_of_response_exclusions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ponds.FourPlayersSystem.fourPlayersMany_of_unsatisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ponds.FourPlayersSystem.relevantProfiles_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ponds.FourPlayersSystem.admissibleMoves_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ponds.FourPlayersSystem.matched_input_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
