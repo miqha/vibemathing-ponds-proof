@@ -17,7 +17,7 @@
 \newtheorem{lemma}{Lemma}
 \title{\vspace{-1.3em}\Large The Five-Player Threshold in the Discrete Ponds Dilemma\\with Four or More Resources}
 \author{Mikhail Sukhorukov}
-\date{December 21, 2026. Revised December 22, 2026}
+\date{December 21, 2026. Revised December 25, 2026}
 \newcommand{\prof}[1]{\mathrm{#1}}
 \newcommand{\supp}{\href{https://github.com/miqha/vibemathing-ponds-proof/tree/main/supplement/threshold}{\texttt{supplement/threshold}}}
 \begin{document}
@@ -303,10 +303,8 @@ The HSE seminar program for September 1, 2026 lists a talk by Yakov Zhukov~\cite
 \appendix
 \section{Reproducing the checks and attribution}\label{audit}
 \small
-In the paper's repository run the following command in \supp{} with Python 3.10 or later. Only the standard library is needed.
-\begin{verbatim}
-python3 -B run.py
-\end{verbatim}
+Run \texttt{python3 -B run.py} in \supp{} with Python~3.10 or later. Only the standard library is needed.
+
 \paragraph{Supplementary check of Lemma~\ref{main}.}
 For each of the $4^5$ profiles in player order $x,y,z,v,h$, \texttt{examples.py} computes the gains from all $5\cdot3$ moves using exact fractions. It checks all $15\,360$ entries in \href{https://github.com/miqha/vibemathing-ponds-proof/blob/main/supplement/threshold/witnesses/main-all.csv}{\nolinkurl{witnesses/main-all.csv}}. Independently, \texttt{check\_moves.py} checks these rows by integer cross multiplication and verifies one best move per profile in \href{https://github.com/miqha/vibemathing-ponds-proof/blob/main/supplement/threshold/witnesses/main.csv}{\nolinkurl{witnesses/main.csv}}. The smallest of these $1\,024$ maxima occurs only at $\prof{CBBDA}$. Here $z$ gains $1200/303-150/38=25/1919>0$ by moving from $B$ to $D$. Thus every profile admits a profitable move.
 
@@ -317,11 +315,13 @@ For each of the $4^5$ profiles in player order $x,y,z,v,h$, \texttt{examples.py}
 \]
 where $a=P(0)$, $b=P(1)$, $c=P(2)$. At 0 and 2 only the polynomial is evaluated. Every profile has a move with $a\ge0$, $a+4b\ge c$, $b>0$, hence profitable for all $0<t\le1$.
 
-\paragraph{Contributions and status.} Mikhail Sukhorukov set the research question and priorities and directed the work. OpenAI language models in Codex searched for examples, developed the proofs, wrote the programs and prepared both language versions. Separate AI sessions reviewed the arguments and computations. \textbf{No human expert has reviewed this work.} There is no end-to-end Lean formalization.
+\paragraph{Contributions and status.} Mikhail Sukhorukov set the research question and priorities and directed the work. OpenAI language models in Codex searched for examples, developed the proofs, wrote the programs and prepared both language versions. Separate AI sessions reviewed the arguments and computations. \textbf{No human expert has reviewed this work.}
 
-\small
+\section{Formal verification in Lean}\label{sec:lean}
+We formalized Theorem~\ref{lower} for $n=4$ and every finite $m\ge4$ in Lean~4.19.0 with Mathlib. The proof retains four resources with the largest rewards. Lean checks the reduction to 75 profiles and 536 candidate moves and the certificate that the resulting conditions are inconsistent. Sections~\ref{square} and~\ref{extension} give a separate proof of the counterexamples in Theorem~\ref{upper}. The \href{https://github.com/miqha/vibemathing-ponds-proof/blob/5469c53a2a226f31748cdec1250fc7a607fa2101/lean/README.md}{\texttt{lean/} directory} contains the proofs, build instructions and axiom reports.
+
 \phantomsection\addcontentsline{toc}{section}{References}
-\begin{thebibliography}{9}\raggedright
+\begin{thebibliography}{9}\footnotesize\raggedright\setlength{\itemsep}{2pt}
 \bibitem{bgm} Bilò V., Gourvès L., Monnot J. Project games. \emph{Theoretical Computer Science}. 2023. Vol.~940, Part~A. P.~97--111. \href{https://doi.org/10.1016/j.tcs.2022.10.043}{doi:10.1016/j.tcs.2022.10.043}.
 \bibitem{gnrs} Gusev V., Nesterov A., Reshetov M., Suzdaltsev A. The existence of a pure-strategy Nash equilibrium in a discrete ponds dilemma. \emph{Games and Economic Behavior}. 2024. Vol.~147. P.~38--51. \href{https://doi.org/10.1016/j.geb.2024.06.001}{doi:10.1016/j.geb.2024.06.001}.
 \bibitem{zhukov} Zhukov Y. Four Schools Are Enough: Non-Existence of Pure Nash Equilibrium in the Discrete Ponds Dilemma. Seminar announcement, International Laboratory of Game Theory and Decision Making, HSE University, September~1, 2026. \href{https://game.hse.ru/en/internal_seminar/}{Seminar program}.

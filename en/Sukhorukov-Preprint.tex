@@ -21,7 +21,7 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \title{Pure Nash Equilibria under Proportional Resource Sharing}
 \author{Mikhail Sukhorukov}
-\date{December 20, 2026}
+\date{December 20, 2026. Revised December 25, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -386,13 +386,16 @@ Let $A$ be a resource in a game without equilibrium. The quantity
 is a lower bound on every player's payoff from choosing $A$. Add any number of resources with positive rewards below $d$ and arbitrary positive weights. Any player on a new resource benefits from moving to $A$. If the new resources are empty, an original strict improvement persists. Thus the set of resource counts guaranteeing existence for all positive parameters and all player counts is an initial segment of the positive integers. The two-resource theorem and Theorem~\ref{th:six} leave $\{1,2\}$ if a three-resource counterexample exists and $\{1,2,3\}$ if existence holds universally for three resources.
 
 \medskip
+\section{Formal verification in Lean}\label{sec:lean}
+We formalized the four- and five-player cases of Theorem~\ref{th:small} in Lean~4.19.0 with Mathlib. The model allows arbitrary positive real rewards and weights and includes the entrant's weight in the new load. For five players the Lean kernel checks eight restricted-menu templates and verifies that the final 80 cases are exhaustive and each leads to a contradiction. The formal proof of Theorem~\ref{th:binary} covers menus of size at most two for any finite number of players. The \href{https://github.com/miqha/vibemathing-ponds-proof/blob/5469c53a2a226f31748cdec1250fc7a607fa2101/lean/README.md}{\texttt{lean/} directory} contains the proofs, build instructions and axiom reports.
+
 \phantomsection\addcontentsline{toc}{section}{About the research}
 \section*{About the research}
 \paragraph{Contributions of the author and AI.}
 Mikhail Sukhorukov directed the research, formulated the questions, wrote prompts for the models, set priorities and revised the research plan. The language models, working in particular through Codex, proposed conjectures, searched for counterexamples, developed proofs, wrote the verification programs and prepared the manuscript. In separate sessions the models checked arguments and replayed the finite certificates.
 
 \paragraph{Reproducibility.}
-The \texttt{supplement/} directory contains the certificates, programs and execution records. See \href{https://github.com/miqha/vibemathing-ponds-proof/blob/main/supplement/README.md}{\texttt{README.md}} for instructions. Repeated checks for five players use the same verification core. It verifies the derivation of a contradiction from the recorded premises. Appendix~\ref{app:five} justifies the premises themselves. Independent review by a human expert and end-to-end formal verification in Lean remain to be done.
+The \texttt{supplement/} directory contains the certificates, programs and execution records. See \href{https://github.com/miqha/vibemathing-ponds-proof/blob/main/supplement/README.md}{\texttt{README.md}} for instructions. Repeated checks for five players use the same verification core. It verifies the derivation of a contradiction from the recorded premises. Appendix~\ref{app:five} justifies the premises themselves. Independent human expert review is pending.
 
 \phantomsection\addcontentsline{toc}{section}{References}
 \begin{thebibliography}{9}\raggedright

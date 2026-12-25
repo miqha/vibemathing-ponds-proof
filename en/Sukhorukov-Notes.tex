@@ -16,7 +16,7 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \title{Additional Results on\\Proportional Resource Sharing}
 \author{Mikhail Sukhorukov}
-\date{December 20, 2026}
+\date{December 20, 2026. Revised December 25, 2026}
 \begin{document}
 \maketitle
 \noindent
@@ -46,7 +46,7 @@ Suppose there are three resources, the background loads are nonnegative and $1\l
 \end{theorem}
 
 \noindent
-Mikhail Sukhorukov directed the research. A language model helped search for proofs, perform computations and check the arguments. The results have yet to undergo independent review by a human expert or end-to-end formal verification in Lean.
+Mikhail Sukhorukov directed the research. A language model helped search for proofs, perform computations and check the arguments. Independent human expert review is pending.
 
 \begingroup
 \makeatletter
@@ -521,6 +521,9 @@ The statement $T_m$ is equivalent to the existence of a pure Nash equilibrium in
 \begin{proof}
 For fixed parameters, each payoff \(H_i^\lambda(s)\) converges to the original payoff. For generic rewards, all payoff differences associated with moves are nonzero. Since there are finitely many moves, the signs of these differences agree with the original signs for all sufficiently large \(\lambda\). The equilibrium sets then coincide. Conversely, if some original game has no equilibrium, fix one strict improvement in each of its profiles. All these improvements persist in a neighborhood of the reward vector. Choose generic rewards in this neighborhood. For these rewards the game with payoffs \(H_i^\lambda\) also has no equilibrium for all sufficiently large \(\lambda\).
 \end{proof}
+
+\section{Formal verification in Lean}\label{sec:lean}
+For three resources we formalized the four- and five-player cases of Theorem~\ref{th:small} in Lean~4.19.0 with Mathlib. The proof of Theorem~\ref{th:binary} covers any finite number of players with nonnegative background loads. For three and four free players the formal proof allows arbitrary nonempty menus under the same assumptions on the loads. In particular, it gives an equilibrium of the subgame obtained by fixing one of five players on a resource. The \href{https://github.com/miqha/vibemathing-ponds-proof/blob/5469c53a2a226f31748cdec1250fc7a607fa2101/lean/README.md}{\texttt{lean/} directory} contains the proofs, build instructions and axiom reports.
 
 \phantomsection\addcontentsline{toc}{section}{References}
 \begin{thebibliography}{9}

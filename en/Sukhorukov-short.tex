@@ -17,7 +17,7 @@
 \newtheorem{lemma}{Lemma}
 \title{Pure Nash Equilibria under Proportional Sharing\\of Three and Four Resources}
 \author{Mikhail Sukhorukov}
-\date{December 20, 2026}
+\date{December 20, 2026. Revised December 25, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -632,7 +632,10 @@ The unique minimizer is $(x,y,z,h,p_C,p_D)=(A,B,C,D,C,D)$, the first row of the 
 \section{Contributions of the author and AI}
 Mikhail Sukhorukov directed the research, formulated the problem, set priorities, wrote prompts for the language models and revised the research plan.
 
-The language models, working in particular through Codex, proposed conjectures, searched for counterexamples, developed proofs, wrote the verification programs and prepared the manuscript. In separate sessions the models checked arguments and replayed the 103 computational certificates. The work has yet to undergo independent review by a human expert or end-to-end formal verification in Lean.
+The language models, working in particular through Codex, proposed conjectures, searched for counterexamples, developed proofs, wrote the verification programs and prepared the manuscript. In separate sessions the models checked arguments and replayed the 103 computational certificates. Independent human expert review is pending.
+
+\section{Formal verification in Lean}\label{sec:lean}
+We formalized Theorems~\ref{th:four} and~\ref{th:small} in Lean~4.19.0 with Mathlib. They establish the existence of a pure Nash equilibrium for four and five players on three shared resources, with arbitrary positive real rewards and weights. The model allows ties. For five players the Lean kernel checks that the 80 final cases are exhaustive and rules out each one. The \href{https://github.com/miqha/vibemathing-ponds-proof/blob/5469c53a2a226f31748cdec1250fc7a607fa2101/lean/README.md}{\texttt{lean/} directory} contains the proofs, build instructions and axiom reports.
 
 \phantomsection\addcontentsline{toc}{section}{References}
 \begin{thebibliography}{9}\raggedright

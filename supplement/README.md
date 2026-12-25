@@ -82,4 +82,4 @@ Compare the [recorded result](problems/three-resource-sharing/experiments/rank-e
 
 ## What the checks establish
 
-The finite proofs cover systems of necessary inequalities over real parameters. Their validity for the game also depends on the derivations, symmetries and case splits in the papers. Tests of examples and algorithms have the narrower scope stated in the table. These checks do not constitute independent human peer review or an end-to-end Lean proof. The unrestricted three-resource question for six or more players remains open in this work.
+The finite proofs cover systems of necessary inequalities over real parameters. Their validity for the game also depends on the derivations, symmetries and case splits in the papers. Tests of examples and algorithms have the narrower scope stated in the table. The [Lean proofs](../lean/README.md) cover four and five players with three resources and four players with any finite number of resources at least four. Independent human expert review is pending. The unrestricted three-resource question for six or more players remains open in this work.

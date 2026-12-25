@@ -106,6 +106,6 @@ Independent human expert review of the preprints is pending. For the [three exis
 - V. Bilò, L. Gourvès and J. Monnot, [*Project games*](https://doi.org/10.1016/j.tcs.2022.10.043), Theoretical Computer Science 940 (2023), 97–111.
 - V. Gusev, A. Nesterov, M. Reshetov and A. Suzdaltsev, [*The existence of a pure-strategy Nash equilibrium in a discrete ponds dilemma*](https://doi.org/10.1016/j.geb.2024.06.001), Games and Economic Behavior 147 (2024), 38–51.
 
-Suggested citation for the full paper — Mikhail Sukhorukov. *Pure Nash Equilibria under Proportional Resource Sharing*. Preprint, 20 December 2026. [Repository](https://github.com/miqha/vibemathing-ponds-proof). For a specific computation, include the Git commit identifier.
+Suggested citation for the full paper — Mikhail Sukhorukov. *Pure Nash Equilibria under Proportional Resource Sharing*. Preprint, 20 December 2026, revised 25 December 2026. [Repository](https://github.com/miqha/vibemathing-ponds-proof). For a specific computation, include the Git commit identifier.
 
-Suggested citation for the new paper — Mikhail Sukhorukov. [*The Five-Player Threshold in the Discrete Ponds Dilemma with Four or More Resources*](en/Sukhorukov-threshold.pdf). Preprint, 21 December 2026, revised 22 December 2026.
+Suggested citation for the new paper — Mikhail Sukhorukov. [*The Five-Player Threshold in the Discrete Ponds Dilemma with Four or More Resources*](en/Sukhorukov-threshold.pdf). Preprint, 21 December 2026, revised 25 December 2026.

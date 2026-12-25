@@ -82,4 +82,4 @@ For the whole interval the script checks sufficient sign conditions for quadrati
 
 ## Verification status
 
-This is a computer-assisted proof of Theorem 1. Theorem 2 is proved by hand. Separate AI sessions reviewed the arguments, replayed the tree and checked the examples. No human expert has reviewed the work. There is no end-to-end formalization in Lean. No priority claim is made. See Section 7 for the earlier announcement and its scope.
+This is a computer-assisted proof of Theorem 1. Theorem 2 is proved by hand. Separate AI sessions reviewed the arguments, replayed the tree and checked the examples. No human expert has reviewed the work. The [Lean proof](https://github.com/miqha/vibemathing-ponds-proof/blob/5469c53a2a226f31748cdec1250fc7a607fa2101/lean/README.md) covers Theorem 1 for four players and any finite number of resources at least four. See Appendix B. No priority claim is made. See Section 7 for the earlier announcement and its scope.
